@@ -19,7 +19,26 @@ const ADMIN_USERNAME = process.env.ADMIN_USERNAME || 'admin';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'Admin@MCA2026';
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
 const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID || '';
-const PUBLIC_URL = process.env.PUBLIC_URL || `http://localhost:${PORT}`;
+const PUBLIC_URL = process.env.PUBLIC_URL || `https://web-production-7c22c.up.railway.app`;
+
+function asyncHandler(fn) {
+  return (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
+}
+
+const DATA_DIR = path.join(__dirname, 'data');
+const ORDERS_FILE = path.join(DATA_DIR, 'orders.json');
+if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+
+let memoryOrders = [];
+try {
+  if (fs.existsSync(ORDERS_FILE)) {
+    memoryOrders = JSON.parse(fs.readFileSync(ORDERS_FILE, 'utf8'));
+  }
+} catch (e) { memoryOrders = []; }
+
+function saveOrdersToFile() {
+  try { fs.writeFileSync(ORDERS_FILE, JSON.stringify(memoryOrders, null, 2), 'utf8'); } catch (e) {}
+}
 
 const poolConfig = { max: 10, idleTimeoutMillis: 30000, connectionTimeoutMillis: 10000 };
 if (process.env.DATABASE_URL) {
@@ -93,91 +112,204 @@ async function setSiteData(key, value) {
   );
 }
 
+function getNextOrderId() {
+  const orders = listLocalOrders();
+  const max = orders.reduce((m, o) => {
+    const n = parseInt(o.order_id?.replace('ORD-', '')) || 0;
+    return n > m ? n : m;
+  }, 0);
+  return 'ORD-' + String(max + 1).padStart(3, '0');
+}
+
+function listLocalOrders() {
+  return [...memoryOrders].sort((a, b) => new Date(b.created_at || b.date) - new Date(a.created_at || a.date));
+}
+
+function saveLocalOrder(data) {
+  const order = {
+    order_id: getNextOrderId(),
+    customer: data.customer,
+    phone: data.phone,
+    wilaya: data.wilaya || '',
+    commune: data.commune || '',
+    size: data.size,
+    quantity: parseInt(data.quantity) || 1,
+    price: parseInt(data.price) || 3400,
+    total: (parseInt(data.quantity) || 1) * (parseInt(data.price) || 3400),
+    status: 'pending',
+    notes: '',
+    date: new Date().toISOString(),
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  };
+  memoryOrders.push(order);
+  saveOrdersToFile();
+  return order;
+}
+
+function updateLocalOrder(id, fields) {
+  const idx = memoryOrders.findIndex(o => o.order_id === id);
+  if (idx === -1) return null;
+  const allowed = ['customer', 'phone', 'wilaya', 'commune', 'size', 'quantity', 'price', 'total', 'status', 'notes'];
+  for (const [key, value] of Object.entries(fields)) {
+    if (allowed.includes(key)) {
+      memoryOrders[idx][key] = ['quantity', 'price', 'total'].includes(key) ? parseInt(value) : value;
+    }
+  }
+  memoryOrders[idx].updated_at = new Date().toISOString();
+  saveOrdersToFile();
+  return memoryOrders[idx];
+}
+
+function deleteLocalOrder(id) {
+  memoryOrders = memoryOrders.filter(o => o.order_id !== id);
+  saveOrdersToFile();
+}
+
+function getLocalStats() {
+  const orders = memoryOrders;
+  const totalOrders = orders.length;
+  const totalRevenue = orders.reduce((s, o) => s + (parseInt(o.total) || 0), 0);
+  const pendingOrders = orders.filter(o => o.status === 'pending').length;
+  const confirmedOrders = orders.filter(o => o.status === 'confirmed').length;
+  const deliveredOrders = orders.filter(o => o.status === 'delivered').length;
+  return { totalOrders, totalRevenue, pendingOrders, confirmedOrders, deliveredOrders };
+}
+
+let dbAvailable = false;
+
 async function getAllOrders() {
-  const result = await pool.query('SELECT * FROM orders ORDER BY created_at DESC');
-  return result.rows;
+  if (dbAvailable) {
+    try {
+      const result = await pool.query('SELECT * FROM orders ORDER BY created_at DESC');
+      return result.rows;
+    } catch (e) {
+      console.error('DB getAllOrders failed, using local fallback:', e.message);
+    }
+  }
+  return listLocalOrders();
 }
 
 async function getOrderById(id) {
-  const result = await pool.query('SELECT * FROM orders WHERE order_id = $1', [id]);
-  return result.rows[0] || null;
+  if (dbAvailable) {
+    try {
+      const result = await pool.query('SELECT * FROM orders WHERE order_id = $1', [id]);
+      if (result.rows[0]) return result.rows[0];
+    } catch (e) {
+      console.error('DB getOrderById failed, using local fallback:', e.message);
+    }
+  }
+  return memoryOrders.find(o => o.order_id === id) || null;
 }
 
 async function createOrder(data) {
-  const countResult = await pool.query('SELECT COUNT(*) FROM orders');
-  const count = parseInt(countResult.rows[0].count);
-  const orderId = 'ORD-' + String(count + 1).padStart(3, '0');
-  const result = await pool.query(
-    `INSERT INTO orders (order_id, customer, phone, wilaya, commune, size, quantity, price, total, status, date)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, 'pending', NOW())
-     RETURNING *`,
-    [
-      orderId,
-      data.customer,
-      data.phone,
-      data.wilaya || '',
-      data.commune || '',
-      data.size,
-      parseInt(data.quantity) || 1,
-      parseInt(data.price) || 3400,
-      (parseInt(data.quantity) || 1) * (parseInt(data.price) || 3400)
-    ]
-  );
-  return result.rows[0];
+  if (dbAvailable) {
+    try {
+      const countResult = await pool.query('SELECT COUNT(*) FROM orders');
+      const count = parseInt(countResult.rows[0].count);
+      const orderId = 'ORD-' + String(count + 1).padStart(3, '0');
+      const result = await pool.query(
+        `INSERT INTO orders (order_id, customer, phone, wilaya, commune, size, quantity, price, total, status, date)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, 'pending', NOW())
+         RETURNING *`,
+        [orderId, data.customer, data.phone, data.wilaya || '', data.commune || '', data.size, parseInt(data.quantity) || 1, parseInt(data.price) || 3400, (parseInt(data.quantity) || 1) * (parseInt(data.price) || 3400)]
+      );
+      return result.rows[0];
+    } catch (e) {
+      console.error('DB createOrder failed, using local fallback:', e.message);
+    }
+  }
+  return saveLocalOrder(data);
 }
 
 async function updateOrder(id, fields) {
-  const setClauses = [];
-  const values = [];
-  let idx = 1;
-  for (const [key, value] of Object.entries(fields)) {
-    if (['customer', 'phone', 'wilaya', 'commune', 'size', 'quantity', 'price', 'total', 'status', 'notes'].includes(key)) {
-      setClauses.push(`${key} = $${idx}`);
-      values.push(key === 'quantity' || key === 'price' || key === 'total' ? parseInt(value) : value);
-      idx++;
+  if (dbAvailable) {
+    try {
+      const setClauses = [];
+      const values = [];
+      let idx = 1;
+      for (const [key, value] of Object.entries(fields)) {
+        if (['customer', 'phone', 'wilaya', 'commune', 'size', 'quantity', 'price', 'total', 'status', 'notes'].includes(key)) {
+          setClauses.push(`${key} = $${idx}`);
+          values.push(key === 'quantity' || key === 'price' || key === 'total' ? parseInt(value) : value);
+          idx++;
+        }
+      }
+      if (setClauses.length === 0) return null;
+      setClauses.push(`updated_at = NOW()`);
+      values.push(id);
+      const result = await pool.query(
+        `UPDATE orders SET ${setClauses.join(', ')} WHERE order_id = $${idx} RETURNING *`,
+        values
+      );
+      if (result.rows[0]) return result.rows[0];
+    } catch (e) {
+      console.error('DB updateOrder failed, using local fallback:', e.message);
     }
   }
-  if (setClauses.length === 0) return null;
-  setClauses.push(`updated_at = NOW()`);
-  values.push(id);
-  const result = await pool.query(
-    `UPDATE orders SET ${setClauses.join(', ')} WHERE order_id = $${idx} RETURNING *`,
-    values
-  );
-  return result.rows[0] || null;
+  return updateLocalOrder(id, fields);
 }
 
 async function deleteOrder(id) {
-  await pool.query('DELETE FROM orders WHERE order_id = $1', [id]);
+  if (dbAvailable) {
+    try {
+      await pool.query('DELETE FROM orders WHERE order_id = $1', [id]);
+      return;
+    } catch (e) {
+      console.error('DB deleteOrder failed, using local fallback:', e.message);
+    }
+  }
+  deleteLocalOrder(id);
 }
 
 async function getStats() {
-  const result = await pool.query(`
-    SELECT
-      COUNT(*)::int AS total_orders,
-      COALESCE(SUM(total), 0)::int AS total_revenue,
-      COALESCE(SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END), 0)::int AS pending_orders,
-      COALESCE(SUM(CASE WHEN status = 'confirmed' THEN 1 ELSE 0 END), 0)::int AS confirmed_orders,
-      COALESCE(SUM(CASE WHEN status = 'delivered' THEN 1 ELSE 0 END), 0)::int AS delivered_orders
-    FROM orders
-  `);
+  if (dbAvailable) {
+    try {
+      const result = await pool.query(`
+        SELECT
+          COUNT(*)::int AS total_orders,
+          COALESCE(SUM(total), 0)::int AS total_revenue,
+          COALESCE(SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END), 0)::int AS pending_orders,
+          COALESCE(SUM(CASE WHEN status = 'confirmed' THEN 1 ELSE 0 END), 0)::int AS confirmed_orders,
+          COALESCE(SUM(CASE WHEN status = 'delivered' THEN 1 ELSE 0 END), 0)::int AS delivered_orders
+        FROM orders
+      `);
+      const product = await getSiteData('product');
+      return {
+        totalOrders: result.rows[0].total_orders,
+        totalRevenue: result.rows[0].total_revenue,
+        pendingOrders: result.rows[0].pending_orders,
+        confirmedOrders: result.rows[0].confirmed_orders,
+        deliveredOrders: result.rows[0].delivered_orders,
+        stock: product.stock || 0,
+        soldCount: product.soldCount || 0,
+      };
+    } catch (e) {
+      console.error('DB getStats failed, using local fallback:', e.message);
+    }
+  }
+  const stats = getLocalStats();
   const product = await getSiteData('product');
-  return {
-    totalOrders: result.rows[0].total_orders,
-    totalRevenue: result.rows[0].total_revenue,
-    pendingOrders: result.rows[0].pending_orders,
-    confirmedOrders: result.rows[0].confirmed_orders,
-    deliveredOrders: result.rows[0].delivered_orders,
-    stock: product.stock || 0,
-    soldCount: product.soldCount || 0,
-  };
+  return { ...stats, stock: product.stock || 0, soldCount: product.soldCount || 0 };
+}
+
+async function testDbConnection() {
+  if (!process.env.DATABASE_URL) return false;
+  try {
+    const client = await pool.connect();
+    client.release();
+    return true;
+  } catch (e) {
+    console.error('DB connection test failed:', e.message);
+    return false;
+  }
 }
 
 function sendTelegramNotification(order) {
   return new Promise((resolve) => {
     if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) { resolve(); return; }
     const adminUrl = PUBLIC_URL.replace(/\/+$/, '') + '/admin';
-    const text = `🛒 طلب جديد ${order.order_id}
+    const text = `🆕 طلب جديد ${order.order_id}
 👤 ${order.customer}
 📞 ${order.phone}
 📍 ${order.wilaya}${order.commune ? ' - ' + order.commune : ''}
@@ -270,11 +402,11 @@ function authMiddleware(req, res, next) {
     req.user = jwt.verify(header.split(' ')[1], JWT_SECRET);
     next();
   } catch (e) {
-    return res.status(401).json({ error: 'الجلسة منتهية. يرجى تسجيل الدخول مرة أخرى.' });
+    return res.status(401).json({ error: 'التوك منتهي. يرجى تسجيل الدخول مرة أخرى.' });
   }
 }
 
-app.post('/api/login', loginLimiter, async (req, res) => {
+app.post('/api/login', loginLimiter, asyncHandler(async (req, res) => {
   const { username, password } = req.body;
   if (!username || !password) {
     return res.status(400).json({ error: 'يرجى إدخال اسم المستخدم وكلمة المرور.' });
@@ -284,35 +416,46 @@ app.post('/api/login', loginLimiter, async (req, res) => {
   }
   const token = generateToken();
   res.json({ token, message: 'تم تسجيل الدخول بنجاح' });
-});
+}));
 
 app.get('/api/verify', authMiddleware, (req, res) => {
   res.json({ valid: true, username: req.user.username });
 });
 
-app.get('/api/product', async (req, res) => {
-  const data = await getSiteData('product');
-  res.json(data);
+app.get('/api/health', (req, res) => {
+  res.json({
+    status: 'ok',
+    db: dbAvailable ? 'postgresql' : 'file-fallback',
+    telegram: !!TELEGRAM_BOT_TOKEN,
+    telegramChatId: !!TELEGRAM_CHAT_ID,
+    publicUrl: PUBLIC_URL,
+    ordersCount: memoryOrders.length,
+  });
 });
 
-app.put('/api/product', authMiddleware, async (req, res) => {
+app.get('/api/product', asyncHandler(async (req, res) => {
+  const data = await getSiteData('product');
+  res.json(data);
+}));
+
+app.put('/api/product', authMiddleware, asyncHandler(async (req, res) => {
   const current = await getSiteData('product');
   const updated = { ...current, ...req.body };
   await setSiteData('product', updated);
   res.json({ message: 'تم حفظ المنتج بنجاح', product: updated });
-});
+}));
 
-app.get('/api/content', async (req, res) => {
+app.get('/api/content', asyncHandler(async (req, res) => {
   const data = await getSiteData('content');
   res.json(data);
-});
+}));
 
-app.put('/api/content', authMiddleware, async (req, res) => {
+app.put('/api/content', authMiddleware, asyncHandler(async (req, res) => {
   await setSiteData('content', req.body);
   res.json({ message: 'تم حفظ المحتوى بنجاح' });
-});
+}));
 
-app.get('/api/orders', authMiddleware, async (req, res) => {
+app.get('/api/orders', authMiddleware, asyncHandler(async (req, res) => {
   const orders = await getAllOrders();
   const mapped = orders.map(o => ({
     id: o.order_id,
@@ -330,46 +473,41 @@ app.get('/api/orders', authMiddleware, async (req, res) => {
     notes: o.notes || '',
   }));
   res.json(mapped);
-});
+}));
 
-app.post('/api/orders', async (req, res) => {
+app.post('/api/orders', asyncHandler(async (req, res) => {
   const { customer, phone, wilaya, commune, size, quantity, price } = req.body;
   if (!customer || !phone || !wilaya || !size) {
     return res.status(400).json({ error: 'يرجى ملء جميع الحقول المطلوبة.' });
   }
-  try {
-    const order = await createOrder({ customer, phone, wilaya, commune, size, quantity, price });
-    sendTelegramNotification(order).catch(() => {});
-    res.status(201).json({
-      message: 'تم استلام الطلب بنجاح',
-      order: {
-        id: order.order_id,
-        date: order.date || order.created_at,
-        customer: order.customer,
-        phone: order.phone,
-        wilaya: order.wilaya,
-        size: order.size,
-        quantity: order.quantity,
-        total: order.total,
-        status: order.status,
-      }
-    });
-  } catch (e) {
-    console.error('Create order error:', e.message);
-    res.status(500).json({ error: 'حدث خطأ في حفظ الطلب. يرجى المحاولة مرة أخرى.' });
-  }
-});
+  const order = await createOrder({ customer, phone, wilaya, commune, size, quantity, price });
+  sendTelegramNotification(order).catch(() => {});
+  res.status(201).json({
+    message: 'تم استلام الطلب بنجاح',
+    order: {
+      id: order.order_id,
+      date: order.date || order.created_at,
+      customer: order.customer,
+      phone: order.phone,
+      wilaya: order.wilaya,
+      size: order.size,
+      quantity: order.quantity,
+      total: order.total,
+      status: order.status,
+    }
+  });
+}));
 
-app.put('/api/orders/:id', authMiddleware, async (req, res) => {
+app.put('/api/orders/:id', authMiddleware, asyncHandler(async (req, res) => {
   const order = await updateOrder(req.params.id, req.body);
   if (!order) return res.status(404).json({ error: 'الطلب غير موجود.' });
   res.json({ message: 'تم تحديث الطلب', order: { id: order.order_id, ...order } });
-});
+}));
 
-app.delete('/api/orders/:id', authMiddleware, async (req, res) => {
+app.delete('/api/orders/:id', authMiddleware, asyncHandler(async (req, res) => {
   await deleteOrder(req.params.id);
   res.json({ message: 'تم حذف الطلب' });
-});
+}));
 
 app.post('/api/upload', authMiddleware, upload.single('image'), (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'لم يتم رفع أي صورة.' });
@@ -385,7 +523,7 @@ app.post('/api/upload/gallery', authMiddleware, upload.fields([
   { name: 'back', maxCount: 1 },
   { name: 'detail', maxCount: 1 },
   { name: 'model', maxCount: 1 }
-]), async (req, res) => {
+]), asyncHandler(async (req, res) => {
   const product = await getSiteData('product');
   const gallery = product.galleryImages || {};
   const urls = {};
@@ -398,8 +536,8 @@ app.post('/api/upload/gallery', authMiddleware, upload.fields([
   });
   product.galleryImages = gallery;
   await setSiteData('product', product);
-  res.json({ message: 'تم تحديث صور المعرض', urls });
-});
+  res.json({ message: 'تم تحديث معرض الصور', urls });
+}));
 
 app.delete('/api/upload/:filename', authMiddleware, (req, res) => {
   const filePath = path.join(uploadsDir, req.params.filename);
@@ -411,21 +549,16 @@ app.delete('/api/upload/:filename', authMiddleware, (req, res) => {
   }
 });
 
-app.get('/api/stats', authMiddleware, async (req, res) => {
-  try {
-    const stats = await getStats();
-    res.json(stats);
-  } catch (e) {
-    console.error('Stats error:', e.message);
-    res.json({ totalOrders: 0, totalRevenue: 0, pendingOrders: 0, confirmedOrders: 0, deliveredOrders: 0, stock: 0, soldCount: 0 });
-  }
-});
+app.get('/api/stats', authMiddleware, asyncHandler(async (req, res) => {
+  const stats = await getStats();
+  res.json(stats);
+}));
 
-app.get('/api/public/site-data', async (req, res) => {
+app.get('/api/public/site-data', asyncHandler(async (req, res) => {
   const product = await getSiteData('product');
   const content = await getSiteData('content');
   res.json({ product, content });
-});
+}));
 
 app.use((err, req, res, next) => {
   if (err instanceof multer.MulterError) {
@@ -437,7 +570,7 @@ app.use((err, req, res, next) => {
   if (err.message && err.message.includes('الامتدادات')) {
     return res.status(400).json({ error: err.message });
   }
-  console.error(err);
+  console.error('Server error:', err);
   res.status(500).json({ error: 'حدث خطأ في الخادم.' });
 });
 
@@ -455,6 +588,8 @@ process.on('uncaughtException', (err) => { console.error('Uncaught exception:', 
 async function start() {
   try {
     await migrate();
+    dbAvailable = await testDbConnection();
+    console.log('Database:', dbAvailable ? 'PostgreSQL connected' : 'No PostgreSQL (using file fallback)');
   } catch (e) {
     console.error('Migration warning (may be normal for non-DB env):', e.message);
   }
@@ -468,8 +603,9 @@ async function start() {
     console.log(`  اسم المستخدم:  ${ADMIN_USERNAME}`);
     console.log(`  كلمة المرور:   ${ADMIN_PASSWORD ? '****' : 'غير معينة'}`);
     console.log(`  ` + '-'.repeat(50));
-    console.log(`  قاعدة البيانات: ${process.env.DATABASE_URL ? 'PostgreSQL' : 'غير متصلة'}`);
+    console.log(`  قاعدة البيانات: ${dbAvailable ? 'PostgreSQL' : 'ملف JSON (محلي)'}`);
     console.log(`  إشعارات التليغرام: ${TELEGRAM_BOT_TOKEN ? 'مفعلة' : 'غير مفعلة'}`);
+    console.log(`  الرابط العام:  ${PUBLIC_URL}`);
     console.log(`  ` + '='.repeat(50) + `\n`);
   });
 }
