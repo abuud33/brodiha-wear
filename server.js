@@ -95,21 +95,44 @@ pool.on('error', (err) => {
   console.error('Unexpected pool error:', err.message);
 });
 
-async function getSiteData(key) {
-  try {
-    const result = await pool.query('SELECT value FROM site_data WHERE key = $1', [key]);
-    return result.rows.length > 0 ? result.rows[0].value : {};
-  } catch (e) {
-    console.error('getSiteData error:', e.message);
-    return {};
+const SITE_DATA_FILE = path.join(DATA_DIR, 'site_data.json');
+let memorySiteData = {};
+try {
+  if (fs.existsSync(SITE_DATA_FILE)) {
+    memorySiteData = JSON.parse(fs.readFileSync(SITE_DATA_FILE, 'utf8'));
   }
+} catch (e) { memorySiteData = {}; }
+
+function saveSiteDataToFile() {
+  try { fs.writeFileSync(SITE_DATA_FILE, JSON.stringify(memorySiteData, null, 2), 'utf8'); } catch (e) {}
+}
+
+async function getSiteData(key) {
+  if (dbAvailable) {
+    try {
+      const result = await pool.query('SELECT value FROM site_data WHERE key = $1', [key]);
+      return result.rows.length > 0 ? result.rows[0].value : {};
+    } catch (e) {
+      console.error('getSiteData error:', e.message);
+    }
+  }
+  return memorySiteData[key] || {};
 }
 
 async function setSiteData(key, value) {
-  await pool.query(
-    'INSERT INTO site_data (key, value, updated_at) VALUES ($1, $2::jsonb, NOW()) ON CONFLICT (key) DO UPDATE SET value = $2::jsonb, updated_at = NOW()',
-    [key, JSON.stringify(value)]
-  );
+  if (dbAvailable) {
+    try {
+      await pool.query(
+        'INSERT INTO site_data (key, value, updated_at) VALUES ($1, $2::jsonb, NOW()) ON CONFLICT (key) DO UPDATE SET value = $2::jsonb, updated_at = NOW()',
+        [key, JSON.stringify(value)]
+      );
+      return;
+    } catch (e) {
+      console.error('setSiteData error:', e.message);
+    }
+  }
+  memorySiteData[key] = value;
+  saveSiteDataToFile();
 }
 
 function getNextOrderId() {
@@ -169,11 +192,13 @@ function deleteLocalOrder(id) {
 function getLocalStats() {
   const orders = memoryOrders;
   const totalOrders = orders.length;
-  const totalRevenue = orders.reduce((s, o) => s + (parseInt(o.total) || 0), 0);
+  const delivered = orders.filter(o => o.status === 'delivered');
+  const totalRevenue = delivered.reduce((s, o) => s + (parseInt(o.total) || 0), 0);
   const pendingOrders = orders.filter(o => o.status === 'pending').length;
   const confirmedOrders = orders.filter(o => o.status === 'confirmed').length;
-  const deliveredOrders = orders.filter(o => o.status === 'delivered').length;
-  return { totalOrders, totalRevenue, pendingOrders, confirmedOrders, deliveredOrders };
+  const cancelledOrders = orders.filter(o => o.status === 'cancelled').length;
+  const deliveredOrders = delivered.length;
+  return { totalOrders, totalRevenue, pendingOrders, confirmedOrders, deliveredOrders, cancelledOrders };
 }
 
 let dbAvailable = false;
@@ -268,10 +293,11 @@ async function getStats() {
       const result = await pool.query(`
         SELECT
           COUNT(*)::int AS total_orders,
-          COALESCE(SUM(total), 0)::int AS total_revenue,
+          COALESCE(SUM(CASE WHEN status = 'delivered' THEN total ELSE 0 END), 0)::int AS total_revenue,
           COALESCE(SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END), 0)::int AS pending_orders,
           COALESCE(SUM(CASE WHEN status = 'confirmed' THEN 1 ELSE 0 END), 0)::int AS confirmed_orders,
-          COALESCE(SUM(CASE WHEN status = 'delivered' THEN 1 ELSE 0 END), 0)::int AS delivered_orders
+          COALESCE(SUM(CASE WHEN status = 'delivered' THEN 1 ELSE 0 END), 0)::int AS delivered_orders,
+          COALESCE(SUM(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END), 0)::int AS cancelled_orders
         FROM orders
       `);
       const product = await getSiteData('product');
@@ -281,6 +307,7 @@ async function getStats() {
         pendingOrders: result.rows[0].pending_orders,
         confirmedOrders: result.rows[0].confirmed_orders,
         deliveredOrders: result.rows[0].delivered_orders,
+        cancelledOrders: result.rows[0].cancelled_orders,
         stock: product.stock || 0,
         soldCount: product.soldCount || 0,
       };
@@ -290,7 +317,7 @@ async function getStats() {
   }
   const stats = getLocalStats();
   const product = await getSiteData('product');
-  return { ...stats, stock: product.stock || 0, soldCount: product.soldCount || 0 };
+  return { ...stats, cancelledOrders: stats.cancelledOrders || 0, stock: product.stock || 0, soldCount: product.soldCount || 0 };
 }
 
 async function testDbConnection() {
@@ -430,6 +457,7 @@ app.get('/api/health', (req, res) => {
     telegramChatId: !!TELEGRAM_CHAT_ID,
     publicUrl: PUBLIC_URL,
     ordersCount: memoryOrders.length,
+    siteDataKeys: Object.keys(memorySiteData),
   });
 });
 
@@ -527,16 +555,34 @@ app.post('/api/upload/gallery', authMiddleware, upload.fields([
   const product = await getSiteData('product');
   const gallery = product.galleryImages || {};
   const urls = {};
-  ['front', 'back', 'detail', 'model'].forEach(key => {
+  for (const key of ['front', 'back', 'detail', 'model']) {
     if (req.files && req.files[key] && req.files[key][0]) {
-      const url = '/uploads/' + req.files[key][0].filename;
-      gallery[key] = url;
-      urls[key] = url;
+      const file = req.files[key][0];
+      const b64 = fs.readFileSync(file.path, 'base64');
+      const mime = file.mimetype || 'image/jpeg';
+      gallery[key] = `data:${mime};base64,${b64}`;
+      urls[key] = `/api/image/${key}`;
     }
-  });
+  }
   product.galleryImages = gallery;
   await setSiteData('product', product);
   res.json({ message: 'تم تحديث معرض الصور', urls });
+}));
+
+app.get('/api/image/:key', asyncHandler(async (req, res) => {
+  const product = await getSiteData('product');
+  const gallery = product.galleryImages || {};
+  const data = gallery[req.params.key];
+  if (!data) return res.status(404).json({ error: 'الصورة غير موجودة' });
+  if (data.startsWith('data:')) {
+    const parts = data.split(',');
+    const buf = Buffer.from(parts[1], 'base64');
+    const mime = parts[0].split(';')[0].split(':')[1] || 'image/jpeg';
+    res.set('Content-Type', mime);
+    res.set('Cache-Control', 'public, max-age=31536000');
+    return res.send(buf);
+  }
+  res.redirect(data);
 }));
 
 app.delete('/api/upload/:filename', authMiddleware, (req, res) => {

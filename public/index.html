@@ -1284,14 +1284,15 @@ const GALLERY = { front: null, back: null, detail: null, model: null };
     if (p.galleryImages) {
       Object.assign(GALLERY, p.galleryImages);
       const ts = '?t=' + Date.now();
+      function imgUrl(url) { return url && url.startsWith('data:') ? url : (url + ts); }
       const mainImg = document.getElementById('mainImage');
-      if (GALLERY.front && mainImg) mainImg.src = GALLERY.front + ts;
+      if (GALLERY.front && mainImg) mainImg.src = GALLERY.front.startsWith('data:') ? GALLERY.front : GALLERY.front + ts;
       const thumbs = document.querySelectorAll('.thumb-item');
       if (thumbs.length >= 4) {
-        if (GALLERY.front) thumbs[0].querySelector('img').src = GALLERY.front + ts;
-        if (GALLERY.back) thumbs[1].querySelector('img').src = GALLERY.back + ts;
-        if (GALLERY.detail) thumbs[2].querySelector('img').src = GALLERY.detail + ts;
-        if (GALLERY.model) thumbs[3].querySelector('img').src = GALLERY.model + ts;
+        if (GALLERY.front) thumbs[0].querySelector('img').src = imgUrl(GALLERY.front);
+        if (GALLERY.back) thumbs[1].querySelector('img').src = imgUrl(GALLERY.back);
+        if (GALLERY.detail) thumbs[2].querySelector('img').src = imgUrl(GALLERY.detail);
+        if (GALLERY.model) thumbs[3].querySelector('img').src = imgUrl(GALLERY.model);
       }
     }
 
@@ -1361,7 +1362,7 @@ document.addEventListener('DOMContentLoaded', () => {
       thumbItems.forEach(t => t.classList.remove('active'));
       item.classList.add('active');
       const key = item.dataset.img;
-      if (GALLERY[key]) mainImage.src = GALLERY[key] + '?t=' + Date.now();
+      if (GALLERY[key]) mainImage.src = GALLERY[key].startsWith('data:') ? GALLERY[key] : GALLERY[key] + '?t=' + Date.now();
     });
   });
 
