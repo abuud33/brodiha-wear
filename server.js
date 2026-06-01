@@ -19,7 +19,7 @@ const ADMIN_USERNAME = process.env.ADMIN_USERNAME || 'admin';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'Admin@MCA2026';
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
 const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID || '';
-const PUBLIC_URL = process.env.PUBLIC_URL || `https://web-production-7c22c.up.railway.app`;
+const PUBLIC_URL = (process.env.PUBLIC_URL && !process.env.PUBLIC_URL.includes('your-app')) ? process.env.PUBLIC_URL : `https://web-production-7c22c.up.railway.app`;
 
 function asyncHandler(fn) {
   return (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
