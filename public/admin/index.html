@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة التحكم - Polo MCA</title>
+<meta name="robots" content="noindex, nofollow">
+<script src="https://cdn.tailwindcss.com">
+</script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        mca: { green: '#006341', 'green-light': '#008751', 'green-dark': '#004a30', red: '#DA291C' }
+      }
+    }
+  }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: 'Cairo', sans-serif;
+  background: #f0f2f5;
+  color: #1a1a2e;
+  direction: rtl;
+  margin: 0;
+}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #006341; border-radius: 3px; }
+.sidebar { width: 260px; background: #00160e; position: fixed; top: 0; right: 0; bottom: 0; z-index: 50; transition: transform 0.3s ease; }
+.sidebar a { display: flex; align-items: center; gap: 12px; padding: 14px 20px; color: rgba(255,255,255,0.6); text-decoration: none; border-radius: 10px; margin: 2px 10px; transition: all 0.2s; font-weight: 600; }
+.sidebar a:hover, .sidebar a.active { background: rgba(255,255,255,0.08); color: white; }
+.sidebar a.active { background: #006341; color: white; }
+.main-content { margin-right: 260px; padding: 24px; min-height: 100vh; }
+.stat-card { background: white; border-radius: 16px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); transition: all 0.3s; }
+.stat-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); transform: translateY(-2px); }
+.form-input { width: 100%; padding: 12px 14px; border: 2px solid #e0e0e0; border-radius: 10px; font-family: 'Cairo', sans-serif; font-size: 0.95rem; transition: all 0.2s; outline: none; }
+.form-input:focus { border-color: #006341; box-shadow: 0 0 0 3px rgba(0,99,65,0.1); }
+.form-label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 0.9rem; color: #333; }
+.btn { padding: 10px 24px; border-radius: 10px; font-weight: 700; font-size: 0.95rem; border: none; cursor: pointer; transition: all 0.2s; font-family: 'Cairo', sans-serif; }
+.btn-primary { background: #006341; color: white; }
+.btn-primary:hover { background: #004a30; }
+.btn-danger { background: #DA291C; color: white; }
+.btn-danger:hover { background: #B82217; }
+.btn-outline { background: transparent; border: 2px solid #e0e0e0; color: #333; }
+.btn-outline:hover { border-color: #006341; color: #006341; }
+.card { background: white; border-radius: 16px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: right; padding: 12px 14px; font-weight: 700; font-size: 0.85rem; color: #666; border-bottom: 2px solid #eee; }
+td { padding: 12px 14px; border-bottom: 1px solid #f0f0f0; font-size: 0.9rem; }
+tr:hover td { background: #f8faf8; }
+.badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }
+.badge-pending { background: #fff3e0; color: #e65100; }
+.badge-confirmed { background: #e3f2fd; color: #1565c0; }
+.badge-shipped { background: #f3e5f5; color: #7b1fa2; }
+.badge-delivered { background: #e8f5e9; color: #2e7d32; }
+.badge-cancelled { background: #ffebee; color: #c62828; }
+.login-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #00160e 0%, #004a30 50%, #00160e 100%); }
+.login-box { background: white; border-radius: 20px; padding: 40px; width: 100%; max-width: 420px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px); z-index: 9999; padding: 14px 28px; border-radius: 12px; font-weight: 700; transition: transform 0.4s ease; font-family: 'Cairo', sans-serif; }
+.toast.show { transform: translateX(-50%) translateY(0); }
+.toast.success { background: #006341; color: white; }
+.toast.error { background: #DA291C; color: white; }
+.loading { display: inline-block; width: 20px; height: 20px; border: 3px solid rgba(255,255,255,0.3); border-radius: 50%; border-top-color: white; animation: spin 0.6s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.drop-zone { border: 2px dashed #ccc; border-radius: 12px; padding: 30px; text-align: center; cursor: pointer; transition: all 0.3s; background: #fafafa; }
+.drop-zone:hover, .drop-zone.dragover { border-color: #006341; background: #f0faf5; }
+.drop-zone.has-image { padding: 8px; border-style: solid; border-color: #006341; }
+.gallery-preview { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.gallery-preview .img-wrap { position: relative; border-radius: 10px; overflow: hidden; aspect-ratio: 1; background: #f5f5f5; }
+.gallery-preview .img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+.gallery-preview .img-wrap .delete-btn { position: absolute; top: 6px; left: 6px; width: 28px; height: 28px; border-radius: 50%; background: rgba(218,41,28,0.9); color: white; border: none; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.2s; }
+.gallery-preview .img-wrap:hover .delete-btn { opacity: 1; }
+.empty-state { text-align: center; padding: 40px; color: #999; }
+.mobile-toggle { display: none; position: fixed; top: 16px; right: 16px; z-index: 60; background: #00160e; color: white; border: none; width: 44px; height: 44px; border-radius: 10px; cursor: pointer; font-size: 24px; align-items: center; justify-content: center; }
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(260px); }
+  .sidebar.open { transform: translateX(0); }
+  .main-content { margin-right: 0; padding: 16px; padding-top: 70px; }
+  .mobile-toggle { display: flex; }
+}
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const state = {
+  token: localStorage.getItem('mca_admin_token') || null,
+  page: 'dashboard',
+  product: null,
+  content: null,
+  orders: [],
+  stats: null,
+  loading: false
+};
+async function api(url, options = {}) {
+  const fullUrl = API_BASE + url;
+  const headers = { ...options.headers };
+  if (state.token) headers['Authorization'] = 'Bearer ' + state.token;
+  const isFormData = !!options.formData;
+  if (!isFormData) headers['Content-Type'] = 'application/json';
+  const fetchOpts = { method: options.method || 'GET', headers };
+  if (isFormData) {
+    fetchOpts.body = options.formData;
+  } else if (options.body) {
+    fetchOpts.body = options.body;
+  }
+  const res = await fetch(fullUrl, fetchOpts);
+  const data = await res.json();
+  if (!res.ok) {
+    if (res.status === 401) {
+      state.token = null;
+      localStorage.removeItem('mca_admin_token');
+      render();
+    }
+    throw new Error(data.error || 'حدث خطأ');
+  }
+  return data;
+}
+
+function showToast(msg, type = 'success') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast ' + type + ' show';
+  setTimeout(() => t.classList.remove('show'), 4000);
+}
+function render() {
+  const app = document.getElementById('app');
+  if (!state.token) { app.innerHTML = renderLogin(); return; }
+  app.innerHTML = renderDashboard();
+  initSidebar();
+  loadPage(state.page);
+}
+
+function renderLogin() {
+  return `<div class="login-page">
+    <div class="login-box">
+      <div class="text-center mb-8">
+        <div class="text-4xl mb-2">👕</div>
+        <h1 class="text-2xl font-black">لوحة التحكم</h1>
+        <p class="text-gray-500 text-sm">Polo MCA - إدارة المتجر</p>
+      </div>
+      <div id="loginError" class="bg-[#ffebee] text-[#c62828] text-sm font-bold p-3 rounded-xl mb-4" style="display:none"></div>
+      <form id="loginForm">
+        <div class="mb-4">
+          <label class="form-label">اسم المستخدم</label>
+          <input type="text" id="loginUser" class="form-input" placeholder="أدخل اسم المستخدم" required autofocus>
+        </div>
+        <div class="mb-6">
+          <label class="form-label">كلمة المرور</label>
+          <input type="password" id="loginPass" class="form-input" placeholder="أدخل كلمة المرور" required>
+        </div>
+        <button type="submit" class="btn btn-primary w-full text-lg py-4" id="loginBtn">
+          <span id="loginText">تسجيل الدخول</span>
+          <span id="loginSpinner" class="loading" style="display:none"></span>
+        </button>
+        <div class="text-center text-gray-400 text-xs mt-4 p-3 bg-gray-50 rounded-xl">
+          <p class="font-bold text-gray-500 mb-1">💡 بيانات الدخول</p>
+          <p>تم تعيينها عبر متغيرات البيئة في Railway.</p>
+          <p class="text-gray-400 mt-1">إذا نسيت كلمة المرور، راجع متغير <strong>ADMIN_PASSWORD</strong> في Railway Dashboard.</p>
+        </div>
+      </form>
+    </div>
+  </div>`;
+}
+
+function renderDashboard() {
+  return `
+  <button class="mobile-toggle" id="mobileToggle">☰</button>
+
+  <div class="sidebar" id="sidebar">
+    <div class="p-5 text-center border-b border-white/10">
+      <div class="text-2xl mb-1">👕</div>
+      <div class="text-white font-bold">Polo MCA</div>
+      <div class="text-white/40 text-xs">لوحة التحكم</div>
+    </div>
+    <nav class="mt-4" id="sidebarNav">
+      <a href="#" data-page="dashboard" class="active">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+        لوحة الإحصائيات
+      </a>
+      <a href="#" data-page="product" class="">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+        إدارة المنتج
+      </a>
+      <a href="#" data-page="gallery" class="">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        معرض الصور
+      </a>
+      <a href="#" data-page="content" class="">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+        المحتوى والنصوص
+      </a>
+      <a href="#" data-page="orders" class="">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+        الطلبات
+      </a>
+      <a href="#" data-page="settings" class="">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        الإعدادات
+      </a>
+    </nav>
+    <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-white/10">
+      <button id="logoutBtn" class="flex items-center gap-2 text-white/50 hover:text-[#DA291C] transition w-full text-right py-2 px-3 rounded-lg hover:bg-white/5">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        تسجيل الخروج
+      </button>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div id="pageContent">
+      <div class="text-center py-20 text-gray-400">
+        <div class="loading" style="border-top-color:#006341;border-color:#ddd;border-width:4px;width:40px;height:40px"></div>
+        <p class="mt-4">جاري التحميل...</p>
+      </div>
+    </div>
+  </div>`;
+}
+async function loadPage(page) {
+  state.page = page;
+  document.querySelectorAll('#sidebarNav a').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === page);
+  });
+  const container = document.getElementById('pageContent');
+  try {
+    switch (page) {
+      case 'dashboard': await loadDashboard(container); break;
+      case 'product': await loadProductEditor(container); break;
+      case 'gallery': await loadGallery(container); break;
+      case 'content': await loadContentEditor(container); break;
+      case 'orders': await loadOrders(container); break;
+      case 'settings': loadSettings(container); break;
+    }
+  } catch (e) {
+    container.innerHTML = `<div class="card text-center py-10 text-[#DA291C] font-bold"><p>${e.message}</p></div>`;
+  }
+}
+async function loadDashboard(container) {
+  const stats = await api('/api/stats');
+  const product = await api('/api/product');
+  container.innerHTML = `
+    <div class="flex items-center justify-between mb-6">
+      <h1 class="text-2xl font-black">لوحة الإحصائيات</h1>
+      <span class="text-gray-400 text-sm">آخر تحديث: ${new Date().toLocaleString('ar-DZ')}</span>
+    </div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div class="stat-card">
+        <div class="text-gray-400 text-sm font-bold mb-1">إجمالي الطلبات</div>
+        <div class="text-3xl font-black">${stats.totalOrders}</div>
+        <div class="text-xs text-gray-400 mt-1">جميع الطلبات</div>
+      </div>
+      <div class="stat-card">
+        <div class="text-gray-400 text-sm font-bold mb-1">الإيرادات</div>
+        <div class="text-3xl font-black text-[#006341]">${stats.totalRevenue.toLocaleString()}</div>
+        <div class="text-xs text-gray-400 mt-1">دينار جزائري</div>
+      </div>
+      <div class="stat-card">
+        <div class="text-gray-400 text-sm font-bold mb-1">قيد الانتظار</div>
+        <div class="text-3xl font-black text-[#e65100]">${stats.pendingOrders}</div>
+        <div class="text-xs text-gray-400 mt-1">بانتظار التأكيد</div>
+      </div>
+      <div class="stat-card">
+        <div class="text-gray-400 text-sm font-bold mb-1">تم التوصيل</div>
+        <div class="text-3xl font-black text-[#2e7d32]">${stats.deliveredOrders}</div>
+        <div class="text-xs text-gray-400 mt-1">تم التسليم بنجاح</div>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-4 mb-8">
+      <div class="stat-card">
+        <div class="text-gray-400 text-sm font-bold mb-1">المخزون المتبقي</div>
+        <div class="text-3xl font-black">${stats.stock}</div>
+        <div class="text-xs text-gray-400 mt-1">قطعة متوفرة</div>
+      </div>
+      <div class="stat-card">
+        <div class="text-gray-400 text-sm font-bold mb-1">تم البيع</div>
+        <div class="text-3xl font-black text-[#DA291C]">${stats.soldCount.toLocaleString()}</div>
+        <div class="text-xs text-gray-400 mt-1">قطعة مباعة</div>
+      </div>
+    </div>
+    <div class="card">
+      <h2 class="font-bold text-lg mb-4">الطلبات الأخيرة</h2>
+      <div id="recentOrders"></div>
+    </div>
+  `;
+  const orders = await api('/api/orders');
+  const recent = orders.slice(0, 5);
+  if (recent.length === 0) {
+    document.getElementById('recentOrders').innerHTML = '<div class="empty-state">لا توجد طلبات بعد</div>';
+  } else {
+    document.getElementById('recentOrders').innerHTML = `<div class="table-wrap"><table>
+      <thead><tr><th>#</th><th>العميل</th><th>الهاتف</th><th>المبلغ</th><th>الحالة</th><th>التاريخ</th></tr></thead>
+      <tbody>${recent.map(o => `<tr>
+        <td class="font-bold text-xs">${o.id}</td>
+        <td>${o.customer}</td>
+        <td dir="ltr" class="text-left">${o.phone}</td>
+        <td class="font-bold">${o.total.toLocaleString()} د.ج</td>
+        <td>${statusBadge(o.status)}</td>
+        <td class="text-xs text-gray-400">${new Date(o.date).toLocaleDateString('ar-DZ')}</td>
+      </tr>`).join('')}</tbody>
+    </table></div>`;
+  }
+}
+async function loadProductEditor(container) {
+  const p = await api('/api/product');
+  state.product = p;
+  container.innerHTML = `
+    <div class="flex items-center justify-between mb-6">
+      <h1 class="text-2xl font-black">إدارة المنتج</h1>
+      <span class="text-sm text-gray-400">تعديل معلومات المنتج الرئيسي</span>
+    </div>
+    <form id="productForm" class="card space-y-5">
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label class="form-label">اسم المنتج</label>
+          <input type="text" class="form-input" id="pName" value="${esc(p.name)}">
+        </div>
+        <div>
+          <label class="form-label">السعر (د.ج)</label>
+          <input type="number" class="form-input" id="pPrice" value="${p.price}">
+        </div>
+        <div>
+          <label class="form-label">السعر القديم (د.ج)</label>
+          <input type="number" class="form-input" id="pOldPrice" value="${p.oldPrice}">
+        </div>
+        <div>
+          <label class="form-label">المخزون</label>
+          <input type="number" class="form-input" id="pStock" value="${p.stock}">
+        </div>
+        <div>
+          <label class="form-label">عدد القطع المباعة</label>
+          <input type="number" class="form-input" id="pSold" value="${p.soldCount}">
+        </div>
+        <div>
+          <label class="form-label">الوسم (Badge)</label>
+          <input type="text" class="form-input" id="pBadge" value="${esc(p.badge || '')}">
+        </div>
+      </div>
+      <div>
+        <label class="form-label">الوصف</label>
+        <textarea class="form-input" id="pDesc" rows="3">${esc(p.description || '')}</textarea>
+      </div>
+      <div>
+        <label class="form-label">العنوان الفرعي (يظهر تحت الاسم)</label>
+        <input type="text" class="form-input" id="pSubtitle" value="${esc(p.subtitle || '')}">
+      </div>
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label class="form-label">التقييم (1-5)</label>
+          <input type="number" class="form-input" id="pRating" min="1" max="5" value="${p.rating || 5}">
+        </div>
+        <div>
+          <label class="form-label">عدد التقييمات</label>
+          <input type="number" class="form-input" id="pReviews" value="${p.reviewsCount || 0}">
+        </div>
+      </div>
+      <div class="pt-4 border-t border-gray-100">
+        <h3 class="font-bold mb-3">المميزات (ميزة واحدة لكل سطر)</h3>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="form-label text-sm">عناوين المميزات</label>
+            <textarea class="form-input" id="pFeatures" rows="6" style="font-size:0.85rem">${(p.features || []).join('\n')}</textarea>
+          </div>
+          <div>
+            <label class="form-label text-sm">وصف كل ميزة (سطر مقابل لكل سطر)</label>
+            <textarea class="form-input" id="pFeatureDescs" rows="6" style="font-size:0.85rem">${(p.featureDescriptions || []).join('\n')}</textarea>
+          </div>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary text-lg px-10">💾 حفظ التغييرات</button>
+    </form>
+  `;
+  document.getElementById('productForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const features = document.getElementById('pFeatures').value.split('\n').filter(s => s.trim());
+    const featureDescriptions = document.getElementById('pFeatureDescs').value.split('\n').filter(s => s.trim());
+    const body = {
+      name: document.getElementById('pName').value,
+      subtitle: document.getElementById('pSubtitle').value,
+      price: parseInt(document.getElementById('pPrice').value) || 0,
+      oldPrice: parseInt(document.getElementById('pOldPrice').value) || 0,
+      stock: parseInt(document.getElementById('pStock').value) || 0,
+      soldCount: parseInt(document.getElementById('pSold').value) || 0,
+      badge: document.getElementById('pBadge').value,
+      description: document.getElementById('pDesc').value,
+      rating: parseInt(document.getElementById('pRating').value) || 5,
+      reviewsCount: parseInt(document.getElementById('pReviews').value) || 0,
+      features, featureDescriptions
+    };
+    await api('/api/product', { method: 'PUT', body: JSON.stringify(body) });
+    showToast('✅ تم حفظ المنتج بنجاح');
+  });
+}
+async function loadGallery(container) {
+  const p = await api('/api/product');
+  const gallery = p.galleryImages || {};
+  container.innerHTML = `
+    <div class="flex items-center justify-between mb-6">
+      <h1 class="text-2xl font-black">معرض الصور</h1>
+      <span class="text-sm text-gray-400">رفع صور المنتج (jpg, png, webp - حد أقصى 5MB)</span>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-5">
+      ${['front', 'back', 'detail', 'model'].map(key => `
+        <div class="card">
+          <h3 class="font-bold mb-3 capitalize">${key === 'front' ? 'الزاوية الأمامية' : key === 'back' ? 'الزاوية الخلفية' : key === 'detail' ? 'تفاصيل التطريز' : 'معروض على موديل'}</h3>
+          <div class="drop-zone ${gallery[key] ? 'has-image' : ''}" id="drop_${key}" data-key="${key}">
+            ${gallery[key] ? `<img src="${gallery[key]}?t=${Date.now()}" class="w-full h-48 object-cover rounded-lg" alt="${key}">` : '<div class="text-gray-400 py-8"><div class="text-3xl mb-2">📸</div><p>انقر أو اسحب صورة هنا</p></div>'}
+          </div>
+          <input type="file" id="file_${key}" accept="image/*" style="display:none">
+          <div class="flex gap-2 mt-3">
+            <button class="btn btn-primary text-sm upload-gallery-btn" data-key="${key}">📤 رفع صورة</button>
+            ${gallery[key] ? `<button class="btn btn-outline text-sm view-gallery-btn" data-src="${gallery[key]}">👁️ معاينة</button>` : ''}
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+  document.querySelectorAll('.upload-gallery-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.key;
+      document.getElementById('file_' + key).click();
+    });
+  });
+  document.querySelectorAll('.drop-zone').forEach(zone => {
+    zone.addEventListener('click', () => {
+      const key = zone.dataset.key;
+      document.getElementById('file_' + key).click();
+    });
+    zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('dragover'); });
+    zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+    zone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      zone.classList.remove('dragover');
+      const key = zone.dataset.key;
+      const file = e.dataTransfer.files[0];
+      if (file) uploadGalleryImage(key, file);
+    });
+  });
+  document.querySelectorAll('[id^="file_"]').forEach(input => {
+    input.addEventListener('change', () => {
+      const key = input.id.replace('file_', '');
+      if (input.files[0]) uploadGalleryImage(key, input.files[0]);
+    });
+  });
+  document.querySelectorAll('.view-gallery-btn').forEach(btn => {
+    btn.addEventListener('click', () => window.open(btn.dataset.src, '_blank'));
+  });
+}
+
+async function uploadGalleryImage(key, file) {
+  if (!file.type.startsWith('image/')) { showToast('الملف يجب أن يكون صورة', 'error'); return; }
+  if (file.size > 5 * 1024 * 1024) { showToast('حجم الصورة كبير جداً (حد أقصى 5MB)', 'error'); return; }
+  const formData = new FormData();
+  formData.append(key, file);
+  try {
+    await api('/api/upload/gallery', { method: 'POST', formData, headers: {} });
+    showToast(`✅ تم رفع صورة ${key} بنجاح`);
+    loadGallery(document.getElementById('pageContent'));
+  } catch (e) {
+    showToast(e.message, 'error');
+  }
+}
+async function loadContentEditor(container) {
+  const c = await api('/api/content');
+  state.content = c;
+  container.innerHTML = `
+    <div class="flex items-center justify-between mb-6">
+      <h1 class="text-2xl font-black">المحتوى والنصوص</h1>
+      <span class="text-sm text-gray-400">تعديل النصوص والعناوين في الموقع</span>
+    </div>
+    <form id="contentForm" class="space-y-5">
+      <div class="card">
+        <h3 class="font-bold text-lg mb-4">🔝 القسم العلوي (Hero)</h3>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="form-label">العنوان الرئيسي</label>
+            <input type="text" class="form-input" id="cHeroTitle" value="${esc(c.hero?.title || '')}">
+          </div>
+          <div>
+            <label class="form-label">الكلمة المميزة (بالأحمر)</label>
+            <input type="text" class="form-input" id="cHeroHighlight" value="${esc(c.hero?.highlight || '')}">
+          </div>
+          <div>
+            <label class="form-label">العنوان الفرعي</label>
+            <input type="text" class="form-input" id="cHeroSubtitle" value="${esc(c.hero?.subtitle || '')}">
+          </div>
+          <div>
+            <label class="form-label">الوسم (Badge)</label>
+            <input type="text" class="form-input" id="cHeroBadge" value="${esc(c.hero?.badge || '')}">
+          </div>
+          <div>
+            <label class="form-label">نص الزر</label>
+            <input type="text" class="form-input" id="cHeroCta" value="${esc(c.hero?.cta || '')}">
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="font-bold text-lg mb-4">🔥 قسم العرض المحدود</h3>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="form-label">نص الوسم</label>
+            <input type="text" class="form-input" id="cOfferBadge" value="${esc(c.limitedOffer?.badge || '')}">
+          </div>
+          <div>
+            <label class="form-label">العنوان</label>
+            <input type="text" class="form-input" id="cOfferTitle" value="${esc(c.limitedOffer?.title || '')}">
+          </div>
+          <div>
+            <label class="form-label">العنوان الفرعي</label>
+            <input type="text" class="form-input" id="cOfferSubtitle" value="${esc(c.limitedOffer?.subtitle || '')}">
+          </div>
+          <div>
+            <label class="form-label">نسبة الخصم (%)</label>
+            <input type="number" class="form-input" id="cOfferDiscount" value="${c.limitedOffer?.discountPercent || 24}">
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="font-bold text-lg mb-4">💬 الأسئلة الشائعة (FAQ)</h3>
+        <div id="faqContainer">
+          ${(c.faq || []).map((item, i) => `
+            <div class="faq-item mb-3 p-4 bg-gray-50 rounded-xl">
+              <div class="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="form-label text-sm">السؤال</label>
+                  <input type="text" class="form-input" name="faq_q" value="${esc(item.question)}">
+                </div>
+                <div>
+                  <label class="form-label text-sm">الإجابة</label>
+                  <textarea class="form-input" name="faq_a" rows="2">${esc(item.answer)}</textarea>
+                </div>
+              </div>
+              <button type="button" class="btn btn-danger text-sm mt-2 faq-remove" style="padding:6px 14px">✕ حذف</button>
+            </div>
+          `).join('')}
+        </div>
+        <button type="button" id="addFaqBtn" class="btn btn-outline mt-2">+ إضافة سؤال</button>
+      </div>
+      <div class="card">
+        <h3 class="font-bold text-lg mb-4">📱 التذييل (Footer)</h3>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="form-label">رقم الواتساب (بدون +)</label>
+            <input type="text" class="form-input" id="cFooterWhatsapp" value="${esc(c.footer?.whatsapp || '')}">
+          </div>
+          <div>
+            <label class="form-label">رابط فيسبوك</label>
+            <input type="text" class="form-input" id="cFooterFacebook" value="${esc(c.footer?.facebook || '')}">
+          </div>
+          <div>
+            <label class="form-label">رابط إنستغرام</label>
+            <input type="text" class="form-input" id="cFooterInstagram" value="${esc(c.footer?.instagram || '')}">
+          </div>
+          <div style="grid-column:span 2">
+            <label class="form-label">النص التعريفي</label>
+            <textarea class="form-input" id="cFooterAbout" rows="2">${esc(c.footer?.about || '')}</textarea>
+          </div>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary text-lg px-10">💾 حفظ جميع التغييرات</button>
+    </form>
+  `;
+  document.getElementById('addFaqBtn').addEventListener('click', () => {
+    const container = document.getElementById('faqContainer');
+    const div = document.createElement('div');
+    div.className = 'faq-item mb-3 p-4 bg-gray-50 rounded-xl';
+    div.innerHTML = `
+      <div class="grid sm:grid-cols-2 gap-3">
+        <div><label class="form-label text-sm">السؤال</label><input type="text" class="form-input" name="faq_q" value=""></div>
+        <div><label class="form-label text-sm">الإجابة</label><textarea class="form-input" name="faq_a" rows="2"></textarea></div>
+      </div>
+      <button type="button" class="btn btn-danger text-sm mt-2 faq-remove" style="padding:6px 14px">✕ حذف</button>
+    `;
+    container.appendChild(div);
+    div.querySelector('.faq-remove').addEventListener('click', () => div.remove());
+  });
+  document.querySelectorAll('.faq-remove').forEach(btn => {
+    btn.addEventListener('click', () => btn.closest('.faq-item').remove());
+  });
+  document.getElementById('contentForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const faqItems = document.querySelectorAll('.faq-item');
+    const faq = Array.from(faqItems).map(item => ({
+      question: item.querySelector('[name="faq_q"]').value,
+      answer: item.querySelector('[name="faq_a"]').value
+    }));
+    const body = {
+      hero: {
+        title: document.getElementById('cHeroTitle').value,
+        highlight: document.getElementById('cHeroHighlight').value,
+        subtitle: document.getElementById('cHeroSubtitle').value,
+        badge: document.getElementById('cHeroBadge').value,
+        cta: document.getElementById('cHeroCta').value,
+        trustItems: ['Livraison 58 Wilayas', 'Paiement à la livraison', 'Qualité Premium', 'Broderie professionnelle']
+      },
+      limitedOffer: {
+        badge: document.getElementById('cOfferBadge').value,
+        title: document.getElementById('cOfferTitle').value,
+        subtitle: document.getElementById('cOfferSubtitle').value,
+        discountPercent: parseInt(document.getElementById('cOfferDiscount').value) || 24
+      },
+      faq,
+      footer: {
+        whatsapp: document.getElementById('cFooterWhatsapp').value,
+        facebook: document.getElementById('cFooterFacebook').value,
+        instagram: document.getElementById('cFooterInstagram').value,
+        about: document.getElementById('cFooterAbout').value
+      }
+    };
+    await api('/api/content', { method: 'PUT', body: JSON.stringify(body) });
+    showToast('✅ تم حفظ المحتوى بنجاح');
+  });
+}
+async function loadOrders(container) {
+  const orders = await api('/api/orders');
+  state.orders = orders;
+  container.innerHTML = `
+    <div class="flex items-center justify-between mb-6">
+      <h1 class="text-2xl font-black">إدارة الطلبات</h1>
+      <span class="text-sm text-gray-400">إجمالي الطلبات: ${orders.length}</span>
+    </div>
+    ${orders.length === 0 ? '<div class="card text-center py-10 text-gray-400"><div class="text-4xl mb-3">📦</div><p>لا توجد طلبات حالياً</p></div>' : `
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>رقم الطلب</th>
+              <th>العميل</th>
+              <th>الهاتف</th>
+              <th>الولاية</th>
+              <th>المقاس</th>
+              <th>الكمية</th>
+              <th>المجموع</th>
+              <th>الحالة</th>
+              <th>التاريخ</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${orders.map(o => `<tr>
+              <td class="font-bold text-xs">${o.id}</td>
+              <td>${esc(o.customer)}</td>
+              <td dir="ltr" class="text-left">${o.phone}</td>
+              <td class="text-xs">${o.wilaya || '-'}</td>
+              <td class="font-bold">${o.size}</td>
+              <td>${o.quantity}</td>
+              <td class="font-bold text-[#006341]">${o.total.toLocaleString()} د.ج</td>
+              <td>${statusBadge(o.status)}</td>
+              <td class="text-xs text-gray-400">${new Date(o.date).toLocaleDateString('ar-DZ')}</td>
+              <td>
+                <select class="order-status text-xs border rounded-lg p-1" data-id="${o.id}" style="font-family:Cairo">
+                  <option value="pending" ${o.status === 'pending' ? 'selected' : ''}>قيد الانتظار</option>
+                  <option value="confirmed" ${o.status === 'confirmed' ? 'selected' : ''}>مؤكد</option>
+                  <option value="shipped" ${o.status === 'shipped' ? 'selected' : ''}>تم الشحن</option>
+                  <option value="delivered" ${o.status === 'delivered' ? 'selected' : ''}>تم التوصيل</option>
+                  <option value="cancelled" ${o.status === 'cancelled' ? 'selected' : ''}>ملغي</option>
+                </select>
+              </td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>`}
+  `;
+  document.querySelectorAll('.order-status').forEach(sel => {
+    sel.addEventListener('change', async () => {
+      const id = sel.dataset.id;
+      const status = sel.value;
+      await api(`/api/orders/${id}`, { method: 'PUT', body: JSON.stringify({ status }) });
+      showToast(`✅ تم تحديث حالة الطلب ${id} إلى "${statusText(status)}"`);
+    });
+  });
+}
+function loadSettings(container) {
+  container.innerHTML = `
+    <div class="flex items-center justify-between mb-6">
+      <h1 class="text-2xl font-black">الإعدادات</h1>
+      <span class="text-sm text-gray-400">معلومات النظام</span>
+    </div>
+    <div class="max-w-lg">
+      <div class="card">
+        <h3 class="font-bold text-lg mb-4">🔒 الأمان</h3>
+        <p class="text-gray-500 text-sm mb-2">يتم إدارة بيانات الدخول عبر متغيرات البيئة في Railway.</p>
+        <p class="text-gray-500 text-sm">لتغيير كلمة المرور: عدّل <strong>ADMIN_PASSWORD</strong> في Railway Dashboard ← Variables.</p>
+      </div>
+      <div class="card mt-4">
+        <h3 class="font-bold text-lg mb-2">ℹ️ معلومات النظام</h3>
+        <ul class="text-sm text-gray-500 space-y-2">
+          <li><strong>الإصدار:</strong> 2.0.0</li>
+          <li><strong>الخادم:</strong> Node.js + Express</li>
+          <li><strong>التخزين:</strong> PostgreSQL (آمن)</li>
+          <li><strong>الجلسة:</strong> JWT (24 ساعة)</li>
+          <li><strong>الاستضافة:</strong> Railway.app (24/7)</li>
+        </ul>
+      </div>
+    </div>
+  `;
+}
+function esc(str) { if (!str) return ''; return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;'); }
+function statusBadge(status) {
+  const map = { pending: 'badge-pending قيد الانتظار', confirmed: 'badge-confirmed مؤكد', shipped: 'badge-shipped تم الشحن', delivered: 'badge-delivered تم التوصيل', cancelled: 'badge-cancelled ملغي' };
+  const [cls, label] = (map[status] || 'badge-pending غير معروف').split(' ');
+  return `<span class="badge ${cls}">${label || status}</span>`;
+}
+function statusText(status) {
+  const map = { pending: 'قيد الانتظار', confirmed: 'مؤكد', shipped: 'تم الشحن', delivered: 'تم التوصيل', cancelled: 'ملغي' };
+  return map[status] || status;
+}
+function initSidebar() {
+  document.querySelectorAll('#sidebarNav a').forEach(a => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      loadPage(a.dataset.page);
+    });
+  });
+  document.getElementById('logoutBtn').addEventListener('click', () => {
+    state.token = null;
+    localStorage.removeItem('mca_admin_token');
+    render();
+  });
+  document.getElementById('mobileToggle').addEventListener('click', () => {
+    document.getElementById('sidebar').classList.toggle('open');
+  });
+  document.addEventListener('click', (e) => {
+    const sidebar = document.getElementById('sidebar');
+    const toggle = document.getElementById('mobileToggle');
+    if (sidebar && toggle && window.innerWidth <= 768) {
+      if (!sidebar.contains(e.target) && !toggle.contains(e.target)) {
+        sidebar.classList.remove('open');
+      }
+    }
+  });
+}
+const API_BASE = window.location.origin;
+(function checkProtocol() {
+  if (window.location.protocol === 'file:') {
+    document.addEventListener('DOMContentLoaded', () => {
+      const errDiv = document.getElementById('loginError');
+      if (errDiv) {
+        errDiv.innerHTML = '🚫 <strong>خطأ في فتح الصفحة!</strong><br><br>لقد فتحت الملف مباشرة من جهازك.<br><br>✅ الطريقة الصحيحة:<br>1. شغّل السيرفر أولاً:<br><code style="background:#f5f5f5;padding:2px 8px;border-radius:4px;font-size:11px;display:inline-block;margin:4px 0">npm start</code><br>2. افتح المتصفح على:<br><code style="background:#f5f5f5;padding:2px 8px;border-radius:4px;font-size:11px;display:inline-block;margin:4px 0">http://localhost:3000/admin</code>';
+        errDiv.style.display = 'block';
+        errDiv.style.background = '#fff3e0';
+        errDiv.style.color = '#e65100';
+        errDiv.style.fontSize = '13px';
+        errDiv.style.lineHeight = '1.8';
+      }
+    });
+  }
+})();
+async function apiFetch(url, options = {}) {
+  const fullUrl = API_BASE + url;
+  const headers = { 'Content-Type': 'application/json', ...options.headers };
+  if (state.token) headers['Authorization'] = 'Bearer ' + state.token;
+  if (options.formData) { delete headers['Content-Type']; }
+  try {
+    const res = await fetch(fullUrl, { ...options, headers });
+    const data = await res.json();
+    if (!res.ok) throw { status: res.status, ...data };
+    return data;
+  } catch (e) {
+    if (e.status) throw e;
+    throw { error: 'تعذّر الاتصال بالخادم. تأكد من تشغيل السيرفر على المنفذ ' + new URL(API_BASE).port };
+  }
+}
+
+document.addEventListener('submit', (e) => {
+  if (e.target.id === 'loginForm') {
+    e.preventDefault();
+    const username = document.getElementById('loginUser').value;
+    const password = document.getElementById('loginPass').value;
+    const btn = document.getElementById('loginBtn');
+    const text = document.getElementById('loginText');
+    const spin = document.getElementById('loginSpinner');
+    btn.disabled = true;
+    text.textContent = 'جاري تسجيل الدخول...';
+    spin.style.display = 'inline-block';
+    apiFetch('/api/login', {
+      method: 'POST',
+      body: JSON.stringify({ username, password })
+    })
+    .then(data => {
+      if (data.token) {
+        state.token = data.token;
+        localStorage.setItem('mca_admin_token', data.token);
+        document.getElementById('loginError').style.display = 'none';
+        render();
+      } else {
+        throw { error: 'فشل تسجيل الدخول' };
+      }
+    })
+    .catch(err => {
+      const errorDiv = document.getElementById('loginError');
+      let msg = err.error || 'حدث خطأ في الاتصال بالخادم';
+      if (err.status === 429) msg = '⚠️ محاولات كثيرة! انتظر 15 دقيقة وحاول مرة أخرى.';
+      if (err.status === 401) msg = '❌ ' + msg + '<br><span style="font-weight:400;font-size:12px">البيانات الافتراضية: admin / Admin@MCA2026</span>';
+      errorDiv.innerHTML = msg;
+      errorDiv.style.display = 'block';
+      btn.disabled = false;
+      text.textContent = 'تسجيل الدخول';
+      spin.style.display = 'none';
+    });
+  }
+});
+render();
+</script>
+</body>
+</html>
