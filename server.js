@@ -71,7 +71,6 @@ async function migrate() {
     if (client) try { client.release(); } catch(e) {}
   }
 }
-}
 
 pool.on('error', (err) => {
   console.error('Unexpected pool error:', err.message);
