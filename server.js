@@ -21,17 +21,21 @@ const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
 const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID || '';
 const PUBLIC_URL = process.env.PUBLIC_URL || `http://localhost:${PORT}`;
 
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-  ssl: process.env.DATABASE_URL && process.env.DATABASE_URL.includes('railway') ? { rejectUnauthorized: false } : false,
-  max: 10,
-  idleTimeoutMillis: 30000,
-  connectionTimeoutMillis: 5000,
-});
+const poolConfig = { max: 10, idleTimeoutMillis: 30000, connectionTimeoutMillis: 10000 };
+if (process.env.DATABASE_URL) {
+  poolConfig.connectionString = process.env.DATABASE_URL;
+  if (process.env.DATABASE_URL.includes('railway') || process.env.DATABASE_URL.includes('rlwy'))
+    poolConfig.ssl = { rejectUnauthorized: false };
+  else
+    poolConfig.ssl = process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false;
+}
+const pool = new Pool(poolConfig);
 
 async function migrate() {
-  const client = await pool.connect();
+  if (!process.env.DATABASE_URL) { console.log('No DATABASE_URL set, skipping migration'); return; }
+  let client;
   try {
+    client = await pool.connect();
     await client.query(`
       CREATE TABLE IF NOT EXISTS site_data (
         key VARCHAR(50) PRIMARY KEY,
@@ -58,18 +62,15 @@ async function migrate() {
         updated_at TIMESTAMP DEFAULT NOW()
       );
     `);
-    await client.query(`
-      INSERT INTO site_data (key, value) VALUES ('product', '{"name":"تيشرت بولو MCA مطرز","subtitle":"أناقة المشجع الحقيقي داخل وخارج الملعب","price":3400,"oldPrice":4500,"currency":"د.ج","discount":24,"rating":5,"reviewsCount":128,"description":"قماش قطن 100% ممتاز مع شعار MCA مطرز بالكامل. مناسب للملاعب، العمل، والخرجات. متوفر ب 5 مقاسات.","stock":20,"soldCount":1247,"badge":"جديد 2026","features":["قماش قطني فاخر","شعار مطرز بإحترافية","قصّة عصرية مريحة","ألوان ثابتة","تصميم حصري","هدية مثالية"],"featureDescriptions":["نسيج قطني ممتاز 100% ناعم على البشرة، يمنحك الراحة طوال اليوم.","تطريز عالي الدقة لشعار MCA يدوم طويلاً ولا يتأثر بالغسيل.","تصميم عصري يناسب جميع الأجسام، مثالي للإرتداء اليومي والمناسبات.","ألوان لا تتلاشى بعد الغسيل بفضل تقنية الصباغة العالية الجودة.","تصميم خاص لمشجعي MCA لا تجده في أي مكان آخر في السوق.","هدية رائعة لأصدقائك وعائلتك من مشجعي النادي العريق."],"featureIcons":["cotton","embroidery","fit","colors","exclusive","gift"],"sizes":[{"name":"S","chest":"50 cm","length":"68 cm","shoulder":"43 cm"},{"name":"M","chest":"53 cm","length":"70 cm","shoulder":"45 cm"},{"name":"L","chest":"56 cm","length":"72 cm","shoulder":"47 cm"},{"name":"XL","chest":"59 cm","length":"74 cm","shoulder":"49 cm"},{"name":"XXL","chest":"62 cm","length":"76 cm","shoulder":"51 cm"}],"galleryImages":{}}')
-      ON CONFLICT (key) DO NOTHING;
-    `);
-    await client.query(`
-      INSERT INTO site_data (key, value) VALUES ('content', '{"hero":{"title":"تيشرت بولو MCA مطرز بجودة عالية","highlight":"MCA","subtitle":"أناقة المشجع الحقيقي داخل وخارج الملعب","badge":"إصدار 2026 - تشكيلة محدودة","cta":"اطلب الآن","trustItems":["Livraison 58 Wilayas","Paiement à la livraison","Qualité Premium","Broderie professionnelle"]},"whyChoose":{"sectionTitle":"ليس مجرد تيشيرت عادي","items":[{"icon":"🧵","title":"تطريز وليس طباعة","description":"الشعار مطرز بإحترافية عالية، ليس طباعة عادية تزول مع الغسيل."},{"icon":"🏗️","title":"جودة خياطة عالية","description":"خياطة متقنة تخضع لمراقبة جودة صارمة قبل الشحن."},{"icon":"🔴","title":"تصميم حصري لـ MCA","description":"تصميم خاص بمشجعي مولودية الجزائر، لا تجده في أي محل آخر."},{"icon":"📍","title":"مناسب لكل الأماكن","description":"للملعب، العمل، الخروجات، وحتى المناسبات العائلية."}]},"limitedOffer":{"badge":"عرض لفترة محدودة","title":"خصم 24% على أول طلب","subtitle":"العرض ينتهي خلال:","discountPercent":24},"faq":[{"question":"كم يستغرق التوصيل؟","answer":"مدة التوصيل من 2 إلى 5 أيام عمل حسب ولايتك. نوصل لجميع 58 ولاية مع متابعة الطلب حتى وصوله."},{"question":"كيف يتم الدفع؟","answer":"الدفع عند الاستلام (COD) - تدفع للموزع بعد استلام المنتج والتأكد من جودته. لا داعي للدفع مسبقاً."},{"question":"هل يمكن تبديل المقاس؟","answer":"نعم، نوفر خدمة تبديل المقاس مجاناً خلال 7 أيام من الاستلام. المنتج يجب أن يكون بحالته الأصلية."},{"question":"كم تكلفة التوصيل؟","answer":"تكلفة التوصيل 400 د.ج فقط لجميع الولايات."},{"question":"كيف أعرف أن المنتج أصلي؟","answer":"جميع منتجاتنا تأتي مع بطاقة ضمان وعلامة مائية للتحقق من الأصالة. التطريز الاحترافي لا يمكن تقليده."},{"question":"هل يوجد متجر فعلي؟","answer":"حالياً نبيع فقط عبر الإنترنت. هذا يسمح لنا بتقديم أسعار أقل وجودة أعلى. نوصل لكل الولايات."}],"footer":{"whatsapp":"213XXXXXXXXX","facebook":"https://facebook.com/mcapolo","instagram":"https://instagram.com/mcapolo","about":"تيشرت بولو MCA المطرز - أناقة المشجع الحقيقي. منتج جزائري 100% بجودة عالمية."}}')
-      ON CONFLICT (key) DO NOTHING;
-    `);
+    await client.query(`INSERT INTO site_data (key,value) VALUES ('product','{}') ON CONFLICT (key) DO NOTHING;`);
+    await client.query(`INSERT INTO site_data (key,value) VALUES ('content','{}') ON CONFLICT (key) DO NOTHING;`);
     console.log('Database migration complete');
+  } catch (e) {
+    console.error('Migration error:', e.message);
   } finally {
-    client.release();
+    if (client) try { client.release(); } catch(e) {}
   }
+}
 }
 
 pool.on('error', (err) => {
@@ -448,6 +449,9 @@ app.get('/admin', (req, res) => {
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
+
+process.on('unhandledRejection', (err) => { console.error('Unhandled rejection:', err.message); });
+process.on('uncaughtException', (err) => { console.error('Uncaught exception:', err.message); });
 
 async function start() {
   try {
