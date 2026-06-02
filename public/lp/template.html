@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">BRODIHA WEAR</title>
+<meta name="description" id="pageDesc" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lp/tailwind.css">
+      <style>
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Cairo', sans-serif; background: #ffffff; color: #1a1a2e; overflow-x: hidden; direction: rtl; margin: 0; padding: 0; }
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #c9a84c; border-radius: 3px; }
+.form-input { width: 100%; padding: 12px 16px; border: 2px solid #e0e0e0; border-radius: 10px; font-family: 'Cairo', sans-serif; font-size: 0.95rem; transition: all 0.25s; background: white; outline: none; }
+.form-input:focus { border-color: #c9a84c; box-shadow: 0 0 0 4px rgba(201,168,76,0.1); }
+.form-input.error { border-color: #DA291C; }
+.qty-btn { width: 36px; height: 36px; border-radius: 8px; border: 1px solid #ddd; background: white; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.qty-btn:hover { border-color: #c9a84c; color: #c9a84c; }
+.lp-image { width: 100%; display: block; }
+.lp-image img { width: 100%; height: auto; display: block; }
+.toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-120px); z-index: 999999; padding: 14px 28px; border-radius: 12px; font-weight: 700; font-size: 0.95rem; transition: transform 0.4s ease; max-width: 90vw; text-align: center; font-family: 'Cairo', sans-serif; }
+.toast.show { transform: translateX(-50%) translateY(0); }
+.toast.success { background: #1a1a2e; color: white; }
+.toast.error { background: #DA291C; color: white; }
+.size-btn { width: 44px; height: 44px; border-radius: 10px; border: 2px solid #e0e0e0; background: white; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: all 0.2s; font-family: 'Cairo', sans-serif; display: flex; align-items: center; justify-content: center; }
+.size-btn:hover { border-color: #c9a84c; color: #c9a84c; }
+.size-btn.active { background: #1a1a2e; border-color: #1a1a2e; color: white; }
+.offer-btn { flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; padding:10px 4px; border-radius:12px; border:2px solid #e0e0e0; background:white; cursor:pointer; transition:all 0.2s; font-family:'Cairo',sans-serif; }
+.offer-btn:hover { border-color:#c9a84c; }
+.offer-btn.active { background:#1a1a2e; border-color:#1a1a2e; color:white; }
+.offer-btn.active span { color:white !important; }
+.offer-btn span:last-child { font-weight:900; }
+.delivery-label { display:flex; align-items:center; gap:8px; border:2px solid #e0e0e0; border-radius:12px; padding:12px; cursor:pointer; transition:all 0.2s; font-family:'Cairo',sans-serif; }
+.delivery-label:hover { border-color:#c9a84c; }
+.delivery-label input[type="radio"] { accent-color:#c9a84c; }
+.delivery-label.active { background:#1a1a2e; border-color:#1a1a2e; color:white; }
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast"></div>
+
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b">
+  <div class="max-w-7xl mx-auto px-4 h-14 flex items-center justify-between">
+    <a href="/" class="text-lg font-black">BRODIHA <span class="text-accent">WEAR</span></a>
+    <nav class="flex items-center gap-4 text-sm font-medium">
+      <a href="/" class="hover:text-accent transition-colors">الرئيسية</a>
+      <a href="/#products" class="hover:text-accent transition-colors">المنتجات</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Stacked Images -->
+<div id="imageStack"></div>
+
+<!-- Order Section -->
+<section id="order-section" class="py-10 md:py-16 bg-gray-50">
+  <div class="max-w-2xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-8">
+      <span class="text-accent font-bold text-sm" id="orderLabel">طلب شراء</span>
+      <h2 class="text-2xl md:text-3xl font-black mt-2" id="orderTitle">أكمل طلبك الآن</h2>
+      <p class="text-gray-500 mt-2" id="orderDesc">املأ المعلومات وسنتصل بك لتأكيد الطلب</p>
+    </div>
+    <form id="orderForm" class="space-y-4 bg-white rounded-2xl p-6 md:p-8 shadow-sm border">
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block font-bold text-sm mb-1.5">المقاس *</label>
+          <div class="flex gap-2" id="sizeSelector"></div>
+          <input type="hidden" name="size" id="sizeInput" value="">
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block font-bold text-sm mb-1.5">اختر العرض</label>
+          <div class="grid grid-cols-3 gap-2" id="offerSelector">
+            <button type="button" class="offer-btn active" data-offer="1pc" data-qty="1" data-total="3400">
+              <span class="text-lg">👕</span>
+              <span class="text-xs text-gray-500">قطعة</span>
+              <span class="text-sm font-black">3,400 د.ج</span>
+            </button>
+            <button type="button" class="offer-btn" data-offer="2pcs" data-qty="2" data-total="6400">
+              <span class="text-lg">👕👕</span>
+              <span class="text-xs text-gray-500">قطعتين</span>
+              <span class="text-sm font-black">6,400 د.ج</span>
+            </button>
+            <button type="button" class="offer-btn" data-offer="3pcs" data-qty="3" data-total="9000">
+              <span class="text-lg">👕👕👕</span>
+              <span class="text-xs text-gray-500">3 قطع</span>
+              <span class="text-sm font-black">9,000 د.ج</span>
+            </button>
+          </div>
+          <input type="hidden" name="quantity" id="qtyInput" value="1">
+          <input type="hidden" name="offerKey" id="offerKeyInput" value="1pc">
+          <input type="hidden" name="offerLabel" id="offerLabelInput" value="قطعة واحدة">
+        </div>
+      </div>
+      <input type="hidden" name="productId" id="hiddenProductId">
+      <div>
+        <label class="block font-bold text-sm mb-1.5">الاسم الكامل *</label>
+        <input type="text" name="name" class="form-input" placeholder="مثال: محمد بن أحمد" required>
+      </div>
+      <div>
+        <label class="block font-bold text-sm mb-1.5">رقم الهاتف *</label>
+        <input type="tel" name="phone" class="form-input" placeholder="مثال: 0555 12 34 56" required>
+      </div>
+      <div>
+        <label class="block font-bold text-sm mb-1.5">الولاية *</label>
+        <select name="wilaya" class="form-input" id="orderWilaya" required><option value="">اختر ولايتك</option></select>
+      </div>
+      <div>
+        <label class="block font-bold text-sm mb-1.5">البلدية / الحي</label>
+        <input type="text" name="commune" class="form-input" placeholder="مثال: بوزريعة">
+      </div>
+      <div>
+        <label class="block font-bold text-sm mb-1.5">نوع التوصيل *</label>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="delivery-label active">
+            <input type="radio" name="deliveryType" value="home" checked>
+            <span>🏠 توصيل إلى المنزل</span>
+          </label>
+          <label class="delivery-label">
+            <input type="radio" name="deliveryType" value="office">
+            <span>🏢 توصيل إلى المكتب</span>
+          </label>
+        </div>
+      </div>
+      <div class="bg-gray-50 rounded-xl p-4 text-center">
+        <p class="text-gray-500 text-sm">سعر المنتج</p>
+        <p class="text-lg font-bold" id="orderSubtotal">0 د.ج</p>
+        <p class="text-gray-500 text-sm mt-1">التوصيل (ياليدين)</p>
+        <p class="text-lg font-bold" id="deliveryPriceDisplay">0 د.ج</p>
+        <hr class="my-2 border-gray-200">
+        <p class="text-gray-500 text-sm">المجموع الكلي</p>
+        <p class="text-2xl font-black" id="orderTotal">0 د.ج</p>
+      </div>
+      <button type="submit" class="w-full bg-primary hover:bg-primary-light text-white text-lg font-bold py-4 rounded-xl transition-all shadow-lg">✅ تأكيد الطلب</button>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-primary text-white py-8">
+  <div class="max-w-7xl mx-auto px-4 text-center text-white/40 text-sm">
+    <p>© 2026 BRODIHA WEAR. جميع الحقوق محفوظة.</p>
+  </div>
+</footer>
+
+<!-- Sticky CTA -->
+<div id="stickyBar" class="fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t shadow-lg p-3 md:hidden" style="display:none">
+  <a href="#order-section" class="block bg-accent text-primary text-center font-bold py-3 rounded-xl">
+    اطلب الآن - <span id="stickyPrice">0 د.ج</span>
+  </a>
+</div>
+
+<script>
+const SLUG = window.location.pathname.split('/').filter(Boolean).pop() || 'polo-mca';
+const API_BASE = window.location.origin;
+const WILAYAS = ["01 - أدرار","02 - الشلف","03 - الأغواط","04 - أم البواقي","05 - باتنة","06 - بجاية","07 - بسكرة","08 - بشار","09 - البليدة","10 - البويرة","11 - تمنراست","12 - تبسة","13 - تلمسان","14 - تيارت","15 - تيزي وزو","16 - الجزائر العاصمة","17 - الجلفة","18 - جيجل","19 - سطيف","20 - سعيدة","21 - سكيكدة","22 - سيدي بلعباس","23 - عنابة","24 - قالمة","25 - قسنطينة","26 - المدية","27 - مستغانم","28 - المسيلة","29 - معسكر","30 - ورقلة","31 - وهران","32 - البيض","33 - إليزي","34 - برج بوعريريج","35 - بومرداس","36 - الطارف","37 - تندوف","38 - تيسمسيلت","39 - الوادي","40 - خنشلة","41 - سوق أهراس","42 - تيبازة","43 - ميلة","44 - عين الدفلى","45 - النعامة","46 - عين تموشنت","47 - غرداية","48 - غليزان","49 - تيميمون","50 - برج باجي مختار","51 - أولاد جلال","52 - بني عباس","53 - عين صالح","54 - عين قزام","55 - تقرت","56 - جانت","57 - المغير","58 - المنيعة"];
+
+let product = null;
+let lpData = {};
+let qty = 1;
+let selectedSize = '';
+let selectedOfferTotal = 3400;
+let deliveryPrice = 0;
+
+const DELIVERY_PRICES = {
+  // Zone 1 - الجزائر وضواحيها
+  zone1: { wilayas: [9,16,35,42], home: 750, office: 350 },
+  // Zone 2 - باقي الولايات الشمالية والوسطى
+  zone2: { wilayas: [1,2,3,4,5,6,7,10,12,14,15,17,18,19,20,21,23,24,25,26,27,28,29,31,32,34,36,38,40,41,43,44,46,48], home: 900, office: 400 },
+  // Zone 3 - الولايات البعيدة
+  zone3: { wilayas: [8,11,13,22,30,33,37,39,45,47], home: 1200, office: 600 },
+  // Zone 4 - الجنوب الكبير
+  zone4: { wilayas: [49,50,51,52,53,54,55,56,57,58], home: 1600, office: 1000 }
+};
+
+function getDeliveryPrice(wilayaStr, type) {
+  if (!wilayaStr) return 0;
+  const num = parseInt(wilayaStr);
+  if (isNaN(num)) return 0;
+  const key = type === 'office' ? 'office' : 'home';
+  for (const zone of Object.values(DELIVERY_PRICES)) {
+    if (zone.wilayas.includes(num)) return zone[key];
+  }
+  return 750;
+}
+
+function updateTotal() {
+  const wilaya = document.getElementById('orderWilaya').value;
+  const type = document.querySelector('input[name="deliveryType"]:checked')?.value || 'home';
+  deliveryPrice = getDeliveryPrice(wilaya, type);
+  document.getElementById('deliveryPriceDisplay').textContent = Number(deliveryPrice).toLocaleString() + ' د.ج';
+  document.getElementById('orderSubtotal').textContent = Number(selectedOfferTotal).toLocaleString() + ' د.ج';
+  const total = selectedOfferTotal + deliveryPrice;
+  document.getElementById('orderTotal').textContent = Number(total).toLocaleString() + ' د.ج';
+}
+
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = 'toast ' + type + ' show';
+  setTimeout(() => t.classList.remove('show'), 4000);
+}
+
+async function init() {
+  document.getElementById('orderWilaya').innerHTML = '<option value="">اختر ولايتك</option>' + WILAYAS.map(w => `<option value="${w}">${w}</option>`).join('');
+  try {
+    const [lpRes, siteRes] = await Promise.all([
+      fetch(API_BASE + '/api/lp/' + SLUG).then(r => r.json()).catch(() => ({})),
+      fetch(API_BASE + '/api/public/site-data').then(r => r.json()).catch(() => ({ products: [] }))
+    ]);
+    lpData = lpRes;
+    const products = siteRes.products || [];
+    product = products.find(p => p.id === SLUG || p.slug === SLUG) || products[0];
+    if (!product) { document.body.innerHTML = '<div class="flex items-center justify-center min-h-screen"><p class="text-xl text-gray-400">المنتج غير موجود</p></div>'; return; }
+
+    renderBanners();
+    renderOrder();
+  } catch(e) { console.error(e); }
+}
+
+function renderBanners() {
+  document.getElementById('pageTitle').textContent = lpData.seo?.title || (product ? product.name : 'BRODIHA WEAR');
+  document.getElementById('pageDesc').content = lpData.seo?.description || '';
+  const container = document.getElementById('imageStack');
+  const banners = lpData.banners || [];
+
+  if (banners.length === 0) {
+    // Fallback: show product info
+    container.innerHTML = `
+      <div class="min-h-[50vh] flex items-center justify-center bg-gradient-to-br from-primary to-primary-light text-white p-8">
+        <div class="text-center">
+          <div class="mb-6 max-w-md mx-auto">${product.image && (product.image.startsWith('/') || product.image.startsWith('http')) ? `<img src="${product.image}" alt="${product.name}" class="w-full rounded-2xl shadow-2xl">` : `<div class="text-8xl">${product.image || '👕'}</div>`}</div>
+          <h1 class="text-3xl md:text-5xl font-black mb-4">${product.name}</h1>
+          <p class="text-lg text-white/70">${product.description || ''}</p>
+          <div class="mt-6 text-3xl font-black text-accent">${Number(product.price).toLocaleString()} د.ج</div>
+        </div>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = banners.map((banner, i) => {
+    const imgs = banner.images || [];
+    const isHoriz = banner.layout === 'horizontal';
+    const sectionId = 'banner-' + i;
+    let html = `<section id="${sectionId}" class="banner-section">`;
+    html += `<div class="max-w-4xl mx-auto px-4 py-8 text-center">`;
+    if (banner.title) html += `<h2 class="text-2xl md:text-4xl font-black mb-2">${banner.title}</h2>`;
+    if (banner.subtitle) html += `<p class="text-lg text-gray-500 mb-4">${banner.subtitle}</p>`;
+    if (banner.text) html += `<p class="text-gray-600 max-w-2xl mx-auto leading-relaxed">${banner.text}</p>`;
+    if (banner.showBuyButton) {
+      html += `<a href="#order-section" class="inline-block mt-6 bg-primary hover:bg-primary-light text-white px-10 py-3.5 rounded-xl font-bold transition-all shadow-lg">🛒 اشتري الآن</a>`;
+    }
+    html += `</div>`;
+    if (imgs.length) {
+      html += `<div class="${isHoriz ? 'grid sm:grid-cols-2' : ''}">`;
+      imgs.forEach((img, j) => {
+        html += `<div class="lp-image"><img src="${img}" alt="صورة ${j+1}" loading="${i === 0 && j === 0 ? 'eager' : 'lazy'}"></div>`;
+      });
+      html += `</div>`;
+    }
+    html += `</section>`;
+    return html;
+  }).join('');
+}
+
+function renderOrder() {
+  const order = lpData.order || {};
+  if (order.label) document.getElementById('orderLabel').textContent = order.label;
+  if (order.title) document.getElementById('orderTitle').textContent = order.title;
+  if (order.description) document.getElementById('orderDesc').textContent = order.description;
+
+  document.getElementById('hiddenProductId').value = product.id;
+  document.getElementById('stickyPrice').textContent = Number(product.price).toLocaleString() + ' د.ج';
+
+  // Offer selector
+  document.querySelectorAll('.offer-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.offer-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('qtyInput').value = btn.dataset.qty;
+      document.getElementById('offerKeyInput').value = btn.dataset.offer;
+      const labels = { '1pc': 'قطعة واحدة', '2pcs': 'قطعتين', '3pcs': '3 قطع' };
+      document.getElementById('offerLabelInput').value = labels[btn.dataset.offer] || btn.dataset.offer;
+      selectedOfferTotal = parseInt(btn.dataset.total) || 3400;
+      updateTotal();
+    });
+  });
+
+  // Sizes
+  const sizes = product.sizes || [];
+  const sel = document.getElementById('sizeSelector');
+  if (sizes.length) {
+    sel.innerHTML = sizes.map(s => `<button type="button" class="size-btn" data-size="${s}">${s}</button>`).join('');
+    sel.querySelectorAll('.size-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sel.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedSize = btn.dataset.size;
+        document.getElementById('sizeInput').value = selectedSize;
+      });
+    });
+    sel.querySelector('.size-btn')?.classList.add('active');
+    selectedSize = sizes[0];
+    document.getElementById('sizeInput').value = selectedSize;
+  } else {
+    sel.innerHTML = '<p class="text-sm text-gray-400">مقاس واحد</p>';
+  }
+  // Default total
+  selectedOfferTotal = 3400;
+  updateTotal();
+
+  // Recalculate delivery on wilaya/delivery type change
+  document.getElementById('orderWilaya').addEventListener('change', updateTotal);
+  document.querySelectorAll('input[name="deliveryType"]').forEach(r => {
+    r.addEventListener('change', () => {
+      document.querySelectorAll('.delivery-label').forEach(l => l.classList.remove('active'));
+      r.closest('.delivery-label').classList.add('active');
+      updateTotal();
+    });
+  });
+
+  // Show sticky after scroll
+  const sticky = document.getElementById('stickyBar');
+  let shown = false;
+  window.addEventListener('scroll', () => {
+    if (!shown && window.scrollY > 400) { sticky.style.display = 'block'; shown = true; }
+  });
+}
+
+document.getElementById('orderForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!product) { showToast('المنتج غير متاح', 'error'); return; }
+  const fd = new FormData(e.target);
+  const offerPrices = { '1pc': 3400, '2pcs': 6400, '3pcs': 9000 };
+  const offerKey = fd.get('offerKey') || '1pc';
+  const quantity = parseInt(fd.get('quantity')) || 1;
+  const price = offerPrices[offerKey] || 3400;
+  const body = JSON.stringify({
+    productId: product.id, productName: product.name,
+    customer: fd.get('name'), phone: fd.get('phone'),
+    wilaya: fd.get('wilaya'), commune: fd.get('commune'),
+    deliveryType: fd.get('deliveryType') || 'home',
+    size: fd.get('size') || '', quantity, price,
+    deliveryPrice,
+    offerKey, offerLabel: fd.get('offerLabel') || 'قطعة واحدة'
+  });
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.disabled = true; btn.textContent = 'جاري الإرسال...';
+  for (let a = 1; a <= 2; a++) {
+    try {
+      const res = await fetch(API_BASE + '/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
+      const data = await res.json();
+      if (res.ok) {
+        showToast('✅ تم استلام طلبك! سنتصل بك قريباً.', 'success');
+        e.target.reset(); qty = 1;
+        document.querySelector('.offer-btn[data-offer="1pc"]')?.click();
+        btn.disabled = false; btn.textContent = '✅ تأكيد الطلب'; return;
+      }
+      throw new Error(data.error || 'فشل');
+    } catch(err) {
+      if (a === 2) { showToast('❌ تعذر إرسال الطلب. حاول لاحقاً.', 'error'); btn.disabled = false; btn.textContent = '✅ تأكيد الطلب'; }
+      else await new Promise(r => setTimeout(r, 1500));
+    }
+  }
+});
+
+init();
+</script>
+</body>
+</html>

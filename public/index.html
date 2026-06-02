@@ -3,14 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>تيشرت بولو MCA مطرز - أناقة المشجع الحقيقي</title>
-<meta name="description" content="تيشرت بولو MCA مطرز بجودة عالية - قماش قطني فاخر مع شعار النادي مطرز بإحترافية. توصيل لجميع ولايات الجزائر مع الدفع عند الإستلام.">
-<meta name="keywords" content="تيشرت بولو, MCA, مولودية الجزائر, تيشيرت مطرز, لباس رياضي, أزياء جزائرية, fan clothing algeria">
-<link rel="canonical" href="https://mcapolo.dz">
-<meta property="og:title" content="تيشرت بولو MCA مطرز - أناقة المشجع الحقيقي">
-<meta property="og:description" content="تيشرت بولو MCA مطرز بجودة عالية - قماش قطني فاخر مع شعار النادي مطرز بإحترافية.">
+<title>BRODIHA WEAR - متجر المنتجات المطرزة</title>
+<meta name="description" content="BRODIHA WEAR - متجر جزائري متخصص في المنتجات المطرزة بأعلى جودة. توصيل لجميع الولايات.">
+<meta property="og:title" content="BRODIHA WEAR - متجر المنتجات المطرزة">
+<meta property="og:description" content="BRODIHA WEAR - متجر جزائري متخصص في المنتجات المطرزة بأعلى جودة. توصيل لجميع الولايات.">
+<meta property="og:image" content="/uploads/1780419133831-695868293.jpg">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#006341">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
@@ -21,59 +20,12 @@ tailwind.config = {
   theme: {
     extend: {
       colors: {
-        mca: {
-          green: '#006341',
-          'green-light': '#008751',
-          'green-dark': '#004a30',
-          red: '#DA291C',
-          'red-light': '#E85247',
-          'red-dark': '#B82217',
-          gold: '#D4A843',
-        }
+        primary: { DEFAULT: '#1a1a2e', light: '#2d2d44', foreground: '#ffffff' },
+        accent: { DEFAULT: '#c9a84c', hover: '#b8963a' },
+        destructive: { DEFAULT: '#DA291C' },
+        muted: { DEFAULT: '#f5f5f5', foreground: '#6b7280' }
       },
-      fontFamily: {
-        cairo: ['Cairo', 'sans-serif'],
-      },
-      animation: {
-        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'float': 'float 6s ease-in-out infinite',
-        'fade-up': 'fadeUp 0.8s ease-out',
-        'fade-in': 'fadeIn 0.6s ease-out',
-        'slide-in': 'slideIn 0.5s ease-out',
-        'bounce-gentle': 'bounceGentle 2s infinite',
-        'shimmer': 'shimmer 2s linear infinite',
-        'scale-in': 'scaleIn 0.4s ease-out',
-      },
-      keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-10px)' },
-        },
-        fadeUp: {
-          '0%': { opacity: '0', transform: 'translateY(30px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
-        },
-        slideIn: {
-          '0%': { opacity: '0', transform: 'translateX(-20px)' },
-          '100%': { opacity: '1', transform: 'translateX(0)' },
-        },
-        bounceGentle: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-5px)' },
-        },
-        shimmer: {
-          '0%': { backgroundPosition: '-200% 0' },
-          '100%': { backgroundPosition: '200% 0' },
-        },
-        scaleIn: {
-          '0%': { opacity: '0', transform: 'scale(0.9)' },
-          '100%': { opacity: '1', transform: 'scale(1)' },
-        },
-      },
+      fontFamily: { arabic: ['Cairo', 'sans-serif'] }
     }
   }
 }
@@ -81,1382 +33,556 @@ tailwind.config = {
 <style>
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body {
-  font-family: 'Cairo', sans-serif;
-  background: #fafafa;
-  color: #1a1a2e;
-  overflow-x: hidden;
-}
-
-body { direction: rtl; }
-
-::-webkit-scrollbar { width: 8px; }
+body { font-family: 'Cairo', sans-serif; background: #ffffff; color: #1a1a2e; overflow-x: hidden; direction: rtl; }
+::-webkit-scrollbar { width: 5px; }
 ::-webkit-scrollbar-track { background: #f1f1f1; }
-::-webkit-scrollbar-thumb { background: #006341; border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: #004a30; }
-
-.glass {
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.glass-dark {
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.hero-overlay {
-  background: linear-gradient(135deg, rgba(0,99,65,0.92) 0%, rgba(0,74,48,0.88) 50%, rgba(0,35,22,0.95) 100%);
-}
-
-.gradient-mca {
-  background: linear-gradient(135deg, #006341 0%, #008751 40%, #DA291C 100%);
-}
-
-.gradient-mca-text {
-  background: linear-gradient(135deg, #006341, #008751, #DA291C);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.card-hover {
-  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-.card-hover:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 20px 40px rgba(0,99,65,0.15);
-}
-
-.img-zoom {
-  overflow: hidden;
-  border-radius: 12px;
-}
-.img-zoom img {
-  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-.img-zoom:hover img {
-  transform: scale(1.08);
-}
-
-.glow-green {
-  box-shadow: 0 0 30px rgba(0, 99, 65, 0.3);
-}
-
-.cta-pulse {
-  animation: ctaPulse 2s ease-in-out infinite;
-}
-@keyframes ctaPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(218, 41, 28, 0.5); }
-  50% { box-shadow: 0 0 0 12px rgba(218, 41, 28, 0); }
-}
-
-.badge-urgent {
-  background: linear-gradient(135deg, #DA291C, #B82217);
-  animation: pulseBadge 2s ease-in-out infinite;
-}
-@keyframes pulseBadge {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.05); }
-}
-
-.sticky-order {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 9999;
-  background: rgba(255,255,255,0.97);
-  backdrop-filter: blur(20px);
-  border-top: 2px solid rgba(0,99,65,0.15);
-  padding: 12px 16px;
-  transform: translateY(100%);
-  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-.sticky-order.show { transform: translateY(0); }
-
-.whatsapp-float {
-  position: fixed;
-  bottom: 80px;
-  left: 20px;
-  z-index: 9998;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: #25D366;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
-  transition: all 0.3s ease;
-  cursor: pointer;
-}
-.whatsapp-float:hover {
-  transform: scale(1.1);
-  box-shadow: 0 6px 24px rgba(37, 211, 102, 0.55);
-}
-
-.exit-popup-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-  background: rgba(0,0,0,0.7);
-  backdrop-filter: blur(8px);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-.exit-popup-overlay.show { display: flex; }
-.exit-popup {
-  background: white;
-  border-radius: 20px;
-  max-width: 480px;
-  width: 100%;
-  padding: 40px 32px;
-  text-align: center;
-  animation: scaleIn 0.4s ease-out;
-  position: relative;
-}
-.exit-popup-close {
-  position: absolute;
-  top: 12px;
-  right: 16px;
-  background: none;
-  border: none;
-  font-size: 28px;
-  color: #999;
-  cursor: pointer;
-  line-height: 1;
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-.reveal.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.price-old {
-  text-decoration: line-through;
-  color: #999;
-  font-size: 1.25rem;
-}
-.price-new {
-  color: #DA291C;
-  font-size: 2.5rem;
-  font-weight: 900;
-}
-
-.size-btn {
-  width: 56px;
-  height: 56px;
-  border-radius: 12px;
-  border: 2px solid #e0e0e0;
-  background: white;
-  font-weight: 700;
-  font-size: 1.1rem;
-  color: #333;
-  cursor: pointer;
-  transition: all 0.25s ease;
-  font-family: 'Cairo', sans-serif;
-}
-.size-btn:hover { border-color: #006341; color: #006341; }
-.size-btn.active {
-  background: #006341;
-  border-color: #006341;
-  color: white;
-  box-shadow: 0 4px 12px rgba(0,99,65,0.3);
-}
-
-.qty-btn {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  border: 1px solid #ddd;
-  background: white;
-  font-size: 1.2rem;
-  cursor: pointer;
-  transition: all 0.2s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-}
-.qty-btn:hover { background: #f5f5f5; border-color: #006341; color: #006341; }
-
-.shimmer-bg {
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.5s ease-in-out infinite;
-}
-
-.star { color: #ddd; font-size: 1.2rem; }
-.star.active { color: #D4A843; }
-
-.faq-item {
-  border-bottom: 1px solid #e8e8e8;
-  padding: 18px 0;
-  cursor: pointer;
-}
-.faq-question {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-weight: 600;
-  font-size: 1.05rem;
-  color: #1a1a2e;
-}
-.faq-question .icon {
-  transition: transform 0.3s ease;
-  font-size: 1.3rem;
-  color: #006341;
-}
-.faq-item.open .faq-question .icon {
-  transform: rotate(45deg);
-}
-.faq-answer {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.4s ease, padding 0.3s ease;
-  color: #666;
-  line-height: 1.7;
-}
-.faq-item.open .faq-answer {
-  max-height: 200px;
-  padding-top: 12px;
-}
-
-.countdown-item {
-  background: rgba(255,255,255,0.12);
-  border-radius: 12px;
-  padding: 12px 16px;
-  min-width: 65px;
-  text-align: center;
-}
-.countdown-item .num {
-  font-size: 1.5rem;
-  font-weight: 900;
-  color: white;
-  line-height: 1.2;
-}
-.countdown-item .label {
-  font-size: 0.7rem;
-  color: rgba(255,255,255,0.7);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.trust-badge {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  background: rgba(0,99,65,0.06);
-  border-radius: 10px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #006341;
-}
-
-.testimonial-card {
-  background: white;
-  border-radius: 16px;
-  padding: 24px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-  transition: all 0.3s ease;
-}
-.testimonial-card:hover {
-  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
-  transform: translateY(-4px);
-}
-
-.thumb-item {
-  width: 72px;
-  height: 72px;
-  border-radius: 10px;
-  border: 2px solid transparent;
-  cursor: pointer;
-  overflow: hidden;
-  transition: all 0.25s ease;
-  flex-shrink: 0;
-}
-.thumb-item.active { border-color: #006341; }
-.thumb-item img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.scarcity-bar {
-  background: #fff3f0;
-  border: 1px solid #ffd6cc;
-  border-radius: 10px;
-  padding: 10px 16px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.9rem;
-  color: #DA291C;
-  font-weight: 600;
-}
-.scarcity-bar .pulse-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #DA291C;
-  animation: pulseBadge 1.5s ease-in-out infinite;
-}
-
-.form-input {
-  width: 100%;
-  padding: 14px 16px;
-  border: 2px solid #e0e0e0;
-  border-radius: 12px;
-  font-size: 1rem;
-  font-family: 'Cairo', sans-serif;
-  transition: all 0.25s ease;
-  background: white;
-  outline: none;
-}
-.form-input:focus {
-  border-color: #006341;
-  box-shadow: 0 0 0 4px rgba(0,99,65,0.1);
-}
-.form-input.error {
-  border-color: #DA291C;
-  box-shadow: 0 0 0 4px rgba(218,41,28,0.1);
-}
-.form-label {
-  display: block;
-  font-weight: 600;
-  margin-bottom: 6px;
-  font-size: 0.95rem;
-  color: #333;
-}
-.form-select {
-  appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23666' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: left 16px center;
-  padding-left: 40px;
-}
-
-.toast {
-  position: fixed;
-  top: 20px;
-  left: 50%;
-  transform: translateX(-50%) translateY(-100px);
-  z-index: 999999;
-  padding: 16px 28px;
-  border-radius: 14px;
-  font-weight: 700;
-  font-size: 1rem;
-  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  max-width: 90vw;
-  text-align: center;
-  font-family: 'Cairo', sans-serif;
-}
+::-webkit-scrollbar-thumb { background: #c9a84c; border-radius: 3px; }
+.dark body { background: #0f0f1a; color: #f0f0f0; }
+.card-hover { transition: all 0.3s ease; }
+.card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.08); }
+.size-btn { width: 44px; height: 44px; border-radius: 10px; border: 2px solid #e0e0e0; background: white; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: all 0.2s; font-family: 'Cairo', sans-serif; display: flex; align-items: center; justify-content: center; }
+.size-btn:hover { border-color: #c9a84c; color: #c9a84c; }
+.size-btn.active { background: #1a1a2e; border-color: #1a1a2e; color: white; }
+.qty-btn { width: 34px; height: 34px; border-radius: 8px; border: 1px solid #ddd; background: white; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: 700; transition: all 0.2s; }
+.qty-btn:hover { border-color: #c9a84c; color: #c9a84c; }
+.form-input { width: 100%; padding: 12px 16px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 0.95rem; font-family: 'Cairo', sans-serif; transition: all 0.25s; background: white; outline: none; }
+.form-input:focus { border-color: #c9a84c; box-shadow: 0 0 0 4px rgba(201,168,76,0.1); }
+.form-input.error { border-color: #DA291C; }
+.toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-120px); z-index: 999999; padding: 14px 28px; border-radius: 12px; font-weight: 700; font-size: 0.95rem; transition: transform 0.4s ease; max-width: 90vw; text-align: center; font-family: 'Cairo', sans-serif; }
 .toast.show { transform: translateX(-50%) translateY(0); }
-.toast.success { background: #006341; color: white; }
+.toast.success { background: #1a1a2e; color: white; }
 .toast.error { background: #DA291C; color: white; }
-
-.feature-icon {
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.5rem;
-  flex-shrink: 0;
-}
-
-@media (max-width: 640px) {
-  .hero-title { font-size: 1.8rem !important; }
-  .price-new { font-size: 2rem !important; }
-  .exit-popup { padding: 28px 20px !important; }
-  .countdown-item { padding: 8px 12px; min-width: 52px; }
-  .countdown-item .num { font-size: 1.2rem; }
-}
-
-@media (min-width: 768px) {
-  .sticky-order { display: none; }
-  .whatsapp-float { bottom: 28px; left: 28px; }
-}
+.reveal { opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
+.reveal.show { opacity: 1; transform: translateY(0); }
+.star { color: #ddd; font-size: 0.95rem; }
+.star.active { color: #c9a84c; }
+.pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.lucide { display: inline-block; width: 1em; height: 1em; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.product-card .add-btn { opacity: 0; transform: translateY(8px); transition: all 0.3s ease; }
+.product-card:hover .add-btn { opacity: 1; transform: translateY(0); }
+@media (max-width: 768px) { .product-card .add-btn { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
 
 <div id="toast" class="toast"></div>
 
-<section id="hero" class="relative min-h-screen flex items-center overflow-hidden" style="background: #00160e;">
-
-  <div class="absolute inset-0 opacity-[0.03]">
-    <div class="w-full h-full" style="background-image: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(255,255,255,0.1) 40px, rgba(255,255,255,0.1) 41px);"></div>
-  </div>
-
-  <div class="hero-overlay absolute inset-0"></div>
-
-  <div class="absolute top-20 right-10 w-64 h-64 rounded-full bg-white opacity-[0.03] blur-3xl"></div>
-  <div class="absolute bottom-20 left-10 w-80 h-80 rounded-full bg-[#DA291C] opacity-[0.05] blur-3xl"></div>
-
-  <div class="absolute -top-20 -left-20 w-60 h-60 bg-[#DA291C] opacity-10 rounded-full blur-2xl"></div>
-
-  <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
-    <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-
-      <div class="text-center lg:text-right order-2 lg:order-1">
-        <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 mb-6 border border-white/10">
-          <span class="w-2 h-2 rounded-full bg-[#DA291C] animate-pulse"></span>
-          <span class="text-white/80 text-sm font-semibold tracking-wide">إصدار 2026 - تشكيلة محدودة</span>
-        </div>
-
-        <h1 class="hero-title text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-black text-white leading-tight mb-5 reveal">
-          تيشرت بولو <span class="text-[#DA291C]">MCA</span>
-          <br>مطرز بجودة عالية
-        </h1>
-
-        <p class="text-xl sm:text-2xl text-white/80 font-medium mb-4 reveal">
-          أناقة المشجع الحقيقي داخل وخارج الملعب
-        </p>
-
-        <div class="grid grid-cols-2 gap-3 mb-8 reveal">
-          <div class="flex items-center gap-2 text-white/90 text-sm sm:text-base">
-            <span class="text-[#25D366] text-lg">✓</span> Livraison 58 Wilayas
-          </div>
-          <div class="flex items-center gap-2 text-white/90 text-sm sm:text-base">
-            <span class="text-[#25D366] text-lg">✓</span> Paiement à la livraison
-          </div>
-          <div class="flex items-center gap-2 text-white/90 text-sm sm:text-base">
-            <span class="text-[#25D366] text-lg">✓</span> Qualité Premium
-          </div>
-          <div class="flex items-center gap-2 text-white/90 text-sm sm:text-base">
-            <span class="text-[#25D366] text-lg">✓</span> Broderie professionnelle
-          </div>
-        </div>
-
-        <a href="#order" class="inline-block bg-[#DA291C] hover:bg-[#B82217] text-white text-xl sm:text-2xl font-bold px-10 py-4 sm:px-14 sm:py-5 rounded-2xl cta-pulse transition-all duration-300 hover:scale-105 reveal shadow-2xl shadow-[#DA291C]/30">
-          🏆 اطلب الآن
-        </a>
-
-        <div class="mt-6 reveal">
-          <div class="scarcity-bar inline-flex bg-white/10 border-white/10 text-white">
-            <span class="pulse-dot bg-[#DA291C]"></span>
-            <span>🔥 <span id="stockCount">47</span> شخص يتابع هذا المنتج الآن - <span id="remainingStock">23</span> قطعة متبقية</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="order-1 lg:order-2 reveal flex justify-center">
-        <div class="relative">
-
-          <div class="absolute inset-0 bg-gradient-to-br from-[#006341]/30 via-transparent to-[#DA291C]/20 rounded-full blur-3xl transform scale-110"></div>
-          <div class="relative z-10 float-animation" style="animation: float 6s ease-in-out infinite;">
-            <div class="w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 rounded-full bg-gradient-to-br from-[#006341] to-[#004a30] flex items-center justify-center shadow-2xl border-4 border-[#006341]/30">
-              <span class="text-8xl sm:text-9xl">👕</span>
-            </div>
-          </div>
-
-          <div class="absolute -top-2 -right-2 bg-[#DA291C] text-white text-sm font-bold px-4 py-2 rounded-xl shadow-lg badge-urgent">
-            جديد 2026
-          </div>
-        </div>
-      </div>
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b">
+  <div class="max-w-7xl mx-auto px-4 h-16 flex items-center gap-4">
+    <button class="md:hidden p-2 hover:bg-gray-100 rounded-lg" onclick="toggleMobileNav()">
+      <svg class="lucide w-6 h-6"><path d="M4 12h16"/><path d="M4 18h16"/><path d="M4 6h16"/></svg>
+    </button>
+    <a href="/" class="text-xl font-black shrink-0">BRODIHA <span class="text-[#c9a84c]">WEAR</span></a>
+    <nav class="hidden md:flex items-center gap-6 text-sm font-medium mr-4">
+      <a href="/" class="hover:text-[#c9a84c] transition-colors">الرئيسية</a>
+      <a href="#products" class="hover:text-[#c9a84c] transition-colors">المنتجات</a>
+      <a href="/order" class="hover:text-[#c9a84c] transition-colors">طلب</a>
+    </nav>
+    <div class="hidden md:flex relative flex-1 max-w-md mr-auto">
+      <svg class="lucide absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.34-4.34"/></svg>
+      <input type="text" id="searchInput" class="w-full h-9 rounded-lg border px-3 pr-9 text-sm bg-gray-50 focus:bg-white transition-colors outline-none focus:border-[#c9a84c]" placeholder="بحث عن منتج..." oninput="filterProducts(this.value)">
     </div>
-  </div>
-
-  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 animate-bounce-gentle hidden md:block">
-    <div class="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center">
-      <div class="w-1.5 h-3 bg-white/60 rounded-full mt-2 animate-bounce"></div>
-    </div>
-  </div>
-</section>
-
-<section class="py-16 md:py-24 bg-gray-50">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-14 reveal">
-      <span class="text-[#006341] font-bold text-sm tracking-widest uppercase">معرض الصور</span>
-      <h2 class="text-3xl md:text-4xl lg:text-5xl font-black mt-3">شاهد التفاصيل عن قرب</h2>
-    </div>
-    <div class="grid lg:grid-cols-2 gap-8 items-start">
-
-      <div class="img-zoom rounded-2xl shadow-xl bg-white reveal">
-        <img id="mainImage" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Crect width='600' height='600' fill='%23f5f5f5'/%3E%3Ctext x='300' y='300' text-anchor='middle' dominant-baseline='central' font-family='sans-serif' font-size='24' fill='%23999'%3Eبولو MCA مطرز %7C زاوية أمامية%3C/text%3E%3C/svg%3E" alt="تيشرت بولو MCA مطرز - زاوية أمامية" class="w-full h-auto">
-      </div>
-
-      <div class="reveal">
-        <div class="flex flex-wrap gap-3 mb-6">
-          <div class="thumb-item active" data-img="front">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Crect width='150' height='150' fill='%23e8e8e8'/%3E%3Ctext x='75' y='75' text-anchor='middle' dominant-baseline='central' font-family='sans-serif' font-size='12' fill='%23999'%3Eأمامي%3C/text%3E%3C/svg%3E" alt="الزاوية الأمامية">
-          </div>
-          <div class="thumb-item" data-img="back">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Crect width='150' height='150' fill='%23ddd'/%3E%3Ctext x='75' y='75' text-anchor='middle' dominant-baseline='central' font-family='sans-serif' font-size='12' fill='%23999'%3Eخلفي%3C/text%3E%3C/svg%3E" alt="الزاوية الخلفية">
-          </div>
-          <div class="thumb-item" data-img="detail">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Crect width='150' height='150' fill='%23d5d5d5'/%3E%3Ctext x='75' y='75' text-anchor='middle' dominant-baseline='central' font-family='sans-serif' font-size='12' fill='%23999'%3Eتطريز%3C/text%3E%3C/svg%3E" alt="تفاصيل التطريز">
-          </div>
-          <div class="thumb-item" data-img="model">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Crect width='150' height='150' fill='%23ccc'/%3E%3Ctext x='75' y='75' text-anchor='middle' dominant-baseline='central' font-family='sans-serif' font-size='12' fill='%23999'%3Eموديل%3C/text%3E%3C/svg%3E" alt="معروض على موديل">
-          </div>
-        </div>
-        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
-          <h3 class="font-bold text-xl mb-3">تيشرت بولو MCA مطرز</h3>
-          <div class="flex items-center gap-3 mb-2">
-            <span class="price-old">4,500 د.ج</span>
-            <span class="price-new text-3xl">3,400 د.ج</span>
-            <span class="bg-[#DA291C]/10 text-[#DA291C] font-bold text-sm px-3 py-1 rounded-full">-24%</span>
-          </div>
-          <div class="bg-[#006341]/5 border border-[#006341]/20 rounded-xl px-4 py-3 mb-4">
-            <p class="text-[#006341] font-bold text-lg">🎉 2 قطع بسعر <span class="text-[#DA291C]">6,200 د.ج</span></p>
-            <p class="text-gray-500 text-xs">وفر 600 د.ج عند شراء قطعتين بدلاً من 6,800 د.ج</p>
-          </div>
-          <div class="flex items-center gap-1 mb-4">
-            <span class="star active">★</span>
-            <span class="star active">★</span>
-            <span class="star active">★</span>
-            <span class="star active">★</span>
-            <span class="star active">★</span>
-            <span class="text-gray-500 mr-2 text-sm">(128 تقييم)</span>
-          </div>
-          <p class="text-gray-600 leading-relaxed">قماش قطني ممتاز مع شعار MCA مطرز بالكامل. مناسب للملاعب، العمل، والخروجات. متوفر ب 5 مقاسات.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="order" class="py-16 md:py-24 bg-white">
-  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-14 reveal">
-      <span class="text-[#006341] font-bold text-sm tracking-widest uppercase">طلب شراء</span>
-      <h2 class="text-3xl md:text-4xl lg:text-5xl font-black mt-3">أكمل طلبك الآن</h2>
-      <p class="text-gray-500 text-lg mt-3">املأ المعلومات وسنتصل بك لتأكيد الطلب</p>
-    </div>
-
-    <form id="orderForm" class="space-y-5 reveal" novalidate>
-
-      <div>
-        <label class="form-label">الاسم الكامل *</label>
-        <input type="text" name="name" class="form-input" placeholder="مثال: محمد بن أحمد" required>
-      </div>
-
-      <div>
-        <label class="form-label">رقم الهاتف *</label>
-        <input type="tel" name="phone" class="form-input" placeholder="مثال: 0555 12 34 56" required>
-      </div>
-
-      <div>
-        <label class="form-label">الولاية *</label>
-        <select name="wilaya" class="form-input form-select" required>
-          <option value="">اختر ولايتك</option>
-          <option value="01">01 - أدرار</option>
-          <option value="02">02 - الشلف</option>
-          <option value="03">03 - الأغواط</option>
-          <option value="04">04 - أم البواقي</option>
-          <option value="05">05 - باتنة</option>
-          <option value="06">06 - بجاية</option>
-          <option value="07">07 - بسكرة</option>
-          <option value="08">08 - بشار</option>
-          <option value="09">09 - البليدة</option>
-          <option value="10">10 - البويرة</option>
-          <option value="11">11 - تمنراست</option>
-          <option value="12">12 - تبسة</option>
-          <option value="13">13 - تلمسان</option>
-          <option value="14">14 - تيارت</option>
-          <option value="15">15 - تيزي وزو</option>
-          <option value="16">16 - الجزائر العاصمة</option>
-          <option value="17">17 - الجلفة</option>
-          <option value="18">18 - جيجل</option>
-          <option value="19">19 - سطيف</option>
-          <option value="20">20 - سعيدة</option>
-          <option value="21">21 - سكيكدة</option>
-          <option value="22">22 - سيدي بلعباس</option>
-          <option value="23">23 - عنابة</option>
-          <option value="24">24 - قالمة</option>
-          <option value="25">25 - قسنطينة</option>
-          <option value="26">26 - المدية</option>
-          <option value="27">27 - مستغانم</option>
-          <option value="28">28 - المسيلة</option>
-          <option value="29">29 - معسكر</option>
-          <option value="30">30 - ورقلة</option>
-          <option value="31">31 - وهران</option>
-          <option value="32">32 - البيض</option>
-          <option value="33">33 - إليزي</option>
-          <option value="34">34 - برج بوعريريج</option>
-          <option value="35">35 - بومرداس</option>
-          <option value="36">36 - الطارف</option>
-          <option value="37">37 - تندوف</option>
-          <option value="38">38 - تيسمسيلت</option>
-          <option value="39">39 - الوادي</option>
-          <option value="40">40 - خنشلة</option>
-          <option value="41">41 - سوق أهراس</option>
-          <option value="42">42 - تيبازة</option>
-          <option value="43">43 - ميلة</option>
-          <option value="44">44 - عين الدفلى</option>
-          <option value="45">45 - النعامة</option>
-          <option value="46">46 - عين تموشنت</option>
-          <option value="47">47 - غرداية</option>
-          <option value="48">48 - غليزان</option>
-          <option value="49">49 - تيميمون</option>
-          <option value="50">50 - برج باجي مختار</option>
-          <option value="51">51 - أولاد جلال</option>
-          <option value="52">52 - بني عباس</option>
-          <option value="53">53 - عين صالح</option>
-          <option value="54">54 - عين قزام</option>
-          <option value="55">55 - تقرت</option>
-          <option value="56">56 - جانت</option>
-          <option value="57">57 - المغير</option>
-          <option value="58">58 - المنيعة</option>
-        </select>
-      </div>
-
-      <div>
-        <label class="form-label">البلدية / الحي *</label>
-        <input type="text" name="commune" class="form-input" placeholder="مثال: بوزريعة, حي الصباح" required>
-      </div>
-
-      <div class="grid sm:grid-cols-2 gap-5">
-
-        <div>
-          <label class="form-label">المقاس *</label>
-          <div class="flex gap-2" id="sizeSelector">
-            <button type="button" class="size-btn" data-size="S">S</button>
-            <button type="button" class="size-btn" data-size="M">M</button>
-            <button type="button" class="size-btn active" data-size="L">L</button>
-            <button type="button" class="size-btn" data-size="XL">XL</button>
-            <button type="button" class="size-btn" data-size="XXL">XXL</button>
-          </div>
-          <input type="hidden" name="size" id="sizeInput" value="L">
-        </div>
-
-        <div>
-          <label class="form-label">الكمية *</label>
-          <div class="flex items-center gap-3">
-            <button type="button" class="qty-btn" id="qtyMinus">−</button>
-            <span id="qtyDisplay" class="text-xl font-bold w-10 text-center">1</span>
-            <button type="button" class="qty-btn" id="qtyPlus">+</button>
-            <input type="hidden" name="quantity" id="qtyInput" value="1">
-          </div>
-        </div>
-      </div>
-
-      <div class="flex items-center justify-center gap-3 mb-3 text-sm text-gray-500">
-        <span>1 قطعة = <strong>3,400 د.ج</strong></span>
-        <span class="text-gray-300">|</span>
-        <span>2 قطعة = <strong class="text-[#DA291C]">6,200 د.ج</strong></span>
-      </div>
-      <button type="submit" class="w-full bg-[#DA291C] hover:bg-[#B82217] text-white text-xl font-bold py-5 rounded-2xl cta-pulse transition-all duration-300 shadow-2xl shadow-[#DA291C]/30">
-        🏆 تأكيد الطلب
+    <div class="flex items-center gap-1 mr-auto md:mr-0">
+      <a href="https://wa.me/213XXXXXXXXX" target="_blank" class="hidden sm:flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm text-green-600 hover:bg-green-50 transition-colors">
+        <svg class="lucide w-4 h-4"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>
+        <span>واتساب</span>
+      </a>
+      <button onclick="toggleDarkMode()" class="p-2 hover:bg-gray-100 rounded-lg" aria-label="الوضع الليلي">
+        <svg id="darkIcon" class="lucide w-5 h-5"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
       </button>
-
-      <p class="text-center text-gray-400 text-sm">
-        بالضغط على "تأكيد الطلب" أنت توافق على <a href="#terms" class="text-[#006341] underline">الشروط والأحكام</a>
-      </p>
-    </form>
-  </div>
-</section>
-
-<section class="bg-white border-b border-gray-100 py-4">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-wrap justify-center gap-4 sm:gap-8">
-      <div class="trust-badge"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>شحن سريع 48h</div>
-      <div class="trust-badge">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-        دفع آمن
-      </div>
-      <div class="trust-badge">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-        إرجاع مجاني
-      </div>
-      <div class="trust-badge">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        شحن سريع 48h
-      </div>
+      <button onclick="toggleWishlist()" class="relative p-2 hover:bg-gray-100 rounded-lg" aria-label="المفضلة">
+        <svg class="lucide w-5 h-5"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        <span class="absolute -top-0.5 -left-0.5 bg-[#DA291C] text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center" id="wishlistBadge" style="display:none">0</span>
+      </button>
+      <button onclick="toggleCart()" class="relative p-2 hover:bg-gray-100 rounded-lg" aria-label="السلة">
+        <svg class="lucide w-5 h-5"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+        <span class="absolute -top-0.5 -left-0.5 bg-[#DA291C] text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center" id="cartBadge" style="display:none">0</span>
+      </button>
     </div>
   </div>
-</section>
+</header>
 
-<section class="py-16 md:py-24 bg-white">
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-14 reveal">
-      <span class="text-[#006341] font-bold text-sm tracking-widest uppercase">دليل المقاسات</span>
-      <h2 class="text-3xl md:text-4xl lg:text-5xl font-black mt-3">اختر مقاسك المناسب</h2>
-      <p class="text-gray-500 text-lg mt-3">جدول المقاسات بالسنتيمتر - اختر المقاس الذي يناسبك</p>
-    </div>
-    <div class="overflow-x-auto reveal">
-      <table class="w-full border-collapse bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
-        <thead>
-          <tr class="bg-[#006341] text-white">
-            <th class="px-4 py-4 font-bold text-lg">المقاس</th>
-            <th class="px-4 py-4 font-bold text-lg">عرض الصدر</th>
-            <th class="px-4 py-4 font-bold text-lg">الطول</th>
-            <th class="px-4 py-4 font-bold text-lg">عرض الكتف</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr class="border-b border-gray-100 hover:bg-gray-50 transition text-center">
-            <td class="px-4 py-4 font-bold text-[#006341]">S</td>
-            <td class="px-4 py-4">50 cm</td>
-            <td class="px-4 py-4">68 cm</td>
-            <td class="px-4 py-4">43 cm</td>
-          </tr>
-          <tr class="border-b border-gray-100 hover:bg-gray-50 transition text-center">
-            <td class="px-4 py-4 font-bold text-[#006341]">M</td>
-            <td class="px-4 py-4">53 cm</td>
-            <td class="px-4 py-4">70 cm</td>
-            <td class="px-4 py-4">45 cm</td>
-          </tr>
-          <tr class="border-b border-gray-100 hover:bg-gray-50 transition text-center">
-            <td class="px-4 py-4 font-bold text-[#006341]">L</td>
-            <td class="px-4 py-4">56 cm</td>
-            <td class="px-4 py-4">72 cm</td>
-            <td class="px-4 py-4">47 cm</td>
-          </tr>
-          <tr class="border-b border-gray-100 hover:bg-gray-50 transition text-center">
-            <td class="px-4 py-4 font-bold text-[#006341]">XL</td>
-            <td class="px-4 py-4">59 cm</td>
-            <td class="px-4 py-4">74 cm</td>
-            <td class="px-4 py-4">49 cm</td>
-          </tr>
-          <tr class="hover:bg-gray-50 transition text-center">
-            <td class="px-4 py-4 font-bold text-[#006341]">XXL</td>
-            <td class="px-4 py-4">62 cm</td>
-            <td class="px-4 py-4">76 cm</td>
-            <td class="px-4 py-4">51 cm</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="mt-8 p-4 bg-blue-50 rounded-2xl border border-blue-100 reveal">
-      <div class="flex items-start gap-3">
-        <span class="text-blue-500 text-xl flex-shrink-0">💡</span>
-        <p class="text-blue-800 text-sm">نصيحة: إذا كنت بين مقاسين، اختر المقاس الأكبر للحصول على قصّة مريحة. البولو مصمم بقصّة عصرية (Slim Fit).</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="py-16 md:py-24 bg-white">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-14 reveal">
-      <span class="text-[#006341] font-bold text-sm tracking-widest uppercase">لماذا هذا البولو مختلف؟</span>
-      <h2 class="text-3xl md:text-4xl lg:text-5xl font-black mt-3">جودة تستحق الفخر</h2>
-      <p class="text-gray-500 text-lg mt-3 max-w-2xl mx-auto">صممنا هذا التيشرت ليكون قطعة فنية تعبر عن حبك للنادي بأبهى صورة</p>
-    </div>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <div class="p-6 rounded-2xl bg-gray-50 card-hover reveal">
-        <div class="feature-icon bg-[#006341]/10 text-[#006341] mb-4">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
-        </div>
-        <h3 class="text-xl font-bold mb-2">قماش قطني فاخر</h3>
-        <p class="text-gray-600 leading-relaxed">نسيج قطني ممتاز 100% ناعم على البشرة، يمنحك الراحة طوال اليوم.</p>
-      </div>
-      <div class="p-6 rounded-2xl bg-gray-50 card-hover reveal">
-        <div class="feature-icon bg-[#DA291C]/10 text-[#DA291C] mb-4">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-        </div>
-        <h3 class="text-xl font-bold mb-2">شعار مطرز بإحترافية</h3>
-        <p class="text-gray-600 leading-relaxed">تطريز عالي الدقة لشعار MCA يدوم طويلاً ولا يتأثر بالغسيل.</p>
-      </div>
-      <div class="p-6 rounded-2xl bg-gray-50 card-hover reveal">
-        <div class="feature-icon bg-[#006341]/10 text-[#006341] mb-4">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
-        </div>
-        <h3 class="text-xl font-bold mb-2">قصّة عصرية مريحة</h3>
-        <p class="text-gray-600 leading-relaxed">تصميم عصري يناسب جميع الأجسام، مثالي للإرتداء اليومي والمناسبات.</p>
-      </div>
-      <div class="p-6 rounded-2xl bg-gray-50 card-hover reveal">
-        <div class="feature-icon bg-[#DA291C]/10 text-[#DA291C] mb-4">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
-        </div>
-        <h3 class="text-xl font-bold mb-2">ألوان ثابتة</h3>
-        <p class="text-gray-600 leading-relaxed">ألوان لا تتلاشى بعد الغسيل بفضل تقنية الصباغة العالية الجودة.</p>
-      </div>
-      <div class="p-6 rounded-2xl bg-gray-50 card-hover reveal">
-        <div class="feature-icon bg-[#006341]/10 text-[#006341] mb-4">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
-        </div>
-        <h3 class="text-xl font-bold mb-2">تصميم حصري</h3>
-        <p class="text-gray-600 leading-relaxed">تصميم خاص لمشجعي MCA لا تجده في أي مكان آخر في السوق.</p>
-      </div>
-      <div class="p-6 rounded-2xl bg-gray-50 card-hover reveal">
-        <div class="feature-icon bg-[#DA291C]/10 text-[#DA291C] mb-4">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        </div>
-        <h3 class="text-xl font-bold mb-2">هدية مثالية</h3>
-        <p class="text-gray-600 leading-relaxed">هدية رائعة لأصدقائك وعائلتك من مشجعي النادي العريق.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="py-16 md:py-24 bg-[#00160e] text-white relative overflow-hidden">
-  <div class="absolute inset-0 opacity-[0.03]">
-    <div class="w-full h-full" style="background-image: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(255,255,255,0.1) 40px, rgba(255,255,255,0.1) 41px);"></div>
-  </div>
-  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-14 reveal">
-      <span class="text-[#DA291C] font-bold text-sm tracking-widest uppercase">لماذا هذا البولو؟</span>
-      <h2 class="text-3xl md:text-4xl lg:text-5xl font-black mt-3">ليس مجرد تيشيرت عادي</h2>
-    </div>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-      <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-6 card-hover reveal border border-white/5">
-        <div class="w-14 h-14 rounded-2xl bg-[#DA291C]/20 flex items-center justify-center text-2xl mb-4">🧵</div>
-        <h3 class="text-xl font-bold mb-2">تطريز وليس طباعة</h3>
-        <p class="text-white/70 text-sm leading-relaxed">الشعار مطرز بإحترافية عالية، ليس طباعة عادية تزول مع الغسيل.</p>
-      </div>
-      <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-6 card-hover reveal border border-white/5">
-        <div class="w-14 h-14 rounded-2xl bg-[#006341]/20 flex items-center justify-center text-2xl mb-4">🏗️</div>
-        <h3 class="text-xl font-bold mb-2">جودة خياطة عالية</h3>
-        <p class="text-white/70 text-sm leading-relaxed">خياطة متقنة تخضع لمراقبة جودة صارمة قبل الشحن.</p>
-      </div>
-      <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-6 card-hover reveal border border-white/5">
-        <div class="w-14 h-14 rounded-2xl bg-[#DA291C]/20 flex items-center justify-center text-2xl mb-4">🔴</div>
-        <h3 class="text-xl font-bold mb-2">تصميم حصري لـ MCA</h3>
-        <p class="text-white/70 text-sm leading-relaxed">تصميم خاص بمشجعي مولودية الجزائر، لا تجده في أي محل آخر.</p>
-      </div>
-      <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-6 card-hover reveal border border-white/5">
-        <div class="w-14 h-14 rounded-2xl bg-[#006341]/20 flex items-center justify-center text-2xl mb-4">📍</div>
-        <h3 class="text-xl font-bold mb-2">مناسب لكل الأماكن</h3>
-        <p class="text-white/70 text-sm leading-relaxed">للملعب، العمل، الخروجات، وحتى المناسبات العائلية.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="py-16 md:py-24 bg-white">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-14 reveal">
-      <span class="text-[#006341] font-bold text-sm tracking-widest uppercase">آراء العملاء</span>
-      <h2 class="text-3xl md:text-4xl lg:text-5xl font-black mt-3">شنو قالو المشجعين؟</h2>
-    </div>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <div class="testimonial-card reveal">
-        <div class="flex items-center gap-1 mb-3">
-          <span class="star active">★</span>
-          <span class="star active">★</span>
-          <span class="star active">★</span>
-          <span class="star active">★</span>
-          <span class="star active">★</span>
-        </div>
-        <p class="text-gray-700 leading-relaxed mb-4">"شريت البولو هاد والله مزيان بزاف. القماش قطني وناعم والتطريز تاع MCA كيف كيف. لبسته في الداربي وصحابي كامل قالو وين جبتي هاد؟ ضرك راح نطلب واحد لخويا."</p>
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-[#006341]/10 flex items-center justify-center text-[#006341] font-bold">م</div>
-          <div>
-            <p class="font-bold">مصطفى ح.</p>
-            <p class="text-gray-400 text-xs">الجزائر العاصمة</p>
-          </div>
-        </div>
-      </div>
-      <div class="testimonial-card reveal">
-        <div class="flex items-center gap-1 mb-3">
-          <span class="star active">★</span>
-          <span class="star active">★</span>
-          <span class="star active">★</span>
-          <span class="star active">★</span>
-          <span class="star active">★</span>
-        </div>
-        <p class="text-gray-700 leading-relaxed mb-4">"بصح باهي هاد البولو. أنا كنقلب على حاجة راقية ونظيفة ونعبر بها على حبي للعميد. لقيت هاد التيشيرت والله من الآخر. حتى لابورتي زادها داز. راح نطلب واحد بلون أخضر."</p>
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-[#DA291C]/10 flex items-center justify-center text-[#DA291C] font-bold">ع</div>
-          <div>
-            <p class="font-bold">عبدو ل.</p>
-            <p class="text-gray-400 text-xs">وهران</p>
-          </div>
-        </div>
-      </div>
-      <div class="testimonial-card reveal">
-        <div class="flex items-center gap-1 mb-3">
-          <span class="star active">★</span>
-          <span class="star active">★</span>
-          <span class="star active">★</span>
-          <span class="star active">★</span>
-          <span class="star active">★</span>
-        </div>
-        <p class="text-gray-700 leading-relaxed mb-4">"جاتني البولو في 3 أيام حتى لقسنطينة. التغليف كان نظيف والمنتج كيف ما شفتو في الصور. راني نعاود نطلب وحدوخري هدية لبابا. خدمة الزبون عندهم تحلا."</p>
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-[#006341]/10 flex items-center justify-center text-[#006341] font-bold">س</div>
-          <div>
-            <p class="font-bold">سفيان ب.</p>
-            <p class="text-gray-400 text-xs">قسنطينة</p>
-          </div>
-        </div>
-      </div>
-      <div class="testimonial-card reveal">
-        <div class="flex items-center gap-1 mb-3">
-          <span class="star active">★</span>
-          <span class="star active">★</span>
-          <span class="star active">★</span>
-          <span class="star active">★</span>
-          <span class="star active">★</span>
-        </div>
-        <p class="text-gray-700 leading-relaxed mb-4">"البولو هاد نضيف بزاف. الموديل شيك وممكن تلبسه في كل مكان حتى للخدمة. التطريز ما يتغيرش ولا يتقطع حتى بعد الغسيل. أنا راضي عليه بزاف."</p>
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-[#DA291C]/10 flex items-center justify-center text-[#DA291C] font-bold">ي</div>
-          <div>
-            <p class="font-bold">جمال م.</p>
-            <p class="text-gray-400 text-xs">البليدة</p>
-          </div>
-        </div>
-      </div>
-      <div class="testimonial-card reveal">
-        <div class="flex items-center gap-1 mb-3">
-          <span class="star active">★</span>
-          <span class="star active">★</span>
-          <span class="star active">★</span>
-          <span class="star active">★</span>
-          <span class="star active">★</span>
-        </div>
-        <p class="text-gray-700 leading-relaxed mb-4">"صراحة حبيت هاد البولو. الماركة تاع MCA فيه والقماش قطني أصلي. حتى مرتي عجبتها وقالتلي راه شيك. راح نطلب اثنين آخرين واحد ليا وواحد لخويا."</p>
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-[#006341]/10 flex items-center justify-center text-[#006341] font-bold">ك</div>
-          <div>
-            <p class="font-bold">كريم ف.</p>
-            <p class="text-gray-400 text-xs">عنابة</p>
-          </div>
-        </div>
-      </div>
-      <div class="testimonial-card reveal">
-        <div class="flex items-center gap-1 mb-3">
-          <span class="star active">★</span>
-          <span class="star active">★</span>
-          <span class="star active">★</span>
-          <span class="star active">★</span>
-          <span class="star active">★</span>
-        </div>
-        <p class="text-gray-700 leading-relaxed mb-4">"والله أنا سعيد بزاف. شريت البولو هاد قبل الماتش تاع الترجي. لبسته وحسيت روحي محترم. حتى التذاكر قالو نشوفو فيك العميد ههه. أنصح بيه الجميع."</p>
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-[#DA291C]/10 flex items-center justify-center text-[#DA291C] font-bold">ف</div>
-          <div>
-            <p class="font-bold">فتحي ش.</p>
-            <p class="text-gray-400 text-xs">تيارت</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="py-16 md:py-24 relative overflow-hidden" style="background: linear-gradient(135deg, #00160e 0%, #004a30 50%, #00160e 100%);">
-  <div class="absolute inset-0 opacity-[0.04]">
-    <div class="w-full h-full" style="background-image: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(255,255,255,0.1) 40px, rgba(255,255,255,0.1) 41px);"></div>
-  </div>
-  <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
-    <div class="inline-flex items-center gap-2 bg-[#DA291C] rounded-full px-5 py-2 mb-6 badge-urgent reveal">
-      <span>⏰</span>
-      <span class="font-bold text-sm">عرض لفترة محدودة</span>
-    </div>
-
-    <h2 class="text-3xl md:text-5xl font-black mb-4 reveal">
-      خصم <span class="text-[#DA291C]">24%</span> على أول طلب
-    </h2>
-
-    <p class="text-xl text-white/80 mb-8 reveal">العرض ينتهي خلال:</p>
-
-    <div class="flex justify-center gap-3 mb-10 reveal" dir="ltr">
-      <div class="countdown-item">
-        <div class="num" id="countdownHours">23</div>
-        <div class="label">ساعة</div>
-      </div>
-      <div class="countdown-item">
-        <div class="num" id="countdownMinutes">59</div>
-        <div class="label">دقيقة</div>
-      </div>
-      <div class="countdown-item">
-        <div class="num" id="countdownSeconds">59</div>
-        <div class="label">ثانية</div>
-      </div>
-    </div>
-
-    <div class="flex items-center justify-center gap-4 mb-3 reveal">
-      <span class="price-old text-white/50">4,500 د.ج</span>
-      <span class="price-new text-5xl md:text-6xl text-white">3,400 د.ج</span>
-    </div>
-    <div class="bg-white/10 backdrop-blur-sm inline-block rounded-xl px-6 py-3 mb-8 reveal border border-white/10">
-      <p class="text-white font-bold text-lg">🎉 2 قطع بسعر <span class="text-[#FFD700]">6,200 د.ج</span></p>
-      <p class="text-white/60 text-xs">وفر 600 د.ج عند شراء قطعتين</p>
-    </div>
-
-    <div class="max-w-md mx-auto mb-8 reveal">
-      <div class="bg-white/10 backdrop-blur-sm rounded-xl px-5 py-3 border border-white/10">
-        <div class="flex justify-between items-center text-sm">
-          <span>🔥 تم بيع <strong>1,247+</strong> قطعة</span>
-          <span>📦 متبقي <strong id="remainingOfferStock">47</strong> قطعة فقط</span>
-        </div>
-        <div class="w-full bg-white/10 rounded-full h-2 mt-2 overflow-hidden">
-          <div class="bg-[#DA291C] h-full rounded-full" style="width: 78%; transition: width 1s ease;"></div>
-        </div>
-      </div>
-    </div>
-
-    <a href="#order" class="inline-block bg-[#DA291C] hover:bg-[#B82217] text-white text-xl font-bold px-14 py-5 rounded-2xl cta-pulse transition-all duration-300 hover:scale-105 reveal shadow-2xl shadow-[#DA291C]/30">
-      🛒 احجز الآن بسعر التخفيض
-    </a>
-
-    <p class="text-white/50 text-sm mt-4 reveal">*الدفع عند الإستلام - التوصيل لجميع الولايات</p>
-  </div>
-</section>
-
-<section class="py-16 md:py-24 bg-gray-50">
-  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-14 reveal">
-      <span class="text-[#006341] font-bold text-sm tracking-widest uppercase">الأسئلة الشائعة</span>
-      <h2 class="text-3xl md:text-4xl lg:text-5xl font-black mt-3">كل ما تريد معرفته</h2>
-    </div>
-    <div class="bg-white rounded-2xl px-6 sm:px-8 shadow-sm border border-gray-100 reveal">
-      <div class="faq-item open">
-        <div class="faq-question">
-          <span>كم يستغرق التوصيل؟</span>
-          <span class="icon">+</span>
-        </div>
-        <div class="faq-answer">
-          مدة التوصيل من 2 إلى 5 أيام عمل حسب ولايتك. نوصل لجميع 58 ولاية مع متابعة الطلب حتى وصوله.
-        </div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-question">
-          <span>كيف يتم الدفع؟</span>
-          <span class="icon">+</span>
-        </div>
-        <div class="faq-answer">
-          الدفع عند الاستلام (COD) - تدفع للموزع بعد استلام المنتج والتأكد من جودته. لا داعي للدفع مسبقاً.
-        </div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-question">
-          <span>هل يمكن تبديل المقاس؟</span>
-          <span class="icon">+</span>
-        </div>
-        <div class="faq-answer">
-          نعم، نوفر خدمة تبديل المقاس مجاناً خلال 7 أيام من الاستلام. المنتج يجب أن يكون بحالته الأصلية.
-        </div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-question">
-          <span>كم تكلفة التوصيل؟</span>
-          <span class="icon">+</span>
-        </div>
-        <div class="faq-answer">
-          تكلفة التوصيل 400 د.ج فقط لجميع الولايات.
-        </div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-question">
-          <span>كيف أعرف أن المنتج أصلي؟</span>
-          <span class="icon">+</span>
-        </div>
-        <div class="faq-answer">
-          جميع منتجاتنا تأتي مع بطاقة ضمان وعلامة مائية للتحقق من الأصالة. التطريز الاحترافي لا يمكن تقليده.
-        </div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-question">
-          <span>هل يوجد متجر فعلي؟</span>
-          <span class="icon">+</span>
-        </div>
-        <div class="faq-answer">
-          حالياً نبيع فقط عبر الإنترنت. هذا يسمح لنا بتقديم أسعار أقل وجودة أعلى. نوصل لكل الولايات.
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer class="bg-[#00160e] text-white">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
-      <div>
-        <div class="flex items-center gap-2 mb-4">
-          <span class="text-2xl">👕</span>
-          <span class="text-xl font-black">Polo <span class="text-[#DA291C]">MCA</span></span>
-        </div>
-        <p class="text-white/60 text-sm leading-relaxed">تيشرت بولو MCA المطرز - أناقة المشجع الحقيقي. منتج جزائري 100% بجودة عالمية.</p>
-      </div>
-      <div>
-        <h4 class="font-bold text-lg mb-4">روابط سريعة</h4>
-        <ul class="space-y-2 text-white/60 text-sm">
-          <li><a href="#hero" class="hover:text-[#DA291C] transition">الرئيسية</a></li>
-          <li><a href="#order" class="hover:text-[#DA291C] transition">طلب الآن</a></li>
-          <li><a href="#" class="hover:text-[#DA291C] transition">سياسة الخصوصية</a></li>
-          <li><a href="#" class="hover:text-[#DA291C] transition">الشروط والأحكام</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="font-bold text-lg mb-4">تواصل معنا</h4>
-        <ul class="space-y-3 text-white/60 text-sm">
-          <li>
-            <a href="https://wa.me/213XXXXXXXXX" target="_blank" class="flex items-center gap-2 hover:text-[#25D366] transition">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-              واتساب
-            </a>
-          </li>
-          <li>
-            <a href="https://facebook.com" target="_blank" class="flex items-center gap-2 hover:text-[#1877F2] transition">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-              فيسبوك
-            </a>
-          </li>
-          <li>
-            <a href="https://instagram.com" target="_blank" class="flex items-center gap-2 hover:text-[#E4405F] transition">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-              إنستغرام
-            </a>
-          </li>
-        </ul>
-      </div>
-      <div>
-          <h4 class="font-bold text-lg mb-4">طرق الدفع</h4>
-        <div class="flex flex-wrap gap-2">
-          <span class="px-3 py-1.5 bg-white/10 rounded-lg text-xs">الدفع عند الاستلام</span>
-          <span class="px-3 py-1.5 bg-white/10 rounded-lg text-xs">CCP</span>
-          <span class="px-3 py-1.5 bg-white/10 rounded-lg text-xs">Baridimob</span>
-        </div>
-        <div class="mt-6">
-          <h4 class="font-bold text-lg mb-3">نحن نثق بهم</h4>
-          <div class="flex gap-2">
-            <span class="px-3 py-1.5 bg-[#006341]/20 text-[#006341] rounded-lg text-xs font-bold">Yassir</span>
-            <span class="px-3 py-1.5 bg-[#DA291C]/20 text-[#DA291C] rounded-lg text-xs font-bold">Algérie Poste</span>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="border-t border-white/10 mt-10 pt-8 text-center text-white/40 text-sm">
-      <p>&copy; 2026 Polo MCA. جميع الحقوق محفوظة. منتج جزائري 100%.</p>
-    </div>
-  </div>
-</footer>
-
-<div class="sticky-order md:hidden" id="stickyOrder">
-  <a href="#order" class="block bg-[#DA291C] hover:bg-[#B82217] text-white text-center font-bold text-lg py-4 rounded-2xl transition-all shadow-lg shadow-[#DA291C]/30">
-    🏆 اطلب الآن - ابدأ من 3,400 د.ج
-  </a>
-  <p class="text-center text-xs text-gray-400 mt-1">الدفع عند الاستلام</p>
+<!-- Mobile search -->
+<div class="md:hidden px-4 py-2 border-b bg-white">
+  <input type="text" id="mobileSearchInput" class="w-full h-9 rounded-lg border px-3 text-sm bg-gray-50 outline-none focus:border-[#c9a84c]" placeholder="بحث عن منتج..." oninput="filterProducts(this.value)">
 </div>
 
-<a href="https://wa.me/213XXXXXXXXX?text=مرحباً%20أريد%20معلومات%20عن%20تيشرت%20بولو%20MCA" target="_blank" class="whatsapp-float" aria-label="تواصل عبر واتساب">
-  <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+<!-- Mobile Nav -->
+<nav class="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-white border-t pb-safe">
+  <div class="flex items-center justify-around py-2">
+    <a href="/" class="flex flex-col items-center gap-0.5 text-[10px] text-gray-500 hover:text-[#1a1a2e] transition-colors">
+      <svg class="lucide w-5 h-5"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      الرئيسية
+    </a>
+    <a href="#products" class="flex flex-col items-center gap-0.5 text-[10px] text-gray-500 hover:text-[#1a1a2e] transition-colors" onclick="closeMobileNav()">
+      <svg class="lucide w-5 h-5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.34-4.34"/></svg>
+      المنتجات
+    </a>
+    <button onclick="toggleWishlist()" class="flex flex-col items-center gap-0.5 text-[10px] text-gray-500 hover:text-[#1a1a2e] transition-colors relative">
+      <svg class="lucide w-5 h-5"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+      المفضلة
+      <span class="absolute -top-1 left-4 bg-[#DA291C] text-white text-[8px] font-bold w-3.5 h-3.5 rounded-full flex items-center justify-center" id="wishlistBadgeMobile" style="display:none">0</span>
+    </button>
+    <a href="/order" class="flex flex-col items-center gap-0.5 text-[10px] text-gray-500 hover:text-[#1a1a2e] transition-colors">
+      <svg class="lucide w-5 h-5"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+      طلب
+    </a>
+    <button onclick="toggleCart()" class="flex flex-col items-center gap-0.5 text-[10px] text-gray-500 hover:text-[#1a1a2e] transition-colors relative">
+      <svg class="lucide w-5 h-5"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+      السلة
+      <span class="absolute -top-1 left-4 bg-[#DA291C] text-white text-[8px] font-bold w-3.5 h-3.5 rounded-full flex items-center justify-center" id="cartBadgeMobile" style="display:none">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- Cart Drawer -->
+<div id="cartOverlay" class="fixed inset-0 z-[9998] bg-black/50 backdrop-blur-sm" style="display:none" onclick="if(event.target===this)closeCart()"></div>
+<div id="cartDrawer" class="fixed top-0 left-0 bottom-0 z-[9999] w-[400px] max-w-[90vw] bg-white shadow-2xl flex flex-col" style="display:none;animation:slideIn 0.3s ease-out">
+  <div class="flex items-center justify-between p-4 border-b">
+    <h2 class="text-lg font-bold">🛒 سلة التسوق</h2>
+    <button onclick="closeCart()" class="text-2xl text-gray-400 hover:text-gray-600">✕</button>
+  </div>
+  <div id="cartItems" class="flex-1 overflow-y-auto p-4"></div>
+  <div id="cartEmpty" class="flex-1 flex items-center justify-center text-gray-400" style="display:none">
+    <div class="text-center"><div class="text-5xl mb-3">🛒</div><p>السلة فارغة</p></div>
+  </div>
+  <div id="cartFooter" class="border-t p-4" style="display:none">
+    <div class="flex justify-between items-center mb-3">
+      <span class="text-gray-500">المجموع</span>
+      <span class="text-xl font-black" id="cartTotal">0 د.ج</span>
+    </div>
+      <a href="/order" onclick="closeCart()" class="block w-full bg-[#1a1a2e] hover:bg-[#2d2d44] text-white font-bold text-center py-3 rounded-xl transition">إتمام الطلب</a>
+  </div>
+</div>
+
+<!-- Wishlist Drawer -->
+<div id="wishlistOverlay" class="fixed inset-0 z-[9998] bg-black/50 backdrop-blur-sm" style="display:none" onclick="if(event.target===this)closeWishlist()"></div>
+<div id="wishlistDrawer" class="fixed top-0 left-0 bottom-0 z-[9999] w-[400px] max-w-[90vw] bg-white shadow-2xl flex flex-col" style="display:none;animation:slideIn 0.3s ease-out">
+  <div class="flex items-center justify-between p-4 border-b">
+    <h2 class="text-lg font-bold">❤️ المفضلة</h2>
+    <button onclick="closeWishlist()" class="text-2xl text-gray-400 hover:text-gray-600">✕</button>
+  </div>
+  <div id="wishlistItems" class="flex-1 overflow-y-auto p-4"></div>
+  <div id="wishlistEmpty" class="flex-1 flex items-center justify-center text-gray-400">
+    <div class="text-center"><div class="text-5xl mb-3">❤️</div><p>المفضلة فارغة</p></div>
+  </div>
+</div>
+
+<!-- Main -->
+<main class="w-full bg-white pb-16 md:pb-0">
+
+<!-- Hero -->
+<section id="heroSection" class="min-h-[60vh] flex items-center relative overflow-hidden bg-gradient-to-br from-[#0f0f1a] via-[#1a1a2e] to-[#2d2d44]"></section>
+
+<!-- Limited Offer -->
+<section id="limitedOfferSection" class="py-12 md:py-16 bg-white"></section>
+
+<!-- Products -->
+<section id="products" class="py-12 md:py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <span class="text-[#c9a84c] font-bold text-sm">منتجاتنا</span>
+        <h2 class="text-2xl md:text-4xl font-black mt-1">تشكيلتنا الحصرية</h2>
+      </div>
+      <span class="text-sm text-gray-400" id="productCount"></span>
+    </div>
+    <div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6" id="productsGrid"></div>
+  </div>
+</section>
+
+<!-- Features -->
+<section id="featuresSection" class="py-12 md:py-20 bg-gray-50"></section>
+
+<!-- FAQ -->
+<section id="faqSection" class="py-12 md:py-20 bg-gray-50"></section>
+
+</main>
+
+<!-- Footer -->
+<footer id="footerSection" class="bg-[#1a1a2e] text-white"></footer>
+
+<!-- WhatsApp Float -->
+<a id="whatsappFloat" href="https://wa.me/213XXXXXXXXX?text=مرحباً%20أريد%20معلومات%20عن%20المنتجات" target="_blank" class="fixed bottom-20 md:bottom-6 left-4 z-[9995] w-12 h-12 rounded-full bg-[#25D366] flex items-center justify-center shadow-lg hover:scale-110 transition-transform" aria-label="واتساب">
+  <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
 </a>
 
-<div class="exit-popup-overlay" id="exitPopup">
-  <div class="exit-popup">
-    <button class="exit-popup-close" id="exitPopupClose">✕</button>
-    <div class="text-6xl mb-4">🎁</div>
-    <h3 class="text-2xl font-black mb-3">لا ترحل! لدينا عرض خاص لك</h3>
-    <p class="text-gray-500 mb-2">احصل على خصم <strong class="text-[#DA291C]">24%</strong> على أول طلب لك </p>
-    <p class="text-gray-400 text-sm mb-6">عرض ساري لفترة محدودة فقط</p>
-    <div class="flex items-center justify-center gap-3 mb-2">
-      <span class="price-old text-xl">4,500 د.ج</span>
-      <span class="text-3xl font-black text-[#DA291C]">3,400 د.ج</span>
-    </div>
-    <p class="text-[#006341] font-bold text-sm mb-6">🎉 2 قطع بسعر <span class="text-[#DA291C]">6,200 د.ج</span></p>
-    <a href="#order" class="block bg-[#DA291C] hover:bg-[#B82217] text-white font-bold text-lg py-4 px-8 rounded-2xl transition-all shadow-lg shadow-[#DA291C]/30" id="exitPopupCta">
-      🏆 احصل على العرض الآن
-    </a>
-    <p class="text-gray-400 text-xs mt-3">عرض محدود - 47 قطعة متبقية فقط</p>
-  </div>
-</div>
+<style>
+@keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+.faq-item.open .icon { transform: rotate(45deg); }
+.faq-item.open .faq-answer { max-height: 200px; padding-top: 10px; }
+</style>
 
 <script>
-const CONFIG = {
-  phoneNumber: '213XXXXXXXXX',
-  stockCount: 47,
-  remainingStock: 23,
-  offerPrice: '3,400 د.ج',
-};
 const API_BASE = window.location.origin;
-const GALLERY = { front: null, back: null, detail: null, model: null };
-(async function loadDynamicData() {
+const WILAYAS = ["01 - أدرار","02 - الشلف","03 - الأغواط","04 - أم البواقي","05 - باتنة","06 - بجاية","07 - بسكرة","08 - بشار","09 - البليدة","10 - البويرة","11 - تمنراست","12 - تبسة","13 - تلمسان","14 - تيارت","15 - تيزي وزو","16 - الجزائر العاصمة","17 - الجلفة","18 - جيجل","19 - سطيف","20 - سعيدة","21 - سكيكدة","22 - سيدي بلعباس","23 - عنابة","24 - قالمة","25 - قسنطينة","26 - المدية","27 - مستغانم","28 - المسيلة","29 - معسكر","30 - ورقلة","31 - وهران","32 - البيض","33 - إليزي","34 - برج بوعريريج","35 - بومرداس","36 - الطارف","37 - تندوف","38 - تيسمسيلت","39 - الوادي","40 - خنشلة","41 - سوق أهراس","42 - تيبازة","43 - ميلة","44 - عين الدفلى","45 - النعامة","46 - عين تموشنت","47 - غرداية","48 - غليزان","49 - تيميمون","50 - برج باجي مختار","51 - أولاد جلال","52 - بني عباس","53 - عين صالح","54 - عين قزام","55 - تقرت","56 - جانت","57 - المغير","58 - المنيعة"];
+let products = [];
+let cart = JSON.parse(localStorage.getItem('bw_cart') || '[]');
+let wishlist = JSON.parse(localStorage.getItem('bw_wishlist') || '[]');
+function esc(s) { const d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
+
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = 'toast ' + type + ' show';
+  setTimeout(() => t.classList.remove('show'), 4000);
+}
+
+function toggleDarkMode() {
+  document.documentElement.classList.toggle('dark');
+  const icon = document.getElementById('darkIcon');
+  if (document.documentElement.classList.contains('dark')) {
+    icon.innerHTML = '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+    localStorage.setItem('bw_dark', '1');
+  } else {
+    icon.innerHTML = '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+    localStorage.setItem('bw_dark', '0');
+  }
+}
+if (localStorage.getItem('bw_dark') === '1') { document.documentElement.classList.add('dark'); }
+
+async function loadSiteData() {
   try {
     const res = await fetch(API_BASE + '/api/public/site-data');
-    if (!res.ok) return;
     const data = await res.json();
-    const p = data.product || {};
-    const c = data.content || {};
+    products = data.products || [];
+    renderProducts(products);
+    renderContent(data.content || {});
+    populateForm();
+    updateCart();
+    updateWishlist();
+  } catch(e) {
+    document.getElementById('productsGrid').innerHTML = '<div class="col-span-full text-center py-10 text-gray-400">تعذر تحميل المنتجات</div>';
+  }
+}
 
-    if (p.galleryImages) {
-      Object.assign(GALLERY, p.galleryImages);
-      const ts = '?t=' + Date.now();
-      function imgUrl(url) { return url && url.startsWith('data:') ? url : (url + ts); }
-      const mainImg = document.getElementById('mainImage');
-      if (GALLERY.front && mainImg) mainImg.src = GALLERY.front.startsWith('data:') ? GALLERY.front : GALLERY.front + ts;
-      const thumbs = document.querySelectorAll('.thumb-item');
-      if (thumbs.length >= 4) {
-        if (GALLERY.front) thumbs[0].querySelector('img').src = imgUrl(GALLERY.front);
-        if (GALLERY.back) thumbs[1].querySelector('img').src = imgUrl(GALLERY.back);
-        if (GALLERY.detail) thumbs[2].querySelector('img').src = imgUrl(GALLERY.detail);
-        if (GALLERY.model) thumbs[3].querySelector('img').src = imgUrl(GALLERY.model);
-      }
-    }
+function renderContent(content) {
+  renderHero(content.hero || {});
+  renderLimitedOffer(content.limitedOffer || {});
+  renderFeatures(content.features || {});
+  renderFAQ(content.faq || []);
+  renderFooter(content.footer || {});
+}
 
-    const newPrice = p.price ? p.price.toLocaleString() + ' د.ج' : null;
-    if (newPrice) { CONFIG.offerPrice = newPrice; document.querySelectorAll('.price-new').forEach(el => el.textContent = newPrice); }
-    if (p.oldPrice) { document.querySelectorAll('.price-old').forEach(el => el.textContent = p.oldPrice.toLocaleString() + ' د.ج'); }
-    if (p.stock != null) { CONFIG.remainingStock = p.stock; document.querySelectorAll('#remainingStock, #remainingOfferStock').forEach(el => el.textContent = p.stock); }
-    if (c.hero && c.hero.title) { document.querySelectorAll('.hero-title').forEach(el => { el.innerHTML = c.hero.title.replace(c.hero.highlight || 'MCA', '<span class="text-[#DA291C]">' + (c.hero.highlight || 'MCA') + '</span>'); }); }
-    if (c.faq && c.faq.length) {
-      const fc = document.querySelector('[class*="bg-white rounded-2xl px-6 sm:px-8 shadow-sm"]');
-      if (fc) {
-        fc.innerHTML = c.faq.map((item, i) => '<div class="faq-item' + (i === 0 ? ' open' : '') + '"><div class="faq-question"><span>' + item.question + '</span><span class="icon">+</span></div><div class="faq-answer">' + item.answer + '</div></div>').join('');
-        fc.querySelectorAll('.faq-item').forEach(item => { item.querySelector('.faq-question').addEventListener('click', () => { fc.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open')); if (!item.classList.contains('open')) item.classList.add('open'); }); });
-      }
-    }
-  } catch (e) {}
-})();
+function renderHero(hero) {
+  const trust = hero.trustItems && hero.trustItems.length ? hero.trustItems : ['تطريز احترافي', 'جودة فاخرة', 'توصيل لكل الولايات', 'دفع عند الاستلام'];
+  document.getElementById('heroSection').innerHTML = `
+    <div class="absolute inset-0 opacity-[0.04]" style="background-image: repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(255,255,255,0.1) 40px,rgba(255,255,255,0.1) 41px)"></div>
+    <div class="relative z-10 w-full max-w-7xl mx-auto px-4 py-16 text-center">
+      <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 mb-6 border border-white/10">
+        <span class="w-2 h-2 rounded-full bg-[#c9a84c] animate-pulse"></span>
+        <span class="text-white/80 text-sm font-semibold">${esc(hero.badge || 'متجر المنتجات المطرزة')}</span>
+      </div>
+      <h1 class="text-4xl sm:text-5xl lg:text-7xl font-black text-white leading-tight mb-4 reveal">
+        ${hero.title && hero.title !== 'BRODIHA WEAR' ? esc(hero.title) : 'BRODIHA <span class="text-[#c9a84c]">WEAR</span>'}
+      </h1>
+      <p class="text-lg sm:text-xl text-white/70 mb-8 reveal max-w-xl mx-auto">${esc(hero.subtitle || 'منتجات مطرزة بجودة عالية - تشكيلة حصرية مع التوصيل لجميع الولايات')}</p>
+      <div class="flex flex-wrap justify-center gap-3 mb-8 reveal">${trust.map((t, i) => `<span class="text-white/80 text-sm flex items-center gap-1">✓ ${esc(t)}</span>${i < trust.length - 1 ? '<span class="text-white/30">|</span>' : ''}`).join('')}</div>
+      <div class="flex flex-wrap justify-center gap-4 reveal">
+        <a href="#products" class="inline-block bg-[#c9a84c] hover:bg-[#b8963a] text-[#1a1a2e] text-lg font-bold px-10 py-4 rounded-xl transition-all hover:scale-105 shadow-xl shadow-[#c9a84c]/30">${esc(hero.cta || 'تسوق الآن')}</a>
+        <a href="/order" class="inline-block bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white text-lg font-bold px-10 py-4 rounded-xl transition-all border border-white/20">طلب مخصص</a>
+      </div>
+    </div>`;
+}
+
+function renderLimitedOffer(offer) {
+  if (!offer || !offer.title) { document.getElementById('limitedOfferSection').innerHTML = ''; return; }
+  const discount = offer.discountPercent || 0;
+  document.getElementById('limitedOfferSection').innerHTML = `
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#1a1a2e] to-[#2d2d44] p-8 md:p-12 text-center reveal">
+        ${offer.badge ? `<div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-1.5 mb-4 border border-white/10"><span class="text-white/90 text-sm font-semibold">${esc(offer.badge)}</span></div>` : ''}
+        <h2 class="text-2xl md:text-4xl font-black text-white mb-3">${esc(offer.title)}</h2>
+        ${offer.subtitle ? `<p class="text-white/70 text-base md:text-lg max-w-xl mx-auto mb-6">${esc(offer.subtitle)}</p>` : ''}
+        ${discount ? `<div class="inline-flex items-center gap-2 bg-[#c9a84c]/20 rounded-full px-6 py-3 mb-6"><span class="text-[#c9a84c] text-3xl font-black">${discount}%</span><span class="text-white/80 text-sm">خصم</span></div>` : ''}
+        <div class="flex flex-wrap justify-center gap-4">
+          <a href="#products" class="inline-block bg-[#c9a84c] hover:bg-[#b8963a] text-[#1a1a2e] font-bold px-8 py-3 rounded-xl transition-all hover:scale-105">تسوق الآن</a>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderFeatures(features) {
+  const items = features.items && features.items.length ? features.items : [
+    { icon: '🧵', title: 'تطريز احترافي', description: 'يدوم طويلاً ولا يتأثر بالغسيل' },
+    { icon: '🏆', title: 'جودة فاخرة', description: 'أفضل الخامات والأقمشة' },
+    { icon: '🚚', title: 'توصيل سريع', description: '48 ساعة إلى كل الولايات' },
+    { icon: '💳', title: 'دفع آمن', description: 'الدفع عند الاستلام' }
+  ];
+  document.getElementById('featuresSection').innerHTML = `
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-10 reveal">
+        <span class="text-[#c9a84c] font-bold text-sm">${esc(features.badge || 'لماذا BRODIHA WEAR؟')}</span>
+        <h2 class="text-2xl md:text-4xl font-black mt-2">${esc(features.title || 'جودة وإتقان')}</h2>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">${items.map(f => `
+        <div class="bg-white rounded-2xl p-5 card-hover reveal text-center border">
+          <div class="w-12 h-12 rounded-full bg-[#c9a84c]/10 flex items-center justify-center text-2xl mx-auto mb-3">${f.icon || '⭐'}</div>
+          <h3 class="font-bold mb-1">${esc(f.title || '')}</h3>
+          <p class="text-gray-500 text-sm">${esc(f.description || '')}</p>
+        </div>`).join('')}
+      </div>
+    </div>`;
+}
+
+function renderFAQ(faq) {
+  const items = faq && faq.length ? faq : [
+    { q: 'كم يستغرق التوصيل؟', a: 'مدة التوصيل من 2 إلى 5 أيام عمل حسب ولايتك. نوصل لجميع 58 ولاية.' },
+    { q: 'كيف يتم الدفع؟', a: 'الدفع عند الاستلام (COD) - تدفع للموزع بعد استلام المنتج.' },
+    { q: 'هل يمكن تبديل المنتج؟', a: 'نعم، نوفر خدمة التبديل مجاناً خلال 7 أيام من الاستلام.' },
+    { q: 'هل يوجد متجر فعلي؟', a: 'حالياً نبيع عبر الإنترنت فقط. نوصل لكل الولايات.' }
+  ];
+  document.getElementById('faqSection').innerHTML = `
+    <div class="max-w-2xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-10 reveal">
+        <span class="text-[#c9a84c] font-bold text-sm">أسئلة شائعة</span>
+        <h2 class="text-2xl md:text-4xl font-black mt-2">كل ما تريد معرفته</h2>
+      </div>
+      <div class="bg-white rounded-2xl px-6 border reveal" id="faqContainer">${items.map((item, i) => `
+        <div class="faq-item ${i === 0 ? 'open' : ''} ${i < items.length - 1 ? 'border-b' : ''} py-4">
+          <div class="faq-question flex justify-between items-center font-bold cursor-pointer"><span>${esc(item.q || '')}</span><span class="icon text-[#c9a84c] text-2xl transition-transform">+</span></div>
+          <div class="faq-answer text-gray-500 text-sm overflow-hidden ${i === 0 ? 'max-h-[200px] pt-2' : 'max-h-0'} transition-all">${esc(item.a || '')}</div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+}
+
+function renderFooter(footer) {
+  const wa = footer.whatsapp || '213XXXXXXXXX';
+  const waNumber = wa.startsWith('0') ? '213' + wa.slice(1) : (wa.startsWith('213') ? wa : '213' + wa);
+  const waLink = 'https://wa.me/' + waNumber;
+  document.getElementById('whatsappFloat').href = waLink + '?text=مرحباً%20أريد%20معلومات%20عن%20المنتجات';
+  document.getElementById('footerSection').innerHTML = `
+    <div class="max-w-7xl mx-auto px-4 py-12">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div>
+          <div class="text-xl font-black mb-4">BRODIHA <span class="text-[#c9a84c]">WEAR</span></div>
+          <p class="text-white/60 text-sm leading-relaxed">${esc(footer.about || 'متجر جزائري متخصص في المنتجات المطرزة بأعلى جودة. منتجاتنا 100% جزائرية.')}</p>
+        </div>
+        <div>
+          <h4 class="font-bold mb-4">روابط سريعة</h4>
+          <ul class="space-y-2 text-white/60 text-sm">
+            <li><a href="/" class="hover:text-[#c9a84c] transition">الرئيسية</a></li>
+            <li><a href="#products" class="hover:text-[#c9a84c] transition">المنتجات</a></li>
+            <li><a href="/order" class="hover:text-[#c9a84c] transition">طلب</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold mb-4">اتصل بنا</h4>
+          <ul class="space-y-2 text-white/60 text-sm">
+            <li class="flex items-center gap-2">💬 واتساب: <a href="${waLink}" target="_blank" class="hover:text-[#c9a84c] transition">+${waNumber}</a></li>
+            ${footer.facebook ? `<li class="flex items-center gap-2">📘 <a href="${esc(footer.facebook)}" target="_blank" class="hover:text-[#c9a84c] transition">فيسبوك</a></li>` : ''}
+            ${footer.instagram ? `<li class="flex items-center gap-2">📸 <a href="${esc(footer.instagram)}" target="_blank" class="hover:text-[#c9a84c] transition">إنستغرام</a></li>` : ''}
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold mb-4">طرق الدفع</h4>
+          <div class="flex flex-wrap gap-2">
+            <span class="rounded-lg border border-white/20 px-3 py-1.5 text-xs">الدفع عند الاستلام</span>
+            <span class="rounded-lg border border-white/20 px-3 py-1.5 text-xs">CCP</span>
+            <span class="rounded-lg border border-white/20 px-3 py-1.5 text-xs">Baridimob</span>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-white/10 mt-8 pt-6 text-center text-white/40 text-sm">
+        <p>© 2026 BRODIHA WEAR. جميع الحقوق محفوظة.</p>
+      </div>
+    </div>`;
+}
+
+function renderProducts(list) {
+  const grid = document.getElementById('productsGrid');
+  document.getElementById('productCount').textContent = list.length + ' منتج';
+  if (!list.length) {
+    grid.innerHTML = '<div class="col-span-full text-center py-10 text-gray-400">لا توجد نتائج</div>';
+    return;
+  }
+  grid.innerHTML = list.map(p => {
+    const inWish = wishlist.includes(p.id);
+    const discount = p.oldPrice ? Math.round((1 - p.price/p.oldPrice)*100) : 0;
+    return `<div class="product-card bg-white rounded-xl border card-hover overflow-hidden reveal">
+      <div class="relative aspect-square flex items-center justify-center overflow-hidden bg-gradient-to-br from-gray-50 to-gray-100 cursor-pointer" onclick="window.location.href='/lp/${p.slug}'">
+        ${renderImg(p.image)}
+        ${p.badge ? `<span class="absolute top-3 right-3 bg-[#1a1a2e] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">${p.badge}</span>` : ''}
+        ${discount ? `<span class="absolute top-3 left-3 bg-[#DA291C] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">-${discount}%</span>` : ''}
+        <button onclick="event.stopPropagation();toggleWishlistItem('${p.id}')" class="absolute top-3 left-3 ${discount ? 'mt-7' : ''} p-1.5 rounded-full bg-white/80 hover:bg-white transition-colors shadow-sm">
+          <svg class="lucide w-4 h-4 ${inWish ? 'text-[#DA291C] fill-[#DA291C]' : 'text-gray-400'}" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        </button>
+      </div>
+      <div class="p-3 md:p-4">
+        <h3 class="font-bold text-sm md:text-base mb-1 truncate">${p.name}</h3>
+        <div class="flex items-center gap-0.5 mb-2">
+          ${renderStars(p.rating)}
+          <span class="text-[10px] text-gray-400 mr-1">(${p.reviewsCount||0})</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <div>
+            ${p.oldPrice ? `<span class="text-xs text-gray-400 line-through ml-1">${Number(p.oldPrice).toLocaleString()}</span>` : ''}
+            <span class="text-base md:text-lg font-black">${Number(p.price).toLocaleString()} د.ج</span>
+          </div>
+          <button onclick="quickAdd('${p.id}')" class="add-btn bg-[#1a1a2e] hover:bg-[#2d2d44] text-white text-xs font-bold px-3 py-1.5 rounded-lg transition-all">+ أضف</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  observeReveal();
+}
+
+function renderImg(src) {
+  if (!src || src.length <= 2) return '<span class="text-6xl">' + (src || '👕') + '</span>';
+  if (src.startsWith('/') || src.startsWith('http')) return `<img src="${src}" alt="" class="w-full h-full object-cover">`;
+  return '<span class="text-6xl">' + src + '</span>';
+}
+function renderStars(r) {
+  let s = '';
+  for (let i = 1; i <= 5; i++) s += `<span class="star ${i <= r ? 'active' : ''}">★</span>`;
+  return s;
+}
+
+function filterProducts(q) {
+  const term = (q || '').toLowerCase();
+  const filtered = term ? products.filter(p => p.name.toLowerCase().includes(term)) : products;
+  renderProducts(filtered);
+  document.getElementById('searchInput').value = term;
+  document.getElementById('mobileSearchInput').value = term;
+}
+
+function populateForm() {
+  const wilSel = document.querySelector('[name="wilaya"]');
+  if (wilSel) wilSel.innerHTML = '<option value="">اختر ولايتك</option>' + WILAYAS.map(w => `<option value="${w}">${w}</option>`).join('');
+}
+
+function quickAdd(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  const existing = cart.find(item => item.id === id && item.size === '');
+  if (existing) { existing.qty = Math.min((existing.qty||1)+1, 10); }
+  else { cart.push({ id: p.id, name: p.name, price: p.price, image: p.image||'👕', size:'', qty: 1 }); }
+  updateCart();
+  showToast('✅ تمت إضافة ' + p.name + ' إلى السلة', 'success');
+}
+
+// Cart
+function toggleCart() {
+  const d = document.getElementById('cartDrawer');
+  const o = document.getElementById('cartOverlay');
+  const open = d.style.display === 'flex';
+  d.style.display = open ? 'none' : 'flex';
+  o.style.display = open ? 'none' : 'block';
+}
+function closeCart() { document.getElementById('cartDrawer').style.display = 'none'; document.getElementById('cartOverlay').style.display = 'none'; }
+
+function updateCart() {
+  localStorage.setItem('bw_cart', JSON.stringify(cart));
+  const total = cart.reduce((s,i) => s + (i.qty||1), 0);
+  ['cartBadge','cartBadgeMobile'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.textContent = total; el.style.display = total > 0 ? 'flex' : 'none'; }
+  });
+  const itemsEl = document.getElementById('cartItems');
+  const emptyEl = document.getElementById('cartEmpty');
+  const footerEl = document.getElementById('cartFooter');
+  const totalEl = document.getElementById('cartTotal');
+  if (!cart.length) {
+    itemsEl.innerHTML = ''; emptyEl.style.display = 'flex'; footerEl.style.display = 'none'; return;
+  }
+  emptyEl.style.display = 'none'; footerEl.style.display = 'block';
+  let sum = 0;
+  itemsEl.innerHTML = cart.map((item, idx) => {
+    const t = item.price * (item.qty||1); sum += t;
+    return `<div class="flex gap-3 py-3 border-b">
+      <div class="w-12 h-12 rounded-lg flex items-center justify-center text-2xl bg-gray-100 shrink-0 overflow-hidden">${renderImg(item.image)}</div>
+      <div class="flex-1 min-w-0">
+        <p class="font-bold text-sm truncate">${item.name}</p>
+        ${item.size ? `<p class="text-xs text-gray-400">المقاس: ${item.size}</p>` : ''}
+        <div class="flex items-center gap-2 mt-1">
+          <button onclick="cartQty(${idx},-1)" class="text-xs text-gray-400 hover:text-[#DA291C]">−</button>
+          <span class="text-sm font-bold">${item.qty}</span>
+          <button onclick="cartQty(${idx},1)" class="text-xs text-gray-400 hover:text-[#1a1a2e]">+</button>
+          <span class="mr-auto font-bold text-sm">${Number(t).toLocaleString()} د.ج</span>
+        </div>
+      </div>
+      <button onclick="cartRemove(${idx})" class="text-gray-300 hover:text-[#DA291C] text-sm">✕</button>
+    </div>`;
+  }).join('');
+  totalEl.textContent = Number(sum).toLocaleString() + ' د.ج';
+}
+
+function cartQty(idx, d) { if(cart[idx]) { cart[idx].qty = Math.max(1, Math.min(10, (cart[idx].qty||1)+d)); updateCart(); } }
+function cartRemove(idx) { cart.splice(idx,1); updateCart(); }
+
+// Wishlist
+function toggleWishlistItem(id) {
+  const idx = wishlist.indexOf(id);
+  if (idx > -1) wishlist.splice(idx, 1);
+  else wishlist.push(id);
+  updateWishlist();
+  renderProducts(document.getElementById('searchInput').value ? products.filter(p => p.name.toLowerCase().includes(document.getElementById('searchInput').value.toLowerCase())) : products);
+}
+
+function updateWishlist() {
+  localStorage.setItem('bw_wishlist', JSON.stringify(wishlist));
+  const count = wishlist.length;
+  ['wishlistBadge','wishlistBadgeMobile'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.textContent = count; el.style.display = count > 0 ? 'flex' : 'none'; }
+  });
+  const itemsEl = document.getElementById('wishlistItems');
+  const emptyEl = document.getElementById('wishlistEmpty');
+  if (!count) { itemsEl.innerHTML = ''; emptyEl.style.display = 'flex'; return; }
+  emptyEl.style.display = 'none';
+  itemsEl.innerHTML = wishlist.map(id => {
+    const p = products.find(x => x.id === id);
+    if (!p) return '';
+    return `<div class="flex gap-3 py-3 border-b items-center">
+      <div class="w-12 h-12 rounded-lg flex items-center justify-center text-2xl bg-gray-100 shrink-0 overflow-hidden">${renderImg(p.image)}</div>
+      <div class="flex-1 min-w-0">
+        <p class="font-bold text-sm truncate">${p.name}</p>
+        <p class="text-sm font-bold text-[#c9a84c]">${Number(p.price).toLocaleString()} د.ج</p>
+      </div>
+      <button onclick="quickAdd('${p.id}')" class="bg-[#1a1a2e] text-white text-xs font-bold px-3 py-1.5 rounded-lg shrink-0">+ أضف</button>
+      <button onclick="toggleWishlistItem('${p.id}')" class="text-[#DA291C] text-xs">✕</button>
+    </div>`;
+  }).join('');
+}
+
+function toggleWishlist() {
+  const d = document.getElementById('wishlistDrawer');
+  const o = document.getElementById('wishlistOverlay');
+  const open = d.style.display === 'flex';
+  d.style.display = open ? 'none' : 'flex';
+  o.style.display = open ? 'none' : 'block';
+  if (!open) updateWishlist();
+}
+function closeWishlist() { document.getElementById('wishlistDrawer').style.display = 'none'; document.getElementById('wishlistOverlay').style.display = 'none'; }
+
+// Mobile nav
+function toggleMobileNav() {
+  document.querySelector('header nav').classList.toggle('hidden');
+}
+function closeMobileNav() {
+  document.querySelector('header nav')?.classList.add('hidden');
+}
+
+
+
+// FAQ toggle
+document.addEventListener('click', e => {
+  const item = e.target.closest('.faq-item');
+  if (item) {
+    item.closest('#faqContainer').querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    item.classList.add('open');
+  }
+});
+
+// Reveal
+function observeReveal() {
+  document.querySelectorAll('.reveal').forEach(el => { if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('show'); });
+}
 document.addEventListener('DOMContentLoaded', () => {
-
-  const revealEls = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) entry.target.classList.add('show');
-    });
-  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-  revealEls.forEach(el => observer.observe(el));
-
-  const endTime = new Date();
-  endTime.setHours(endTime.getHours() + 23);
-  endTime.setMinutes(endTime.getMinutes() + 59);
-  endTime.setSeconds(endTime.getSeconds() + 59);
-  function updateCountdown() {
-    const now = new Date();
-    const diff = endTime - now;
-    if (diff <= 0) return;
-    document.getElementById('countdownHours').textContent = String(Math.floor(diff / 3600000)).padStart(2, '0');
-    document.getElementById('countdownMinutes').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
-    document.getElementById('countdownSeconds').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
-  }
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
-
-  const stickyOrder = document.getElementById('stickyOrder');
-  let stickyShown = false;
-  window.addEventListener('scroll', () => {
-    if (!stickyShown && window.scrollY > 600) { stickyOrder.classList.add('show'); stickyShown = true; }
-  });
-
-  const sizeBtns = document.querySelectorAll('.size-btn');
-  const sizeInput = document.getElementById('sizeInput');
-  sizeBtns.forEach(btn => {
-    btn.addEventListener('click', () => { sizeBtns.forEach(b => b.classList.remove('active')); btn.classList.add('active'); sizeInput.value = btn.dataset.size; });
-  });
-
-  const qtyDisplay = document.getElementById('qtyDisplay');
-  const qtyInput = document.getElementById('qtyInput');
-  const qtyMinus = document.getElementById('qtyMinus');
-  const qtyPlus = document.getElementById('qtyPlus');
-  let qty = 1;
-  qtyMinus.addEventListener('click', () => { if (qty > 1) { qty--; updateQty(); } });
-  qtyPlus.addEventListener('click', () => { if (qty < 10) { qty++; updateQty(); } });
-  function updateQty() { qtyDisplay.textContent = qty; qtyInput.value = qty; }
-  const thumbItems = document.querySelectorAll('.thumb-item');
-  const mainImage = document.getElementById('mainImage');
-  thumbItems.forEach(item => {
-    item.addEventListener('click', () => {
-      thumbItems.forEach(t => t.classList.remove('active'));
-      item.classList.add('active');
-      const key = item.dataset.img;
-      if (GALLERY[key]) mainImage.src = GALLERY[key].startsWith('data:') ? GALLERY[key] : GALLERY[key] + '?t=' + Date.now();
-    });
-  });
-
-  const faqItems = document.querySelectorAll('.faq-item');
-  faqItems.forEach(item => {
-    const question = item.querySelector('.faq-question');
-    question.addEventListener('click', () => {
-      faqItems.forEach(i => i.classList.remove('open'));
-      if (!item.classList.contains('open')) item.classList.add('open');
-    });
-  });
-
-  const exitPopup = document.getElementById('exitPopup');
-  const exitPopupClose = document.getElementById('exitPopupClose');
-  let exitShown = false;
-  document.addEventListener('mouseleave', (e) => { if (!exitShown && e.clientY <= 0) { exitShown = true; exitPopup.classList.add('show'); } });
-  exitPopupClose.addEventListener('click', () => exitPopup.classList.remove('show'));
-  exitPopup.addEventListener('click', (e) => { if (e.target === exitPopup) exitPopup.classList.remove('show'); });
-  document.getElementById('exitPopupCta').addEventListener('click', () => exitPopup.classList.remove('show'));
-
-  const form = document.getElementById('orderForm');
-  const submitBtn = form.querySelector('button[type="submit"]');
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    let valid = true;
-    form.querySelectorAll('input[required], select[required]').forEach(input => {
-      input.classList.remove('error');
-      if (!input.value.trim()) { input.classList.add('error'); valid = false; }
-    });
-    const phone = form.querySelector('[name="phone"]');
-    if (phone.value.trim() && !/^(05|06|07)\d{8}$/.test(phone.value.trim())) {
-      phone.classList.add('error'); valid = false;
-      showToast('يرجى إدخال رقم هاتف جزائري صحيح (05XX XX XX XX)', 'error');
-    }
-    if (!valid) { showToast('يرجى ملء جميع الحقول المطلوبة', 'error'); return; }
-    const fd = new FormData(form);
-    const body = JSON.stringify({
-      customer: fd.get('name'),
-      phone: fd.get('phone'),
-      wilaya: fd.get('wilaya'),
-      commune: fd.get('commune'),
-      size: fd.get('size'),
-      quantity: parseInt(fd.get('quantity')) || 1,
-      price: 3400
-    });
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'جاري الإرسال...';
-    for (let attempt = 1; attempt <= 2; attempt++) {
-      try {
-        const res = await fetch(API_BASE + '/api/orders', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body
-        });
-        const data = await res.json();
-        if (res.ok) {
-          showToast('✅ تم استلام طلبك! سيتم التأكيد عبر الواتساب قريباً.', 'success');
-          form.reset();
-          qty = 1; updateQty();
-          sizeBtns.forEach(b => b.classList.remove('active'));
-          sizeInput.value = '';
-          submitBtn.disabled = false;
-          submitBtn.textContent = '🏆 تأكيد الطلب';
-          return;
-        }
-        throw new Error(data.error || 'فشل إرسال الطلب');
-      } catch (err) {
-        if (attempt === 2) {
-          showToast('❌ تعذر إرسال الطلب. يرجى المحاولة مرة أخرى لاحقاً.', 'error');
-          submitBtn.disabled = false;
-          submitBtn.textContent = '🏆 تأكيد الطلب';
-        } else {
-          await new Promise(r => setTimeout(r, 1500));
-        }
-      }
-    }
-  });
-
-  function showToast(msg, type = 'success') {
-    const t = document.getElementById('toast');
-    t.textContent = msg; t.className = `toast ${type} show`;
-    setTimeout(() => t.classList.remove('show'), 4000);
-  }
-
-  setInterval(() => {
-    const el = document.getElementById('remainingStock');
-    if (!el) return;
-    let cur = parseInt(el.textContent);
-    if (cur > 10 && Math.random() > 0.7) {
-      cur--; el.textContent = cur;
-      const el2 = document.getElementById('remainingOfferStock');
-      if (el2) el2.textContent = cur;
-    }
-  }, 5000);
+  const observer = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); }); }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  loadSiteData();
 
 });
 </script>

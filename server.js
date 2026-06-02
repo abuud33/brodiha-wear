@@ -19,14 +19,21 @@ const ADMIN_USERNAME = process.env.ADMIN_USERNAME || 'admin';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'Admin@MCA2026';
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
 const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID || '';
-const PUBLIC_URL = (process.env.PUBLIC_URL && !process.env.PUBLIC_URL.includes('your-app')) ? process.env.PUBLIC_URL : `https://web-production-7c22c.up.railway.app`;
+const PUBLIC_URL = (process.env.PUBLIC_URL && !process.env.PUBLIC_URL.includes('your-app')) ? process.env.PUBLIC_URL : `http://localhost:${PORT}`;
 
 function asyncHandler(fn) {
-  return (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
+  return (req, res, next) => {
+    const timeout = setTimeout(() => {
+      console.error('ASYNC_HANDLER_TIMEOUT:', req.method, req.url);
+      res.status(500).json({ error: 'الخادم مشغول، حاول مرة أخرى' });
+    }, 15000);
+    Promise.resolve(fn(req, res, next)).then(() => clearTimeout(timeout)).catch(err => { clearTimeout(timeout); next(err); });
+  };
 }
 
 const DATA_DIR = path.join(__dirname, 'data');
 const ORDERS_FILE = path.join(DATA_DIR, 'orders.json');
+const PRODUCTS_FILE = path.join(DATA_DIR, 'products.json');
 if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
 
 let memoryOrders = [];
@@ -36,8 +43,29 @@ try {
   }
 } catch (e) { memoryOrders = []; }
 
+let memoryProducts = [];
+try {
+  if (fs.existsSync(PRODUCTS_FILE)) {
+    memoryProducts = JSON.parse(fs.readFileSync(PRODUCTS_FILE, 'utf8'));
+  }
+} catch (e) { memoryProducts = []; }
+if (memoryProducts.length === 0) {
+  memoryProducts = [
+    { id: 'polo-mca', name: 'تيشيرت بولو MCA مطرز', slug: 'polo-mca', price: 3400, oldPrice: 4500, description: 'قماش قطني ممتاز مع شعار MCA مطرز بالكامل. مناسب للملاعب، العمل، والخروجات. متوفر ب 5 مقاسات.', sizes: ['S','M','L','XL','XXL'], category: 'بولو', badge: 'جديد 2026', stock: 23, soldCount: 1247, rating: 5, reviewsCount: 128, image: '👕', images: { front: null, back: null, detail: null, model: null }, features: ['قماش قطني فاخر','شعار مطرز بإحترافية','قصّة عصرية مريحة','ألوان ثابتة','تصميم حصري','هدية مثالية'], featureDescriptions: ['نسيج قطني ممتاز 100% ناعم على البشرة','تطريز عالي الدقة يدوم طويلاً','تصميم عصري يناسب الجميع','ألوان لا تتلاشى بعد الغسيل','تصميم خاص لمشجعي MCA','هدية رائعة لأصدقائك' ], price2: 6200, price2Label: '2 قطعة', active: true },
+    { id: 'hoodie-mca', name: 'هودي MCA فاخر', slug: 'hoodie-mca', price: 5200, oldPrice: 6500, description: 'هودي قطني فاخر بشعار MCA مطرز. مناسب للأجواء الباردة.', sizes: ['M','L','XL','XXL'], category: 'هودي', badge: 'تشكيلة جديدة', stock: 15, soldCount: 386, rating: 4.5, reviewsCount: 47, image: '🧥', images: { front: null, back: null, detail: null, model: null }, features: ['قطن ثقيل الوزن','شعار مطرز','جيب أمامي','قلنسوة قابلة للتعديل' ], featureDescriptions: ['جودة عالية تدوم طويلاً','تطريز احترافي لا يتأثر بالغسيل','جيب واسع أمامي','رباط قلنسوة متين' ], active: true },
+    { id: 'cap-mca', name: 'كاب MCA رياضي', slug: 'cap-mca', price: 1800, oldPrice: 2500, description: 'كاب رياضي أنيق بشعار MCA مطرز. مناسب للملاعب والحماية من الشمس.', sizes: ['One Size'], category: 'إكسسوارات', badge: 'أفضل سعر', stock: 30, soldCount: 512, rating: 4.3, reviewsCount: 34, image: '🧢', images: { front: null, back: null, detail: null, model: null }, features: ['تطريز مطرز','قابل للتعديل','قماش فاخر' ], featureDescriptions: ['شعار MCA مطرز بدقة','مشبك تعديل خلفي','قطن مخلوط عالي الجودة' ], active: true },
+    { id: 'mug-mca', name: 'كوب MCA سيراميك', slug: 'mug-mca', price: 1200, oldPrice: 1800, description: 'كوب سيراميك فاخر بشعار MCA. سعة 350 مل.', sizes: [], category: 'هدايا', badge: 'هدية مثالية', stock: 50, soldCount: 203, rating: 4.7, reviewsCount: 19, image: '☕', images: { front: null, back: null, detail: null, model: null }, features: ['سيراميك فاخر','سعة 350 مل','طباعة ثابتة' ], featureDescriptions: ['خزف عالي الجودة','مناسب للمشروبات الساخنة والباردة','طبعة لا تتلاشى' ], active: true },
+    { id: 'scarf-mca', name: 'وشاح MCA مشجع', slug: 'scarf-mca', price: 2200, oldPrice: 3000, description: 'وشاح طويل بمقاسات كبيرة بشعار MCA مطبوع على الوجهين.', sizes: [], category: 'إكسسوارات', badge: 'الأكثر مبيعاً', stock: 40, soldCount: 678, rating: 4.8, reviewsCount: 56, image: '🧣', images: { front: null, back: null, detail: null, model: null }, features: ['طويل وعريض','طباعة على الوجهين','قطن ناعم' ], featureDescriptions: ['مقاس 180×30 سم','تصميم حصري MCA','مادة مريحة للبشرة' ], active: true }
+  ];
+  saveProductsToFile();
+}
+
 function saveOrdersToFile() {
   try { fs.writeFileSync(ORDERS_FILE, JSON.stringify(memoryOrders, null, 2), 'utf8'); } catch (e) {}
+}
+
+function saveProductsToFile() {
+  try { fs.writeFileSync(PRODUCTS_FILE, JSON.stringify(memoryProducts, null, 2), 'utf8'); } catch (e) {}
 }
 
 const poolConfig = { max: 10, idleTimeoutMillis: 30000, connectionTimeoutMillis: 10000 };
@@ -66,11 +94,13 @@ async function migrate() {
       CREATE TABLE IF NOT EXISTS orders (
         id SERIAL PRIMARY KEY,
         order_id VARCHAR(20) UNIQUE NOT NULL,
+        product_id VARCHAR(50) DEFAULT 'polo-mca',
+        product_name VARCHAR(255) DEFAULT '',
         customer VARCHAR(255) NOT NULL,
         phone VARCHAR(50) NOT NULL,
         wilaya VARCHAR(100) DEFAULT '',
         commune VARCHAR(255) DEFAULT '',
-        size VARCHAR(10) NOT NULL,
+        size VARCHAR(10) DEFAULT '',
         quantity INTEGER DEFAULT 1,
         price INTEGER DEFAULT 3400,
         total INTEGER DEFAULT 3400,
@@ -116,7 +146,12 @@ async function getSiteData(key) {
       console.error('getSiteData error:', e.message);
     }
   }
-  return memorySiteData[key] || {};
+  try {
+    return memorySiteData[key] || {};
+  } catch (e) {
+    console.error('getSiteData memory error:', e.message);
+    return {};
+  }
 }
 
 async function setSiteData(key, value) {
@@ -149,18 +184,27 @@ function listLocalOrders() {
 }
 
 function saveLocalOrder(data) {
+  const productPrice = parseInt(data.price) || 3400;
+  const productQty = parseInt(data.quantity) || 1;
+  const deliveryFee = parseInt(data.deliveryPrice) || 0;
   const order = {
     order_id: getNextOrderId(),
+    productId: data.productId || 'polo-mca',
+    productName: data.productName || '',
     customer: data.customer,
     phone: data.phone,
     wilaya: data.wilaya || '',
     commune: data.commune || '',
-    size: data.size,
-    quantity: parseInt(data.quantity) || 1,
-    price: parseInt(data.price) || 3400,
-    total: (parseInt(data.quantity) || 1) * (parseInt(data.price) || 3400),
+    deliveryType: data.deliveryType || 'home',
+    deliveryPrice: deliveryFee,
+    size: data.size || '',
+    quantity: productQty,
+    price: productPrice,
+    total: productQty * productPrice + deliveryFee,
     status: 'pending',
     notes: '',
+    offerKey: data.offerKey || '',
+    offerLabel: data.offerLabel || '',
     date: new Date().toISOString(),
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
@@ -173,7 +217,7 @@ function saveLocalOrder(data) {
 function updateLocalOrder(id, fields) {
   const idx = memoryOrders.findIndex(o => o.order_id === id);
   if (idx === -1) return null;
-  const allowed = ['customer', 'phone', 'wilaya', 'commune', 'size', 'quantity', 'price', 'total', 'status', 'notes'];
+  const allowed = ['customer', 'phone', 'wilaya', 'commune', 'deliveryType', 'size', 'quantity', 'price', 'total', 'status', 'notes'];
   for (const [key, value] of Object.entries(fields)) {
     if (allowed.includes(key)) {
       memoryOrders[idx][key] = ['quantity', 'price', 'total'].includes(key) ? parseInt(value) : value;
@@ -233,11 +277,14 @@ async function createOrder(data) {
       const countResult = await pool.query('SELECT COUNT(*) FROM orders');
       const count = parseInt(countResult.rows[0].count);
       const orderId = 'ORD-' + String(count + 1).padStart(3, '0');
+      const productPrice = parseInt(data.price) || 3400;
+      const productQty = parseInt(data.quantity) || 1;
+      const deliveryFee = parseInt(data.deliveryPrice) || 0;
       const result = await pool.query(
-        `INSERT INTO orders (order_id, customer, phone, wilaya, commune, size, quantity, price, total, status, date)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, 'pending', NOW())
+        `INSERT INTO orders (order_id, product_id, product_name, customer, phone, wilaya, commune, delivery_type, delivery_price, size, quantity, price, total, status, date)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, 'pending', NOW())
          RETURNING *`,
-        [orderId, data.customer, data.phone, data.wilaya || '', data.commune || '', data.size, parseInt(data.quantity) || 1, parseInt(data.price) || 3400, (parseInt(data.quantity) || 1) * (parseInt(data.price) || 3400)]
+        [orderId, data.productId || 'polo-mca', data.productName || '', data.customer, data.phone, data.wilaya || '', data.commune || '', data.deliveryType || 'home', deliveryFee, data.size || '', productQty, productPrice, productQty * productPrice + deliveryFee]
       );
       return result.rows[0];
     } catch (e) {
@@ -254,7 +301,7 @@ async function updateOrder(id, fields) {
       const values = [];
       let idx = 1;
       for (const [key, value] of Object.entries(fields)) {
-        if (['customer', 'phone', 'wilaya', 'commune', 'size', 'quantity', 'price', 'total', 'status', 'notes'].includes(key)) {
+        if (['customer', 'phone', 'wilaya', 'commune', 'deliveryType', 'size', 'quantity', 'price', 'total', 'status', 'notes'].includes(key)) {
           setClauses.push(`${key} = $${idx}`);
           values.push(key === 'quantity' || key === 'price' || key === 'total' ? parseInt(value) : value);
           idx++;
@@ -310,6 +357,7 @@ async function getStats() {
         cancelledOrders: result.rows[0].cancelled_orders,
         stock: product.stock || 0,
         soldCount: product.soldCount || 0,
+        productsCount: memoryProducts.filter(p => p.active !== false).length,
       };
     } catch (e) {
       console.error('DB getStats failed, using local fallback:', e.message);
@@ -317,7 +365,7 @@ async function getStats() {
   }
   const stats = getLocalStats();
   const product = await getSiteData('product');
-  return { ...stats, cancelledOrders: stats.cancelledOrders || 0, stock: product.stock || 0, soldCount: product.soldCount || 0 };
+  return { ...stats, cancelledOrders: stats.cancelledOrders || 0, stock: product.stock || 0, soldCount: product.soldCount || 0, productsCount: memoryProducts.filter(p => p.active !== false).length };
 }
 
 async function testDbConnection() {
@@ -336,12 +384,16 @@ function sendTelegramNotification(order) {
   return new Promise((resolve) => {
     if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) { resolve(); return; }
     const adminUrl = PUBLIC_URL.replace(/\/+$/, '') + '/admin';
+    const offerLine = order.offerLabel ? `🏷️ ${order.offerLabel}` : `🔢 ${order.quantity} قطعة`;
+    const deliveryLabel = order.deliveryType === 'office' ? '🏢 مكتب' : '🏠 منزل';
+    const deliveryFeeLine = order.deliveryPrice ? `🚚 توصيل: ${Number(order.deliveryPrice).toLocaleString()} د.ج` : '';
     const text = `🆕 طلب جديد ${order.order_id}
 👤 ${order.customer}
 📞 ${order.phone}
 📍 ${order.wilaya}${order.commune ? ' - ' + order.commune : ''}
-👕 ${order.size} | ${order.quantity} قطعة
-💰 ${Number(order.total).toLocaleString()} د.ج
+🚚 ${deliveryLabel}
+👕 ${order.size || 'مقاس واحد'} | ${offerLine}
+💰 ${Number(order.total).toLocaleString()} د.ج${deliveryFeeLine ? '\n' + deliveryFeeLine : ''}
 📅 ${new Date(order.date || order.created_at).toLocaleString('ar-DZ')}
 
 ${adminUrl}`;
@@ -473,6 +525,33 @@ app.put('/api/product', authMiddleware, asyncHandler(async (req, res) => {
   res.json({ message: 'تم حفظ المنتج بنجاح', product: updated });
 }));
 
+app.get('/api/products', asyncHandler(async (req, res) => {
+  const active = req.query.all !== 'true';
+  const products = active ? memoryProducts.filter(p => p.active !== false) : memoryProducts;
+  res.json(products);
+}));
+
+app.post('/api/products', authMiddleware, asyncHandler(async (req, res) => {
+  const product = { id: 'prod-' + Date.now(), ...req.body, active: true };
+  memoryProducts.push(product);
+  saveProductsToFile();
+  res.status(201).json({ message: 'تم إضافة المنتج', product });
+}));
+
+app.put('/api/products/:id', authMiddleware, asyncHandler(async (req, res) => {
+  const idx = memoryProducts.findIndex(p => p.id === req.params.id);
+  if (idx === -1) return res.status(404).json({ error: 'المنتج غير موجود' });
+  memoryProducts[idx] = { ...memoryProducts[idx], ...req.body };
+  saveProductsToFile();
+  res.json({ message: 'تم تحديث المنتج', product: memoryProducts[idx] });
+}));
+
+app.delete('/api/products/:id', authMiddleware, asyncHandler(async (req, res) => {
+  memoryProducts = memoryProducts.filter(p => p.id !== req.params.id);
+  saveProductsToFile();
+  res.json({ message: 'تم حذف المنتج' });
+}));
+
 app.get('/api/content', asyncHandler(async (req, res) => {
   const data = await getSiteData('content');
   res.json(data);
@@ -488,6 +567,8 @@ app.get('/api/orders', authMiddleware, asyncHandler(async (req, res) => {
   const mapped = orders.map(o => ({
     id: o.order_id,
     order_id: o.order_id,
+    productId: o.product_id || o.productId || 'polo-mca',
+    productName: o.product_name || o.productName || '',
     date: o.date || o.created_at,
     customer: o.customer,
     phone: o.phone,
@@ -504,11 +585,11 @@ app.get('/api/orders', authMiddleware, asyncHandler(async (req, res) => {
 }));
 
 app.post('/api/orders', asyncHandler(async (req, res) => {
-  const { customer, phone, wilaya, commune, size, quantity, price } = req.body;
-  if (!customer || !phone || !wilaya || !size) {
+  const { customer, phone, wilaya, commune, deliveryType, deliveryPrice, size, quantity, price, productId, productName, offerKey, offerLabel } = req.body;
+  if (!customer || !phone || !wilaya) {
     return res.status(400).json({ error: 'يرجى ملء جميع الحقول المطلوبة.' });
   }
-  const order = await createOrder({ customer, phone, wilaya, commune, size, quantity, price });
+  const order = await createOrder({ customer, phone, wilaya, commune, deliveryType: deliveryType || 'home', deliveryPrice: parseInt(deliveryPrice) || 0, size: size || '', quantity, price, productId, productName, offerKey: offerKey || '', offerLabel: offerLabel || '' });
   sendTelegramNotification(order).catch(() => {});
   res.status(201).json({
     message: 'تم استلام الطلب بنجاح',
@@ -603,7 +684,27 @@ app.get('/api/stats', authMiddleware, asyncHandler(async (req, res) => {
 app.get('/api/public/site-data', asyncHandler(async (req, res) => {
   const product = await getSiteData('product');
   const content = await getSiteData('content');
-  res.json({ product, content });
+  const products = memoryProducts.filter(p => p.active !== false);
+  res.json({ product, content, products });
+}));
+
+app.get('/api/lp/:slug', asyncHandler(async (req, res) => {
+  const lps = await getSiteData('landing_pages');
+  const slug = req.params.slug;
+  res.json(lps[slug] || { hero: {}, features: {}, offer: {}, order: {}, testimonials: [], faq: [] });
+}));
+
+app.put('/api/lp/:slug', authMiddleware, asyncHandler(async (req, res) => {
+  const lps = await getSiteData('landing_pages');
+  const slug = req.params.slug;
+  lps[slug] = req.body;
+  await setSiteData('landing_pages', lps);
+  res.json({ message: 'تم حفظ صفحة الهبوط', data: lps[slug] });
+}));
+
+app.get('/api/lp', authMiddleware, asyncHandler(async (req, res) => {
+  const lps = await getSiteData('landing_pages');
+  res.json(lps);
 }));
 
 app.use((err, req, res, next) => {
@@ -624,6 +725,14 @@ app.get('/admin', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'admin', 'index.html'));
 });
 
+app.get('/order', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'order.html'));
+});
+
+app.get('/lp/:slug', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'lp', 'template.html'));
+});
+
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
@@ -641,7 +750,7 @@ async function start() {
   }
   app.listen(PORT, () => {
     console.log(`\n` + '='.repeat(50));
-    console.log(`  MCA Polo - نظام الإدارة`);
+    console.log(`  BRODIHA WEAR - نظام الإدارة`);
     console.log(`  ` + '='.repeat(50));
     console.log(`  الموقع:        ${PUBLIC_URL}`);
     console.log(`  لوحة التحكم:   ${PUBLIC_URL}/admin`);

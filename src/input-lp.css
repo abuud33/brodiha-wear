@@ -1,0 +1,8 @@
+@import 'tailwindcss';
+@theme {
+  --color-primary: #1a1a2e;
+  --color-primary-light: #2d2d44;
+  --color-accent: #c9a84c;
+  --font-family-arabic: 'Cairo', sans-serif;
+  --color-bg-offer: #1a1a2e;
+}

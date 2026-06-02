@@ -1,0 +1,11 @@
+@import 'tailwindcss';
+@theme {
+  --color-mca-green: #006341;
+  --color-mca-green-light: #008751;
+  --color-mca-green-dark: #004a30;
+  --color-mca-red: #DA291C;
+  --color-mca-orange: #E65100;
+  --color-mca-blue: #1565C0;
+  --color-mca-dark: #1a1a2e;
+  --color-mca-gold: #c9a84c;
+}

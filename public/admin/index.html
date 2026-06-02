@@ -3,20 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>لوحة التحكم - Polo MCA</title>
+    <title>لوحة التحكم - BRODIHA WEAR</title>
 <meta name="robots" content="noindex, nofollow">
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-tailwind.config = {
-  theme: {
-    extend: {
-      colors: {
-        mca: { green: '#006341', 'green-light': '#008751', 'green-dark': '#004a30', red: '#DA291C', orange: '#E65100', blue: '#1565C0' }
-      }
-    }
-  }
-}
-</script>
+<link rel="stylesheet" href="/admin/tailwind.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
 <style>
@@ -95,6 +84,8 @@ tr:hover td { background: #f8faf8; }
 <body>
 <div id="app"></div>
 <div id="toast" class="toast"></div>
+<!-- safelist for dynamic classes -->
+<div class="hidden bg-mca-dark bg-mca-green text-mca-green text-mca-red text-mca-gold bg-red-50 text-red-700"></div>
 <script>
 const state = {
   token: localStorage.getItem('mca_admin_token') || null,
@@ -142,9 +133,9 @@ function renderLogin() {
       <div class="text-center mb-8">
         <div class="text-4xl mb-2">👕</div>
         <h1 class="text-2xl font-black">لوحة التحكم</h1>
-        <p class="text-gray-500 text-sm">Polo MCA - إدارة المتجر</p>
+        <p class="text-gray-500 text-sm">BRODIHA WEAR - إدارة المتجر</p>
       </div>
-      <div id="loginError" class="bg-[#ffebee] text-[#c62828] text-sm font-bold p-3 rounded-xl mb-4" style="display:none"></div>
+      <div id="loginError" class="bg-red-50 text-red-700 text-sm font-bold p-3 rounded-xl mb-4" style="display:none"></div>
       <form id="loginForm">
         <div class="mb-4">
           <label class="form-label">اسم المستخدم</label>
@@ -168,7 +159,7 @@ function renderDashboard() {
   <div class="sidebar" id="sidebar">
     <div class="p-5 text-center border-b border-white/10">
       <div class="text-2xl mb-1">👕</div>
-      <div class="text-white font-bold">Polo MCA</div>
+      <div class="text-white font-bold">BRODIHA WEAR</div>
       <div class="text-white/40 text-xs">لوحة التحكم</div>
     </div>
     <nav class="mt-4" id="sidebarNav">
@@ -181,17 +172,17 @@ function renderDashboard() {
         الطلبات
         <span class="mr-auto bg-white/10 text-white text-xs rounded-full px-2 py-0.5" id="ordersCountBadge">0</span>
       </a>
-      <a href="#" data-page="product" class="">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-        المنتج
+      <a href="#" data-page="products" class="">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+        جميع المنتجات
       </a>
-      <a href="#" data-page="gallery" class="">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-        الصور
+      <a href="#" data-page="homepage" class="">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        الصفحة الرئيسية
       </a>
-      <a href="#" data-page="content" class="">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-        المحتوى
+      <a href="#" data-page="landing" class="">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        صفحات الهبوط
       </a>
       <a href="#" data-page="settings" class="">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
@@ -199,7 +190,7 @@ function renderDashboard() {
       </a>
     </nav>
     <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-white/10">
-      <button id="logoutBtn" class="flex items-center gap-2 text-white/50 hover:text-[#DA291C] transition w-full text-right py-2 px-3 rounded-lg hover:bg-white/5">
+      <button id="logoutBtn" class="flex items-center gap-2 text-white/50 hover:text-mca-red transition w-full text-right py-2 px-3 rounded-lg hover:bg-white/5">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
         تسجيل الخروج
       </button>
@@ -222,19 +213,20 @@ async function loadPage(page) {
     switch (page) {
       case 'dashboard': await loadDashboard(container); break;
       case 'orders': await loadOrders(container); break;
-      case 'product': await loadProductEditor(container); break;
-      case 'gallery': await loadGallery(container); break;
-      case 'content': await loadContentEditor(container); break;
+      case 'products': await loadProductsManager(container); break;
+      case 'landing': await loadLandingEditor(container); break;
+      case 'homepage': await loadHomepageEditor(container); break;
       case 'settings': loadSettings(container); break;
     }
   } catch (e) {
-    container.innerHTML = `<div class="card text-center py-10 text-[#DA291C] font-bold"><p>${e.message}</p></div>`;
+    container.innerHTML = `<div class="card text-center py-10 text-mca-red font-bold"><p>${e.message}</p></div>`;
   }
 }
 async function loadDashboard(container) {
   const stats = await api('/api/stats');
   state.stats = stats;
   const orders = await api('/api/orders');
+  state.orders = orders;
   const today = new Date().toDateString();
   const todayOrders = orders.filter(o => new Date(o.date).toDateString() === today).length;
   document.getElementById('ordersCountBadge').textContent = orders.length;
@@ -275,7 +267,7 @@ async function loadDashboard(container) {
         <div class="flex items-center gap-3 mb-3">
           <div class="icon-box" style="background:#e8f5e9;color:#006341">💰</div>
         </div>
-        <div class="text-2xl font-black text-[#006341]">${Number(stats.totalRevenue).toLocaleString()}</div>
+        <div class="text-2xl font-black text-mca-green">${Number(stats.totalRevenue).toLocaleString()}</div>
         <div class="text-xs text-gray-400 font-bold">الإيرادات (د.ج)</div>
         <div class="text-xs text-gray-300">فقط الطلبات المستلمة</div>
       </div>
@@ -286,14 +278,21 @@ async function loadDashboard(container) {
         <div class="text-2xl font-black">${stats.deliveredOrders}</div>
         <div class="text-xs text-gray-400 font-bold">تم التوصيل</div>
       </div>
-      <div class="stat-card">
-        <div class="flex items-center gap-3 mb-3">
-          <div class="icon-box" style="background:#ffebee;color:#c62828">❌</div>
+          <div class="stat-card">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="icon-box" style="background:#ffebee;color:#c62828">❌</div>
+            </div>
+            <div class="text-2xl font-black">${stats.cancelledOrders || 0}</div>
+            <div class="text-xs text-gray-400 font-bold">ملغية</div>
+          </div>
+          <div class="stat-card">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="icon-box" style="background:#fff8e1;color:#c9a84c">📦</div>
+            </div>
+            <div class="text-2xl font-black">${stats.productsCount || 0}</div>
+            <div class="text-xs text-gray-400 font-bold">المنتجات</div>
+          </div>
         </div>
-        <div class="text-2xl font-black">${stats.cancelledOrders || 0}</div>
-        <div class="text-xs text-gray-400 font-bold">ملغية</div>
-      </div>
-    </div>
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
       <div class="card">
         <h2 class="font-bold text-lg mb-4">📊 إحصائيات الطلبات</h2>
@@ -320,7 +319,7 @@ async function loadDashboard(container) {
           <div class="w-px h-16 bg-gray-200"></div>
           <div class="flex-1">
             <div class="text-sm text-gray-400 font-bold mb-1">تم البيع</div>
-            <div class="text-3xl font-black text-[#DA291C]">${Number(stats.soldCount).toLocaleString()}</div>
+            <div class="text-3xl font-black text-mca-red">${Number(stats.soldCount).toLocaleString()}</div>
             <div class="text-xs text-gray-400">قطعة مباعة</div>
           </div>
         </div>
@@ -338,130 +337,266 @@ async function loadDashboard(container) {
   if (recent.length === 0) {
     document.getElementById('recentOrders').innerHTML = '<div class="empty-state">لا توجد طلبات بعد</div>';
   } else {
-    document.getElementById('recentOrders').innerHTML = renderOrdersTable(recent);
+    document.getElementById('recentOrders').innerHTML = renderOrderCards(recent);
   }
 }
 async function loadOrders(container) {
   const orders = await api('/api/orders');
   state.orders = orders;
   document.getElementById('ordersCountBadge').textContent = orders.length;
-  const today = new Date().toDateString();
-  const todayOrders = orders.filter(o => new Date(o.date).toDateString() === today).length;
+  const totalOrders = orders.length;
+  const deliveredCount = orders.filter(o => o.status === 'delivered').length;
+  const pendingCount = orders.filter(o => o.status === 'pending').length;
+  const confirmedCount = orders.filter(o => o.status === 'confirmed').length;
+  const noAnswerCount = orders.filter(o => o.status === 'no_answer').length;
+  const shippedCount = orders.filter(o => o.status === 'shipped').length;
+  const cancelledCount = orders.filter(o => o.status === 'cancelled').length;
+
+  const tabs = [
+    { key: 'all', label: 'الكل', count: totalOrders },
+    { key: 'confirmed', label: 'مؤكد', count: confirmedCount },
+    { key: 'pending', label: 'معلق', count: pendingCount },
+    { key: 'pending', label: 'قيد الانتظار', count: pendingCount },
+    { key: 'no_answer', label: 'علي', count: noAnswerCount },
+    { key: 'shipped', label: 'تم الشحن', count: shippedCount },
+    { key: 'delivered', label: 'تم التوصيل', count: deliveredCount },
+    { key: 'cancelled', label: 'مرتجع', count: cancelledCount },
+  ];
+
+  const currentFilter = state.orderFilter || 'all';
+  const filtered = filterOrders(orders);
+
   container.innerHTML = `
-    <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
-      <div>
-        <h1 class="text-2xl font-black">إدارة الطلبات</h1>
-        <p class="text-gray-400 text-sm">إجمالي الطلبات: ${orders.length}</p>
-      </div>
+    <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
+      <div><h1 class="text-2xl font-black">إدارة الطلبات</h1></div>
       <div class="flex items-center gap-3">
-        <span class="today-badge">📅 اليوم: ${todayOrders}</span>
         <button class="btn btn-primary btn-sm" onclick="exportExcel()">📥 تصدير Excel</button>
       </div>
     </div>
-    <div class="card mb-4">
-      <div class="flex flex-wrap gap-3 items-center">
-        <div class="search-box flex-1 min-w-[200px]">
-          <span class="search-icon">🔍</span>
-          <input type="text" class="form-input" id="orderSearch" placeholder="بحث بالاسم أو رقم الهاتف..." value="${esc(state.orderSearch)}">
-        </div>
-        <select class="form-input w-auto" id="orderFilter" style="width:auto;min-width:140px">
-          <option value="all" ${state.orderFilter==='all'?'selected':''}>جميع الطلبات</option>
-          <option value="pending" ${state.orderFilter==='pending'?'selected':''}>قيد الانتظار</option>
-          <option value="confirmed" ${state.orderFilter==='confirmed'?'selected':''}>تم التأكيد</option>
-          <option value="no_answer" ${state.orderFilter==='no_answer'?'selected':''}>لم يرد على المكالمة</option>
-          <option value="shipped" ${state.orderFilter==='shipped'?'selected':''}>قيد التوصيل</option>
-          <option value="delivered" ${state.orderFilter==='delivered'?'selected':''}>تم الاستلام</option>
-          <option value="cancelled" ${state.orderFilter==='cancelled'?'selected':''}>ملغية</option>
-        </select>
+    <!-- Stats bar -->
+    <div class="grid grid-cols-2 gap-4 mb-4">
+      <div class="stat-card text-center">
+        <div class="text-3xl font-black">${totalOrders}</div>
+        <div class="text-xs text-gray-400 font-bold">إجمالي الطلبات</div>
+      </div>
+      <div class="stat-card text-center">
+        <div class="text-3xl font-black text-mca-green">${deliveredCount}</div>
+        <div class="text-xs text-gray-400 font-bold">تم التسليم</div>
       </div>
     </div>
-    <div class="card" id="ordersContainer">
-      ${orders.length === 0 ? '<div class="empty-state"><div class="text-4xl mb-3">📦</div><p>لا توجد طلبات حالياً</p></div>' : renderOrdersTable(filterOrders(orders))}
+    <!-- Tabs -->
+    <div class="card mb-4 p-2 overflow-x-auto">
+      <div class="flex gap-1" id="orderTabs" style="white-space:nowrap">
+        ${tabs.map(t => `
+          <button class="tab-btn px-4 py-2 rounded-lg text-sm font-bold transition-colors
+            ${currentFilter === t.key ? 'bg-mca-dark text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}"
+            data-key="${t.key}">
+            ${t.label}
+            <span class="${currentFilter === t.key ? 'bg-white/20 text-white' : 'bg-gray-200 text-gray-500'} text-xs rounded-full px-2 py-0.5 mr-1">${t.count}</span>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+    <!-- Search -->
+    <div class="card mb-4">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="form-input" id="orderSearch" placeholder="ابحث برقم الطلب أو اسم العميل أو الهاتف" value="${esc(state.orderSearch)}">
+      </div>
+    </div>
+    <!-- Bulk action bar (hidden by default) -->
+    <div id="bulkBar" class="card mb-4 p-3 hidden items-center gap-3" style="display:none">
+      <span class="text-sm font-bold" id="selectedCount">0</span>
+      <span class="text-sm text-gray-500">محدد</span>
+      <button class="btn btn-danger btn-sm" onclick="bulkDelete()">🗑️ حذف المحدد</button>
+      <button class="btn btn-outline btn-sm" onclick="clearSelection()">إلغاء التحديد</button>
+    </div>
+    <!-- Orders list -->
+    <div id="ordersContainer">
+      ${filtered.length === 0
+        ? '<div class="card text-center py-10"><div class="text-4xl mb-3">📦</div><p class="text-gray-400">لا توجد طلبات حالياً</p></div>'
+        : renderOrderCards(filtered)}
     </div>
   `;
+
+  // Tab clicks
+  document.querySelectorAll('#orderTabs .tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.orderFilter = btn.dataset.key;
+      const filtered = filterOrders(state.orders);
+      document.getElementById('ordersContainer').innerHTML = filtered.length === 0
+        ? '<div class="card text-center py-10"><div class="text-4xl mb-3">📦</div><p class="text-gray-400">لا توجد نتائج</p></div>'
+        : renderOrderCards(filtered);
+      document.querySelectorAll('#orderTabs .tab-btn').forEach(b => {
+        b.className = 'tab-btn px-4 py-2 rounded-lg text-sm font-bold transition-colors ' +
+          (b.dataset.key === state.orderFilter ? 'bg-mca-dark text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200');
+      });
+    });
+  });
+
+  // Search input
   document.getElementById('orderSearch').addEventListener('input', (e) => {
     state.orderSearch = e.target.value;
-    document.getElementById('ordersContainer').innerHTML = renderOrdersTable(filterOrders(state.orders));
+    const filtered = filterOrders(state.orders);
+    document.getElementById('ordersContainer').innerHTML = filtered.length === 0
+      ? '<div class="card text-center py-10"><div class="text-4xl mb-3">📦</div><p class="text-gray-400">لا توجد نتائج</p></div>'
+      : renderOrderCards(filtered);
   });
-  document.getElementById('orderFilter').addEventListener('change', (e) => {
-    state.orderFilter = e.target.value;
-    document.getElementById('ordersContainer').innerHTML = renderOrdersTable(filterOrders(state.orders));
+
+  // Bulk selection via delegation
+  document.getElementById('ordersContainer').addEventListener('change', (e) => {
+    if (e.target.classList.contains('order-checkbox')) {
+      const checked = document.querySelectorAll('.order-checkbox:checked').length;
+      const bar = document.getElementById('bulkBar');
+      if (checked > 0) {
+        bar.style.display = 'flex';
+        document.getElementById('selectedCount').textContent = checked;
+      } else {
+        bar.style.display = 'none';
+      }
+    }
   });
 }
 function filterOrders(orders) {
   let filtered = [...orders];
   if (state.orderSearch) {
     const s = state.orderSearch.toLowerCase();
-    filtered = filtered.filter(o => o.customer.toLowerCase().includes(s) || o.phone.includes(s));
+    filtered = filtered.filter(o =>
+      String(o.id || o.order_id).toLowerCase().includes(s) ||
+      (o.customer || '').toLowerCase().includes(s) ||
+      (o.phone || '').includes(s)
+    );
   }
   if (state.orderFilter !== 'all') {
     filtered = filtered.filter(o => o.status === state.orderFilter);
   }
   return filtered;
 }
-function renderOrdersTable(orders) {
-  if (orders.length === 0) return '<div class="empty-state">لا توجد نتائج للبحث</div>';
-  return `<div class="table-wrap"><table>
-    <thead><tr>
-      <th>#</th>
-      <th>العميل</th>
-      <th>الهاتف</th>
-      <th class="hide-mobile">الولاية</th>
-      <th>المقاس</th>
-      <th>الكمية</th>
-      <th>المجموع</th>
-      <th>الحالة</th>
-      <th>التاريخ</th>
-      <th>إجراءات</th>
-    </tr></thead>
-    <tbody>${orders.map(o => {
-      const isToday = new Date(o.date).toDateString() === new Date().toDateString();
-      return `<tr style="${isToday ? 'background:#f0faf5' : ''}">
-        <td class="font-bold text-xs">${o.id || o.order_id}</td>
-        <td><span class="font-bold">${esc(o.customer)}</span></td>
-        <td dir="ltr" class="text-left text-xs">${o.phone}</td>
-        <td class="text-xs hide-mobile">${o.wilaya || '-'}</td>
-        <td class="font-bold">${o.size}</td>
-        <td>${o.quantity}</td>
-        <td class="font-bold text-[#006341]">${Number(o.total).toLocaleString()} د.ج</td>
-        <td>${statusBadge(o.status)}</td>
-        <td class="text-xs text-gray-400" style="white-space:nowrap">${new Date(o.date).toLocaleDateString('ar-DZ')}</td>
-        <td>
-          <div class="flex flex-wrap gap-1" style="max-width:200px">
-            ${renderStatusButtons(o)}
+function renderOrderCards(orders) {
+  return orders.map((o, idx) => {
+    const orderId = o.id || o.order_id;
+    const statusInfo = getStatusInfo(o.status);
+    const swatchColors = ['#006341','#1565c0','#c9a84c','#DA291C','#e65100','#7b1fa2','#283593','#2e7d32'];
+    const swatch = swatchColors[String(orderId).length % swatchColors.length];
+    return `
+      <div class="card mb-3 cursor-pointer hover:shadow-md transition-shadow" data-order-id="${orderId}" onclick="showOrderDetail('${orderId}')">
+        <div class="flex items-start gap-3">
+          <input type="checkbox" class="mt-1 order-checkbox" data-order-id="${orderId}" onclick="event.stopPropagation()" style="width:18px;height:18px;accent-color:#006341">
+          <div class="flex-1 min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg flex-shrink-0" style="background:${swatch}"></div>
+                <span class="font-bold text-sm text-mca-red">#${orderId}</span>
+              </div>
+            </div>
+            <p class="font-bold text-sm mt-1">${esc(o.customer)}</p>
+            <p class="text-xs text-gray-400" dir="ltr">${o.phone}</p>
           </div>
-        </td>
-      </tr>`;
-    }).join('')}</tbody>
-  </table></div>`;
+        </div>
+        <hr class="my-3 border-gray-100">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+          <span>${statusBadge(o.status)}</span>
+          <span class="text-gray-400 text-xs">📅 ${new Date(o.date).toLocaleDateString('ar-DZ')}</span>
+          <span class="text-gray-400 text-xs">🏷️ ${o.offerLabel || (o.quantity + ' قطعة')}</span>
+          <span class="font-bold text-mca-green flex-1">${Number(o.total || o.price || 0).toLocaleString()} د.ج</span>
+          <span class="text-xs text-gray-400">${esc(o.wilaya || '')}</span>
+          <span class="text-xs text-gray-400">${o.deliveryType === 'office' ? '🏢 مكتب' : '🏠 منزل'}</span>
+          <button class="btn btn-outline btn-sm" onclick="event.stopPropagation();showOrderDetail('${orderId}')">👁️ عرض</button>
+        </div>
+      </div>
+    `;
+  }).join('');
 }
 function renderStatusButtons(order) {
-  const buttons = [
-    { status: 'confirmed', label: '✅ تم التأكيد', color: '#2e7d32', bg: '#e8f5e9' },
-    { status: 'no_answer', label: '📞 لم يرد', color: '#e65100', bg: '#fff3e0' },
-    { status: 'shipped', label: '🚚 قيد التوصيل', color: '#1565c0', bg: '#e3f2fd' },
-    { status: 'delivered', label: '📦 تم الاستلام', color: '#006341', bg: '#e8f5e9' },
-    { status: 'cancelled', label: '❌ ملغاة', color: '#c62828', bg: '#ffebee' }
+  const statuses = [
+    { status: 'confirmed', label: 'مؤكد', icon: '✅' },
+    { status: 'no_answer', label: 'لم يرد', icon: '📞' },
+    { status: 'shipped', label: 'تم الشحن', icon: '🚚' },
+    { status: 'delivered', label: 'تم التوصيل', icon: '📦' },
+    { status: 'cancelled', label: 'مرتجع', icon: '❌' },
   ];
-  return buttons.map(b => `
-    <button class="status-btn ${order.status === b.status ? 'active' : ''}"
-      style="background:${order.status === b.status ? b.color : b.bg};color:${order.status === b.status ? 'white' : b.color};border:1px solid ${b.color}"
+  return statuses.map(b => {
+    const info = getStatusInfo(b.status);
+    const isActive = order.status === b.status;
+    return `<button class="status-btn ${isActive ? 'active' : ''}"
+      style="background:${isActive ? info.color : info.bg};color:${isActive ? 'white' : info.color};border:1px solid ${info.color}"
       onclick="updateOrderStatus('${order.id || order.order_id}','${b.status}')"
-      title="${b.label}">${b.label}</button>
-  `).join('');
+      title="${b.label}">${b.icon} ${b.label}</button>`;
+  }).join('');
 }
 async function updateOrderStatus(id, status) {
   await api('/api/orders/' + id, { method: 'PUT', body: JSON.stringify({ status }) });
   showToast('✅ تم تحديث حالة الطلب ' + id, 'success');
   loadOrders(document.getElementById('pageContent'));
 }
+function showOrderDetail(orderId) {
+  const order = (state.orders || []).find(o => (o.id || o.order_id) == orderId);
+  if (!order) return;
+  const info = getStatusInfo(order.status);
+  const overlay = document.getElementById('orderModal');
+  if (overlay) overlay.remove();
+  const modal = document.createElement('div');
+  modal.id = 'orderModal';
+  modal.innerHTML = `
+    <div class="fixed inset-0 z-[9999] bg-black/50 flex items-center justify-center p-4" onclick="if(event.target===this)this.parentElement.remove()">
+      <div class="bg-white rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl" onclick="event.stopPropagation()">
+        <div class="sticky top-0 bg-white z-10 flex items-center justify-between p-5 border-b">
+          <h3 class="font-black text-lg">📋 تفاصيل الطلب #${order.id || order.order_id}</h3>
+          <button class="text-gray-400 hover:text-gray-600 text-2xl leading-none" onclick="document.getElementById('orderModal').remove()">✕</button>
+        </div>
+        <div class="p-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <span>${statusBadge(order.status)}</span>
+            <span class="text-xs text-gray-400">📅 ${new Date(order.date).toLocaleDateString('ar-DZ')}</span>
+          </div>
+          <hr class="border-gray-100">
+          <div class="grid sm:grid-cols-2 gap-4 text-sm">
+            <div><span class="text-gray-400 text-xs font-bold">العميل</span><p class="font-bold">${esc(order.customer)}</p></div>
+            <div><span class="text-gray-400 text-xs font-bold">الهاتف</span><p dir="ltr">${order.phone}</p></div>
+            <div><span class="text-gray-400 text-xs font-bold">المنتج</span><p class="font-bold text-mca-gold">${esc(order.productName || '-')}</p></div>
+            <div><span class="text-gray-400 text-xs font-bold">العرض</span><p class="font-bold">${order.offerLabel || (order.quantity + ' قطعة')}</p></div>
+            <div><span class="text-gray-400 text-xs font-bold">المقاس</span><p class="font-bold">${order.size || '-'}</p></div>
+            <div><span class="text-gray-400 text-xs font-bold">السعر</span><p class="font-bold text-mca-green">${Number(order.total || order.price || 0).toLocaleString()} د.ج</p></div>
+            <div><span class="text-gray-400 text-xs font-bold">الولاية</span><p>${esc(order.wilaya || '-')}</p></div>
+            <div><span class="text-gray-400 text-xs font-bold">البلدية</span><p>${esc(order.commune || '-')}</p></div>
+            <div><span class="text-gray-400 text-xs font-bold">نوع التوصيل</span><p>${order.deliveryType === 'office' ? '🏢 مكتب' : '🏠 منزل'}</p></div>
+            <div><span class="text-gray-400 text-xs font-bold">سعر التوصيل</span><p>${order.deliveryPrice ? Number(order.deliveryPrice).toLocaleString() + ' د.ج' : '-'}</p></div>
+          </div>
+          ${order.notes ? `<hr class="border-gray-100"><div><span class="text-gray-400 text-xs font-bold">ملاحظات</span><p class="text-sm mt-1">${esc(order.notes)}</p></div>` : ''}
+          <hr class="border-gray-100">
+          <div>
+            <p class="text-xs text-gray-400 font-bold mb-2">تحديث الحالة</p>
+            <div class="flex flex-wrap gap-1">${renderStatusButtons(order)}</div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  document.body.appendChild(modal);
+}
+function getSelectedOrderIds() {
+  return Array.from(document.querySelectorAll('.order-checkbox:checked')).map(cb => cb.dataset.orderId);
+}
+function clearSelection() {
+  document.querySelectorAll('.order-checkbox').forEach(cb => cb.checked = false);
+  document.getElementById('bulkBar').style.display = 'none';
+}
+async function bulkDelete() {
+  const ids = getSelectedOrderIds();
+  if (!ids.length) return;
+  if (!confirm('حذف ' + ids.length + ' طلب؟')) return;
+  for (const id of ids) {
+    try { await api('/api/orders/' + id, { method: 'DELETE' }); } catch(e) {}
+  }
+  showToast('✅ تم حذف ' + ids.length + ' طلب');
+  loadOrders(document.getElementById('pageContent'));
+}
 function exportExcel() {
   const orders = state.orders;
   if (!orders.length) { showToast('لا توجد طلبات للتصدير', 'error'); return; }
   const statusMap = { pending: 'قيد الانتظار', confirmed: 'تم التأكيد', no_answer: 'لم يرد', shipped: 'قيد التوصيل', delivered: 'تم الاستلام', cancelled: 'ملغية' };
-  let csv = '\uFEFFالرقم,العميل,الهاتف,الولاية,البلدية,المقاس,الكمية,السعر,المجموع,الحالة,التاريخ\n';
+  let csv = '\uFEFFالرقم,العميل,الهاتف,الولاية,البلدية,المقاس,العرض,السعر,المجموع,الحالة,التاريخ\n';
   orders.forEach(o => {
-    csv += `${o.id || o.order_id},"${o.customer}","${o.phone}","${o.wilaya || ''}","${o.commune || ''}","${o.size}",${o.quantity},${o.price},${o.total},"${statusMap[o.status] || o.status}","${new Date(o.date).toLocaleDateString('ar-DZ')}"\n`;
+    csv += `${o.id || o.order_id},"${o.customer}","${o.phone}","${o.wilaya || ''}","${o.commune || ''}","${o.deliveryType === 'office' ? 'مكتب' : 'منزل'}","${o.size}","${o.offerLabel || (o.quantity + ' قطعة')}",${o.price},${o.total},"${statusMap[o.status] || o.status}","${new Date(o.date).toLocaleDateString('ar-DZ')}"\n`;
   });
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
   const url = URL.createObjectURL(blob);
@@ -472,307 +607,221 @@ function exportExcel() {
   URL.revokeObjectURL(url);
   showToast('✅ تم تصدير الطلبات بنجاح');
 }
-async function loadProductEditor(container) {
-  const p = await api('/api/product');
-  state.product = p;
+
+async function loadProductsManager(container) {
+  const products = await api('/api/products?all=true');
+  state.productsList = products;
   container.innerHTML = `
-    <div class="flex items-center justify-between mb-6">
-      <h1 class="text-2xl font-black">إدارة المنتج</h1>
-      <span class="text-sm text-gray-400">تعديل معلومات المنتج الرئيسي</span>
-    </div>
-    <form id="productForm" class="card space-y-5">
-      <div class="grid sm:grid-cols-2 gap-5">
-        <div>
-          <label class="form-label">اسم المنتج</label>
-          <input type="text" class="form-input" id="pName" value="${esc(p.name)}">
-        </div>
-        <div>
-          <label class="form-label">السعر (د.ج)</label>
-          <input type="number" class="form-input" id="pPrice" value="${p.price || 3400}">
-        </div>
-        <div>
-          <label class="form-label">السعر القديم (د.ج)</label>
-          <input type="number" class="form-input" id="pOldPrice" value="${p.oldPrice || 4500}">
-        </div>
-        <div>
-          <label class="form-label">المخزون</label>
-          <input type="number" class="form-input" id="pStock" value="${p.stock || 47}">
-        </div>
-        <div>
-          <label class="form-label">عدد القطع المباعة</label>
-          <input type="number" class="form-input" id="pSold" value="${p.soldCount || 0}">
-        </div>
-        <div>
-          <label class="form-label">الوسم (Badge)</label>
-          <input type="text" class="form-input" id="pBadge" value="${esc(p.badge || 'جديد 2026')}">
-        </div>
-      </div>
+    <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
       <div>
-        <label class="form-label">الوصف</label>
-        <textarea class="form-input" id="pDesc" rows="3">${esc(p.description || '')}</textarea>
+        <h1 class="text-2xl font-black">جميع المنتجات</h1>
+        <p class="text-gray-400 text-sm">${products.length} منتج</p>
       </div>
-      <div>
-        <label class="form-label">العنوان الفرعي</label>
-        <input type="text" class="form-input" id="pSubtitle" value="${esc(p.subtitle || '')}">
-      </div>
-      <div class="grid sm:grid-cols-2 gap-5">
-        <div>
-          <label class="form-label">التقييم (1-5)</label>
-          <input type="number" class="form-input" id="pRating" min="1" max="5" value="${p.rating || 5}">
-        </div>
-        <div>
-          <label class="form-label">عدد التقييمات</label>
-          <input type="number" class="form-input" id="pReviews" value="${p.reviewsCount || 128}">
-        </div>
-      </div>
-      <div class="pt-4 border-t border-gray-100">
-        <h3 class="font-bold mb-3">المميزات (ميزة لكل سطر)</h3>
-        <div class="grid sm:grid-cols-2 gap-4">
-          <div>
-            <label class="form-label text-sm">عناوين المميزات</label>
-            <textarea class="form-input" id="pFeatures" rows="6" style="font-size:0.85rem">${(p.features || []).join('\n')}</textarea>
-          </div>
-          <div>
-            <label class="form-label text-sm">وصف كل ميزة</label>
-            <textarea class="form-input" id="pFeatureDescs" rows="6" style="font-size:0.85rem">${(p.featureDescriptions || []).join('\n')}</textarea>
-          </div>
-        </div>
-      </div>
-      <button type="submit" class="btn btn-primary text-lg px-10">💾 حفظ التغييرات</button>
-    </form>
-  `;
-  document.getElementById('productForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const features = document.getElementById('pFeatures').value.split('\n').filter(s => s.trim());
-    const featureDescriptions = document.getElementById('pFeatureDescs').value.split('\n').filter(s => s.trim());
-    const body = {
-      name: document.getElementById('pName').value,
-      subtitle: document.getElementById('pSubtitle').value,
-      price: parseInt(document.getElementById('pPrice').value) || 0,
-      oldPrice: parseInt(document.getElementById('pOldPrice').value) || 0,
-      stock: parseInt(document.getElementById('pStock').value) || 0,
-      soldCount: parseInt(document.getElementById('pSold').value) || 0,
-      badge: document.getElementById('pBadge').value,
-      description: document.getElementById('pDesc').value,
-      rating: parseInt(document.getElementById('pRating').value) || 5,
-      reviewsCount: parseInt(document.getElementById('pReviews').value) || 0,
-      features, featureDescriptions
-    };
-    await api('/api/product', { method: 'PUT', body: JSON.stringify(body) });
-    showToast('✅ تم حفظ المنتج بنجاح');
-  });
-}
-async function loadGallery(container) {
-  const p = await api('/api/product');
-  const gallery = p.galleryImages || {};
-  container.innerHTML = `
-    <div class="flex items-center justify-between mb-6">
-      <h1 class="text-2xl font-black">معرض الصور</h1>
-      <span class="text-sm text-gray-400">رفع صور المنتج - مخزنة بشكل دائم</span>
+      <button class="btn btn-primary" onclick="showProductForm(null)">+ إضافة منتج جديد</button>
     </div>
-    <div class="grid sm:grid-cols-2 gap-5">
-      ${['front', 'back', 'detail', 'model'].map(key => {
-        const imgSrc = gallery[key];
-        const isB64 = imgSrc && imgSrc.startsWith('data:');
-        const displaySrc = isB64 ? imgSrc : (imgSrc ? imgSrc + '?t=' + Date.now() : '');
-        return `<div class="card">
-          <h3 class="font-bold mb-3 capitalize">${key === 'front' ? 'الزاوية الأمامية' : key === 'back' ? 'الزاوية الخلفية' : key === 'detail' ? 'تفاصيل التطريز' : 'معروض على موديل'}</h3>
-          <div class="drop-zone ${displaySrc ? 'has-image' : ''}" id="drop_${key}" data-key="${key}">
-            ${displaySrc ? `<img src="${displaySrc}" class="w-full h-48 object-cover rounded-lg" alt="${key}">` : '<div class="text-gray-400 py-8"><div class="text-3xl mb-2">📸</div><p>انقر أو اسحب صورة هنا</p></div>'}
+    <div class="card">
+      ${products.length === 0 ? '<div class="empty-state"><div class="text-4xl mb-3">📦</div><p>لا توجد منتجات</p></div>' : `
+      <div class="table-wrap"><table>
+        <thead><tr>
+          <th>#</th>
+          <th>المنتج</th>
+          <th>السعر</th>
+          <th>المخزون</th>
+          <th>التصنيف</th>
+          <th>الحالة</th>
+          <th>إجراءات</th>
+        </tr></thead>
+        <tbody>${products.map((p, i) => `
+          <tr>
+            <td class="text-xs text-gray-400">${i+1}</td>
+            <td><span class="font-bold">${esc(p.name)}</span><br><span class="text-xs text-gray-400">${p.id}</span></td>
+            <td class="font-bold">${Number(p.price).toLocaleString()} د.ج</td>
+            <td>${p.stock ?? '-'}</td>
+            <td><span class="badge" style="background:#f0f0f0;color:#666">${p.category || '-'}</span></td>
+            <td>${p.active !== false ? '<span class="badge" style="background:#e8f5e9;color:#2e7d32">نشط</span>' : '<span class="badge" style="background:#ffebee;color:#c62828">غير نشط</span>'}</td>
+            <td>
+              <div class="flex gap-2">
+                <button class="btn btn-primary btn-sm" onclick="showProductForm('${p.id}')">✏️ تعديل</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')">🗑️ حذف</button>
+              </div>
+            </td>
+          </tr>
+        `).join('')}</tbody>
+      </table></div>`}
+    </div>
+    <div id="productFormModal" style="display:none">
+      <div style="position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px" onclick="if(event.target===this)hideProductForm()">
+        <div style="background:white;border-radius:20px;max-width:700px;width:100%;max-height:90vh;overflow-y:auto;padding:32px" onclick="event.stopPropagation()">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="text-xl font-black" id="productFormTitle">إضافة منتج</h2>
+            <button onclick="hideProductForm()" class="text-2xl text-gray-400 hover:text-gray-600">✕</button>
           </div>
-          <input type="file" id="file_${key}" accept="image/*" style="display:none">
-          <div class="flex gap-2 mt-3">
-            <button class="btn btn-primary text-sm upload-gallery-btn" data-key="${key}">📤 رفع صورة</button>
-            ${displaySrc ? `<button class="btn btn-outline text-sm view-gallery-btn" onclick="window.open('${isB64 ? imgSrc : '/api/image/' + key}','_blank')">👁️ معاينة</button>` : ''}
-          </div>
-        </div>`;
-      }).join('')}
+          <form id="productEditForm" class="space-y-4">
+            <input type="hidden" id="peId">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div><label class="form-label">اسم المنتج</label><input type="text" class="form-input" id="peName" required></div>
+              <div><label class="form-label">المعرف (slug)</label><input type="text" class="form-input" id="peSlug" placeholder="polo-mca"></div>
+              <div><label class="form-label">السعر (د.ج)</label><input type="number" class="form-input" id="pePrice" required></div>
+              <div><label class="form-label">السعر القديم (د.ج)</label><input type="number" class="form-input" id="peOldPrice"></div>
+              <div><label class="form-label">المخزون</label><input type="number" class="form-input" id="peStock"></div>
+              <div><label class="form-label">القطع المباعة</label><input type="number" class="form-input" id="peSold"></div>
+              <div><label class="form-label">التصنيف</label><input type="text" class="form-input" id="peCategory" placeholder="بولو, هودي, إكسسوارات"></div>
+              <div><label class="form-label">الوسم (Badge)</label><input type="text" class="form-input" id="peBadge" placeholder="جديد 2026"></div>
+              <div>
+                <label class="form-label">صورة المنتج</label>
+                <div class="drop-zone mb-2" id="peImageDrop" style="padding:12px" onclick="document.getElementById('peImageInput').click()">
+                  <div id="peImagePreview" class="text-center text-gray-400 text-sm">انقر لاختيار صورة</div>
+                  <img id="peImagePreviewImg" style="display:none;max-height:120px;margin:0 auto;border-radius:8px">
+                </div>
+                <input type="file" id="peImageInput" accept="image/*" style="display:none">
+                <input type="hidden" id="peImage" value="👕">
+              </div>
+              <div><label class="form-label">التقييم (1-5)</label><input type="number" class="form-input" id="peRating" min="1" max="5"></div>
+              <div><label class="form-label">عدد التقييمات</label><input type="number" class="form-input" id="peReviews"></div>
+            </div>
+            <div>
+              <label class="form-label">الوصف</label>
+              <textarea class="form-input" id="peDesc" rows="3"></textarea>
+            </div>
+            <div>
+              <label class="form-label">المقاسات (مفصولة بفاصلة)</label>
+              <input type="text" class="form-input" id="peSizes" placeholder="S, M, L, XL, XXL">
+            </div>
+            <div>
+              <label class="form-label">المميزات (كل ميزة في سطر)</label>
+              <textarea class="form-input" id="peFeatures" rows="4" placeholder="قماش قطني فاخر"></textarea>
+            </div>
+            <div>
+              <label class="form-label">وصف المميزات (كل وصف في سطر)</label>
+              <textarea class="form-input" id="peFeatureDescs" rows="4" placeholder="نسيج قطني ممتاز 100%"></textarea>
+            </div>
+            <div class="flex items-center gap-3">
+              <input type="checkbox" id="peActive" checked>
+              <label for="peActive" class="font-bold text-sm">منتج نشط</label>
+            </div>
+            <div class="flex gap-3">
+              <button type="submit" class="btn btn-primary text-lg flex-1">💾 حفظ</button>
+              <button type="button" class="btn btn-outline text-lg" onclick="hideProductForm()">إلغاء</button>
+            </div>
+          </form>
+        </div>
+      </div>
     </div>
   `;
-  document.querySelectorAll('.upload-gallery-btn').forEach(btn => {
-    btn.addEventListener('click', () => document.getElementById('file_' + btn.dataset.key).click());
-  });
-  document.querySelectorAll('.drop-zone').forEach(zone => {
-    zone.addEventListener('click', () => document.getElementById('file_' + zone.dataset.key).click());
-    zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
-    zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
-    zone.addEventListener('drop', e => {
-      e.preventDefault(); zone.classList.remove('dragover');
-      const file = e.dataTransfer.files[0];
-      if (file) uploadGalleryImage(zone.dataset.key, file);
-    });
-  });
-  document.querySelectorAll('[id^="file_"]').forEach(input => {
-    input.addEventListener('change', () => {
-      const key = input.id.replace('file_', '');
-      if (input.files[0]) uploadGalleryImage(key, input.files[0]);
-    });
-  });
 }
-async function uploadGalleryImage(key, file) {
-  if (!file.type.startsWith('image/')) { showToast('الملف يجب أن يكون صورة', 'error'); return; }
-  if (file.size > 5 * 1024 * 1024) { showToast('حجم الصورة كبير جداً (حد أقصى 5MB)', 'error'); return; }
-  const formData = new FormData();
-  formData.append(key, file);
-  try {
-    await api('/api/upload/gallery', { method: 'POST', formData, headers: {} });
-    showToast('✅ تم رفع الصورة وحفظها بشكل دائم');
-    loadGallery(document.getElementById('pageContent'));
-  } catch (e) {
-    showToast(e.message, 'error');
+
+function showProductForm(id) {
+  const modal = document.getElementById('productFormModal');
+  const form = document.getElementById('productEditForm');
+  modal.style.display = 'block';
+  document.getElementById('productFormTitle').textContent = id ? 'تعديل منتج' : 'إضافة منتج جديد';
+  if (id) {
+    const p = state.productsList?.find(x => x.id === id);
+    if (p) {
+      document.getElementById('peId').value = p.id;
+      document.getElementById('peName').value = p.name || '';
+      document.getElementById('peSlug').value = p.slug || '';
+      document.getElementById('pePrice').value = p.price || '';
+      document.getElementById('peOldPrice').value = p.oldPrice || '';
+      document.getElementById('peStock').value = p.stock || '';
+      document.getElementById('peSold').value = p.soldCount || '';
+      document.getElementById('peCategory').value = p.category || '';
+      document.getElementById('peBadge').value = p.badge || '';
+      document.getElementById('peImage').value = p.image || '👕';
+      document.getElementById('peRating').value = p.rating || 5;
+      document.getElementById('peReviews').value = p.reviewsCount || 0;
+      document.getElementById('peDesc').value = p.description || '';
+      document.getElementById('peSizes').value = (p.sizes || []).join(', ');
+      document.getElementById('peFeatures').value = (p.features || []).join('\n');
+      document.getElementById('peFeatureDescs').value = (p.featureDescriptions || []).join('\n');
+      document.getElementById('peActive').checked = p.active !== false;
+      if (p.image && p.image !== '👕') {
+        document.getElementById('peImagePreview').style.display = 'none';
+        const img = document.getElementById('peImagePreviewImg');
+        img.src = p.image;
+        img.style.display = 'block';
+      }
+    }
+  } else {
+    form.reset();
+    document.getElementById('peId').value = '';
+    document.getElementById('peImage').value = '👕';
+    document.getElementById('peImagePreview').style.display = 'block';
+    document.getElementById('peImagePreviewImg').style.display = 'none';
+    document.getElementById('peRating').value = 5;
+    document.getElementById('peActive').checked = true;
   }
 }
-async function loadContentEditor(container) {
-  const c = await api('/api/content');
-  state.content = c;
-  container.innerHTML = `
-    <div class="flex items-center justify-between mb-6">
-      <h1 class="text-2xl font-black">المحتوى والنصوص</h1>
-      <span class="text-sm text-gray-400">تعديل النصوص والعناوين في الموقع</span>
-    </div>
-    <form id="contentForm" class="space-y-5">
-      <div class="card">
-        <h3 class="font-bold text-lg mb-4">🔝 القسم العلوي (Hero)</h3>
-        <div class="grid sm:grid-cols-2 gap-4">
-          <div>
-            <label class="form-label">العنوان الرئيسي</label>
-            <input type="text" class="form-input" id="cHeroTitle" value="${esc(c.hero?.title || '')}">
-          </div>
-          <div>
-            <label class="form-label">الكلمة المميزة (بالأحمر)</label>
-            <input type="text" class="form-input" id="cHeroHighlight" value="${esc(c.hero?.highlight || '')}">
-          </div>
-          <div>
-            <label class="form-label">العنوان الفرعي</label>
-            <input type="text" class="form-input" id="cHeroSubtitle" value="${esc(c.hero?.subtitle || '')}">
-          </div>
-          <div>
-            <label class="form-label">الوسم (Badge)</label>
-            <input type="text" class="form-input" id="cHeroBadge" value="${esc(c.hero?.badge || '')}">
-          </div>
-          <div>
-            <label class="form-label">نص الزر</label>
-            <input type="text" class="form-input" id="cHeroCta" value="${esc(c.hero?.cta || '')}">
-          </div>
-        </div>
-      </div>
-      <div class="card">
-        <h3 class="font-bold text-lg mb-4">🔥 قسم العرض المحدود</h3>
-        <div class="grid sm:grid-cols-2 gap-4">
-          <div>
-            <label class="form-label">نص الوسم</label>
-            <input type="text" class="form-input" id="cOfferBadge" value="${esc(c.limitedOffer?.badge || '')}">
-          </div>
-          <div>
-            <label class="form-label">العنوان</label>
-            <input type="text" class="form-input" id="cOfferTitle" value="${esc(c.limitedOffer?.title || '')}">
-          </div>
-          <div>
-            <label class="form-label">العنوان الفرعي</label>
-            <input type="text" class="form-input" id="cOfferSubtitle" value="${esc(c.limitedOffer?.subtitle || '')}">
-          </div>
-          <div>
-            <label class="form-label">نسبة الخصم (%)</label>
-            <input type="number" class="form-input" id="cOfferDiscount" value="${c.limitedOffer?.discountPercent || 24}">
-          </div>
-        </div>
-      </div>
-      <div class="card">
-        <h3 class="font-bold text-lg mb-4">💬 الأسئلة الشائعة (FAQ)</h3>
-        <div id="faqContainer">
-          ${(c.faq || []).map((item, i) => `
-            <div class="faq-item mb-3 p-4 bg-gray-50 rounded-xl">
-              <div class="grid sm:grid-cols-2 gap-3">
-                <div>
-                  <label class="form-label text-sm">السؤال</label>
-                  <input type="text" class="form-input" name="faq_q" value="${esc(item.question)}">
-                </div>
-                <div>
-                  <label class="form-label text-sm">الإجابة</label>
-                  <textarea class="form-input" name="faq_a" rows="2">${esc(item.answer)}</textarea>
-                </div>
-              </div>
-              <button type="button" class="btn btn-danger text-sm mt-2 faq-remove" style="padding:6px 14px">✕ حذف</button>
-            </div>
-          `).join('')}
-        </div>
-        <button type="button" id="addFaqBtn" class="btn btn-outline mt-2">+ إضافة سؤال</button>
-      </div>
-      <div class="card">
-        <h3 class="font-bold text-lg mb-4">📱 التذييل (Footer)</h3>
-        <div class="grid sm:grid-cols-2 gap-4">
-          <div>
-            <label class="form-label">رقم الواتساب</label>
-            <input type="text" class="form-input" id="cFooterWhatsapp" value="${esc(c.footer?.whatsapp || '')}">
-          </div>
-          <div>
-            <label class="form-label">رابط فيسبوك</label>
-            <input type="text" class="form-input" id="cFooterFacebook" value="${esc(c.footer?.facebook || '')}">
-          </div>
-          <div>
-            <label class="form-label">رابط إنستغرام</label>
-            <input type="text" class="form-input" id="cFooterInstagram" value="${esc(c.footer?.instagram || '')}">
-          </div>
-          <div style="grid-column:span 2">
-            <label class="form-label">النص التعريفي</label>
-            <textarea class="form-input" id="cFooterAbout" rows="2">${esc(c.footer?.about || '')}</textarea>
-          </div>
-        </div>
-      </div>
-      <button type="submit" class="btn btn-primary text-lg px-10">💾 حفظ جميع التغييرات</button>
-    </form>
-  `;
-  document.getElementById('addFaqBtn').addEventListener('click', () => {
-    const container = document.getElementById('faqContainer');
-    const div = document.createElement('div');
-    div.className = 'faq-item mb-3 p-4 bg-gray-50 rounded-xl';
-    div.innerHTML = `
-      <div class="grid sm:grid-cols-2 gap-3">
-        <div><label class="form-label text-sm">السؤال</label><input type="text" class="form-input" name="faq_q" value=""></div>
-        <div><label class="form-label text-sm">الإجابة</label><textarea class="form-input" name="faq_a" rows="2"></textarea></div>
-      </div>
-      <button type="button" class="btn btn-danger text-sm mt-2 faq-remove" style="padding:6px 14px">✕ حذف</button>
-    `;
-    container.appendChild(div);
-    div.querySelector('.faq-remove').addEventListener('click', () => div.remove());
-  });
-  document.querySelectorAll('.faq-remove').forEach(btn => {
-    btn.addEventListener('click', () => btn.closest('.faq-item').remove());
-  });
-  document.getElementById('contentForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const faqItems = document.querySelectorAll('.faq-item');
-    const faq = Array.from(faqItems).map(item => ({
-      question: item.querySelector('[name="faq_q"]').value,
-      answer: item.querySelector('[name="faq_a"]').value
-    }));
-    const body = {
-      hero: {
-        title: document.getElementById('cHeroTitle').value,
-        highlight: document.getElementById('cHeroHighlight').value,
-        subtitle: document.getElementById('cHeroSubtitle').value,
-        badge: document.getElementById('cHeroBadge').value,
-        cta: document.getElementById('cHeroCta').value,
-        trustItems: ['Livraison 58 Wilayas', 'Paiement à la livraison', 'Qualité Premium', 'Broderie professionnelle']
-      },
-      limitedOffer: {
-        badge: document.getElementById('cOfferBadge').value,
-        title: document.getElementById('cOfferTitle').value,
-        subtitle: document.getElementById('cOfferSubtitle').value,
-        discountPercent: parseInt(document.getElementById('cOfferDiscount').value) || 24
-      },
-      faq,
-      footer: {
-        whatsapp: document.getElementById('cFooterWhatsapp').value,
-        facebook: document.getElementById('cFooterFacebook').value,
-        instagram: document.getElementById('cFooterInstagram').value,
-        about: document.getElementById('cFooterAbout').value
-      }
-    };
-    await api('/api/content', { method: 'PUT', body: JSON.stringify(body) });
-    showToast('✅ تم حفظ المحتوى بنجاح');
-  });
+
+function hideProductForm() {
+  document.getElementById('productFormModal').style.display = 'none';
 }
+
+document.addEventListener('change', async (e) => {
+  if (e.target.id === 'peImageInput') {
+    const file = e.target.files[0];
+    if (!file) return;
+    const formData = new FormData();
+    formData.append('image', file);
+    try {
+      const res = await fetch(API_BASE + '/api/upload', { method: 'POST', body: formData, headers: { 'Authorization': 'Bearer ' + state.token } });
+      const data = await res.json();
+      if (data.url) {
+        document.getElementById('peImage').value = data.url;
+        document.getElementById('peImagePreview').style.display = 'none';
+        const img = document.getElementById('peImagePreviewImg');
+        img.src = data.url;
+        img.style.display = 'block';
+      }
+    } catch(e) { showToast('فشل رفع الصورة', 'error'); }
+  }
+});
+async function deleteProduct(id) {
+  if (!confirm('هل أنت متأكد من حذف هذا المنتج؟')) return;
+  await api('/api/products/' + id, { method: 'DELETE' });
+  showToast('✅ تم حذف المنتج');
+  loadProductsManager(document.getElementById('pageContent'));
+}
+
+document.addEventListener('submit', async (e) => {
+  if (e.target.id === 'productEditForm') {
+    e.preventDefault();
+    const id = document.getElementById('peId').value;
+    const sizes = document.getElementById('peSizes').value.split(',').map(s => s.trim()).filter(Boolean);
+    const features = document.getElementById('peFeatures').value.split('\n').filter(s => s.trim());
+    const featureDescriptions = document.getElementById('peFeatureDescs').value.split('\n').filter(s => s.trim());
+    const body = {
+      name: document.getElementById('peName').value,
+      slug: document.getElementById('peSlug').value || document.getElementById('peName').value.replace(/\s+/g, '-'),
+      price: parseInt(document.getElementById('pePrice').value) || 0,
+      oldPrice: parseInt(document.getElementById('peOldPrice').value) || 0,
+      stock: parseInt(document.getElementById('peStock').value) || 0,
+      soldCount: parseInt(document.getElementById('peSold').value) || 0,
+      category: document.getElementById('peCategory').value,
+      badge: document.getElementById('peBadge').value,
+      image: document.getElementById('peImage').value || '👕',
+      rating: parseFloat(document.getElementById('peRating').value) || 5,
+      reviewsCount: parseInt(document.getElementById('peReviews').value) || 0,
+      description: document.getElementById('peDesc').value,
+      sizes,
+      features,
+      featureDescriptions,
+      active: document.getElementById('peActive').checked
+    };
+    if (id) {
+      await api('/api/products/' + id, { method: 'PUT', body: JSON.stringify(body) });
+      showToast('✅ تم تحديث المنتج');
+    } else {
+      await api('/api/products', { method: 'POST', body: JSON.stringify(body) });
+      showToast('✅ تم إضافة المنتج');
+    }
+    hideProductForm();
+    loadProductsManager(document.getElementById('pageContent'));
+  }
+});
+
+
+
 function loadSettings(container) {
   container.innerHTML = `
     <div class="flex items-center justify-between mb-6">
@@ -788,7 +837,7 @@ function loadSettings(container) {
       <div class="card mt-4">
         <h3 class="font-bold text-lg mb-2">ℹ️ معلومات النظام</h3>
         <ul class="text-sm text-gray-500 space-y-2">
-          <li><strong>الإصدار:</strong> 3.0.0</li>
+          <li><strong>الإصدار:</strong> 4.0.0</li>
           <li><strong>الخادم:</strong> Node.js + Express</li>
           <li><strong>التخزين:</strong> PostgreSQL + ملف احتياطي</li>
           <li><strong>الصور:</strong> قاعدة بيانات (دائمة)</li>
@@ -799,18 +848,454 @@ function loadSettings(container) {
     </div>
   `;
 }
-function esc(str) { if (!str) return ''; return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;'); }
-function statusBadge(status) {
-  const map = {
-    pending: ['badge-pending', 'قيد الانتظار', '#e65100', '#fff3e0'],
-    confirmed: ['badge-confirmed', 'تم التأكيد', '#2e7d32', '#e8f5e9'],
-    no_answer: ['badge-noanswer', 'لم يرد', '#e65100', '#fff3e0'],
-    shipped: ['badge-shipped', 'قيد التوصيل', '#1565c0', '#e3f2fd'],
-    delivered: ['badge-delivered', 'تم الاستلام', '#006341', '#e8f5e9'],
-    cancelled: ['badge-cancelled', 'ملغاة', '#c62828', '#ffebee']
+async function loadLandingEditor(container) {
+  const [lps, products] = await Promise.all([
+    api('/api/lp'),
+    api('/api/products?all=true')
+  ]);
+  const slugs = products.map(p => p.id).filter(Boolean);
+  if (slugs.length === 0) { container.innerHTML = '<div class="card text-center py-10 text-gray-400"><p>لا توجد منتجات متاحة. أضف منتجاً أولاً.</p></div>'; return; }
+  const currentSlug = state._lpSlug || slugs[0];
+  state._lpSlug = currentSlug;
+  const lp = lps[currentSlug] || {};
+  const seo = lp.seo || {};
+  const order = lp.order || {};
+  let banners = (lp.banners && lp.banners.length) ? JSON.parse(JSON.stringify(lp.banners)) : [];
+
+  container.innerHTML = `
+    <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
+      <div><h1 class="text-2xl font-black">صفحات الهبوط</h1><p class="text-gray-400 text-sm">تخصيص أقسام البانر الرئيسية</p></div>
+      <div class="flex items-center gap-3">
+        <select id="lpSlugSelect" class="form-input" style="width:auto;min-width:200px">
+          ${slugs.map(s => `<option value="${s}" ${s === currentSlug ? 'selected' : ''}>${esc((products.find(p=>p.id===s)||{}).name || s)}</option>`).join('')}
+        </select>
+        <a href="/lp/${currentSlug}" target="_blank" class="btn btn-outline btn-sm">👁️ معاينة</a>
+      </div>
+    </div>
+    <form id="lpForm" class="space-y-5">
+      <div class="card">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-bold text-lg">📋 أقسام البانر الرئيسي</h3>
+        </div>
+        <p class="text-sm text-gray-400 mb-4">كل بانر يمثل مقطع كامل في صفحة الهبوط مع صور ونص وخيارات شراء.</p>
+        <div id="bannersContainer"></div>
+        <button type="button" class="btn btn-outline mt-4 w-full justify-center" id="addBannerBtn">+ إضافة قسم بانر رئيسي</button>
+      </div>
+      <div class="card">
+        <h3 class="font-bold text-lg mb-4">🔍 تحسين محركات البحث (SEO)</h3>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div><label class="form-label">عنوان الصفحة (Title)</label><input type="text" class="form-input" id="lpSeoTitle" value="${esc(seo.title || '')}"></div>
+          <div><label class="form-label">الوصف (Meta Description)</label><input type="text" class="form-input" id="lpSeoDesc" value="${esc(seo.description || '')}"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="font-bold text-lg mb-4">📝 قسم الطلب</h3>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div><label class="form-label">العنوان العلوي</label><input type="text" class="form-input" id="lpOrderLabel" value="${esc(order.label || 'طلب شراء')}"></div>
+          <div><label class="form-label">العنوان الرئيسي</label><input type="text" class="form-input" id="lpOrderTitle" value="${esc(order.title || 'أكمل طلبك الآن')}"></div>
+          <div style="grid-column:span 2"><label class="form-label">الوصف</label><input type="text" class="form-input" id="lpOrderDesc" value="${esc(order.description || 'املأ المعلومات وسنتصل بك')}"></div>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary text-lg px-10">💾 حفظ صفحة الهبوط</button>
+    </form>
+  `;
+
+  const bc = document.getElementById('bannersContainer');
+  let dragSourceIdx = null;
+
+  function syncBannersFromDOM() {
+    document.querySelectorAll('.banner-section').forEach(el => {
+      const idx = parseInt(el.dataset.index);
+      if (idx < banners.length) {
+        banners[idx].title = el.querySelector('.banner-title').value;
+        banners[idx].subtitle = el.querySelector('.banner-subtitle').value;
+        banners[idx].text = el.querySelector('.banner-text').value;
+        banners[idx].images = el.querySelector('.banner-image-urls').value.split('\n').filter(s => s.trim());
+        banners[idx].productLink = el.querySelector('.banner-product-link').value;
+        banners[idx].showBuyButton = el.querySelector('.banner-show-buy').checked;
+        banners[idx]._collapsed = el.querySelector('.banner-body').classList.contains('hidden');
+      }
+    });
+  }
+
+  function renderBanners() {
+    bc.innerHTML = banners.map((b, i) => `
+      <div class="banner-section bg-gray-50 rounded-xl p-4 relative" data-index="${i}" draggable="${banners.length > 1}">
+        <div class="flex items-center gap-2 banner-header cursor-pointer select-none">
+          <span class="text-gray-400 cursor-grab drag-handle text-base select-none">⠿</span>
+          <span class="font-bold text-sm text-gray-500">#${i+1}</span>
+          <span class="badge text-xs" style="background:#DA291C;color:white">بانر رئيسي</span>
+          <span class="flex-1"></span>
+          <span class="text-gray-400 text-xs collapse-icon transition-transform ${b._collapsed ? '' : 'rotate-180'}">▼</span>
+          <button type="button" class="btn btn-danger btn-sm delete-banner px-2">🗑️</button>
+        </div>
+        <div class="banner-body ${b._collapsed ? 'hidden' : ''}">
+          <div class="grid sm:grid-cols-2 gap-4 mt-3">
+            <div><label class="form-label">العنوان</label><input type="text" class="form-input banner-title" value="${esc(b.title || '')}"></div>
+            <div><label class="form-label">العنوان الفرعي</label><input type="text" class="form-input banner-subtitle" value="${esc(b.subtitle || '')}"></div>
+          </div>
+          <div class="mt-3"><label class="form-label">النص</label><textarea class="form-input banner-text" rows="3">${esc(b.text || '')}</textarea></div>
+          <div class="mt-3">
+            <label class="form-label">اتجاه التخطيط</label>
+            <div class="flex gap-2">
+              <button type="button" class="btn btn-sm layout-btn ${b.layout === 'horizontal' ? 'btn-primary' : 'btn-outline'}" data-layout="horizontal">أفقي</button>
+              <button type="button" class="btn btn-sm layout-btn ${(!b.layout || b.layout === 'vertical') ? 'btn-primary' : 'btn-outline'}" data-layout="vertical">عمودي</button>
+            </div>
+          </div>
+          <div class="mt-3">
+            <label class="form-label">الصور</label>
+            <div class="gallery-preview mb-2">
+              ${(b.images || []).map((img, j) => `
+                <div class="img-wrap">
+                  <img src="${esc(img)}" alt="">
+                  <button type="button" class="delete-btn banner-del-img" data-section="${i}" data-img-idx="${j}">×</button>
+                </div>
+              `).join('')}
+            </div>
+            <div class="drop-zone ${(b.images || []).length ? 'has-image py-2' : ''}" data-section="${i}">
+              <p class="text-gray-400 text-sm">📸 اسحب وأفلت الصور هنا أو انقر للاختيار</p>
+              <input type="file" accept="image/*" multiple class="hidden banner-file-input" data-section="${i}">
+            </div>
+            <textarea class="form-input mt-2 banner-image-urls" rows="2" placeholder="أو أدخل روابط الصور (واحد في كل سطر)">${(b.images || []).join('\n')}</textarea>
+          </div>
+          <div class="mt-3 grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="form-label">رابط المنتج</label>
+              <select class="form-input banner-product-link">
+                <option value="">— بدون رابط —</option>
+                ${products.map(p => `<option value="${p.id}" ${p.id === b.productLink ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="flex items-center gap-2 mt-7">
+              <input type="checkbox" class="banner-show-buy" ${b.showBuyButton !== false ? 'checked' : ''}>
+              <label class="font-bold text-sm cursor-pointer">إظهار زر "اشتري الآن"</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  renderBanners();
+
+  bc.addEventListener('click', function(e) {
+    const section = e.target.closest('.banner-section');
+    if (!section) return;
+    const idx = parseInt(section.dataset.index);
+
+    if (e.target.closest('.delete-banner')) {
+      if (!confirm('حذف هذا القسم؟')) return;
+      syncBannersFromDOM();
+      banners.splice(idx, 1);
+      const sy = window.scrollY; renderBanners(); window.scrollTo(0, sy);
+      return;
+    }
+
+    if (e.target.closest('.layout-btn')) {
+      const layout = e.target.closest('.layout-btn').dataset.layout;
+      banners[idx].layout = layout;
+      const sy = window.scrollY; renderBanners(); window.scrollTo(0, sy);
+      return;
+    }
+
+    if (e.target.closest('.banner-del-img')) {
+      const btn = e.target.closest('.banner-del-img');
+      const sectionIdx = parseInt(btn.dataset.section);
+      const imgIdx = parseInt(btn.dataset.imgIdx);
+      banners[sectionIdx].images.splice(imgIdx, 1);
+      const sy = window.scrollY; renderBanners(); window.scrollTo(0, sy);
+      return;
+    }
+
+    if (e.target.closest('.drop-zone')) {
+      const input = e.target.closest('.drop-zone').querySelector('.banner-file-input');
+      if (input) input.click();
+      return;
+    }
+
+    if (e.target.closest('.banner-header') && !e.target.closest('.delete-banner') && !e.target.closest('.drag-handle')) {
+      banners[idx]._collapsed = !banners[idx]._collapsed;
+      section.querySelector('.banner-body').classList.toggle('hidden');
+      section.querySelector('.collapse-icon').classList.toggle('rotate-180');
+    }
+  });
+
+  bc.addEventListener('change', async function(e) {
+    const input = e.target.closest('.banner-file-input');
+    if (!input || !input.files.length) return;
+    const sectionIdx = parseInt(input.dataset.section);
+    const files = Array.from(input.files);
+    const uploadedUrls = [];
+    for (const file of files) {
+      if (!file.type.startsWith('image/')) continue;
+      const fd = new FormData();
+      fd.append('image', file);
+      try {
+        const result = await api('/api/upload', { method: 'POST', formData: fd, headers: {} });
+        uploadedUrls.push(result.url);
+      } catch(err) { showToast('فشل رفع: ' + file.name, 'error'); }
+    }
+    if (uploadedUrls.length) {
+      banners[sectionIdx].images = [...(banners[sectionIdx].images || []), ...uploadedUrls];
+      const sy = window.scrollY; renderBanners(); window.scrollTo(0, sy);
+      showToast('✅ تم رفع ' + uploadedUrls.length + ' صورة');
+    }
+    input.value = '';
+  });
+
+  bc.addEventListener('dragstart', function(e) {
+    const section = e.target.closest('.banner-section');
+    if (section) { dragSourceIdx = parseInt(section.dataset.index); e.dataTransfer.effectAllowed = 'move'; section.style.opacity = '0.5'; }
+  });
+  bc.addEventListener('dragover', function(e) { e.preventDefault(); const s = e.target.closest('.banner-section'); if (s) s.style.borderTop = '3px solid #006341'; });
+  bc.addEventListener('dragleave', function(e) { const s = e.target.closest('.banner-section'); if (s) s.style.borderTop = ''; });
+  bc.addEventListener('drop', function(e) {
+    e.preventDefault();
+    const s = e.target.closest('.banner-section');
+    if (s && dragSourceIdx !== null) {
+      const t = parseInt(s.dataset.index);
+      if (dragSourceIdx !== t) {
+        syncBannersFromDOM();
+        const [m] = banners.splice(dragSourceIdx, 1);
+        banners.splice(t, 0, m);
+        const sy = window.scrollY; renderBanners(); window.scrollTo(0, sy);
+      }
+    }
+    if (s) s.style.borderTop = ''; dragSourceIdx = null;
+  });
+  bc.addEventListener('dragend', function() { document.querySelectorAll('.banner-section').forEach(el => { el.style.opacity = ''; el.style.borderTop = ''; }); dragSourceIdx = null; });
+
+  document.getElementById('addBannerBtn').addEventListener('click', () => {
+    syncBannersFromDOM();
+    banners.push({ title:'', subtitle:'', text:'', layout:'vertical', images:[], productLink:'', showBuyButton:true, _collapsed:false });
+    const sy = window.scrollY; renderBanners(); window.scrollTo(0, sy);
+  });
+
+  document.getElementById('lpSlugSelect').addEventListener('change', function() {
+    state._lpSlug = this.value;
+    loadLandingEditor(document.getElementById('pageContent'));
+  });
+
+  document.getElementById('lpForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    syncBannersFromDOM();
+    const slug = document.getElementById('lpSlugSelect').value;
+    const clean = banners.map(({ _collapsed, ...rest }) => rest);
+    const data = {
+      banners: clean,
+      seo: { title: document.getElementById('lpSeoTitle').value, description: document.getElementById('lpSeoDesc').value },
+      order: { label: document.getElementById('lpOrderLabel').value, title: document.getElementById('lpOrderTitle').value, description: document.getElementById('lpOrderDesc').value }
+    };
+    await api('/api/lp/' + slug, { method: 'PUT', body: JSON.stringify(data) });
+    showToast('✅ تم حفظ صفحة الهبوط بنجاح');
+  });
+}
+
+async function loadHomepageEditor(container) {
+  const data = await api('/api/public/site-data');
+  const content = data.content || {};
+
+  container.innerHTML = `
+  <div class="max-w-4xl mx-auto">
+    <h2 class="text-xl font-black mb-6">🏠 تحرير الصفحة الرئيسية</h2>
+
+    <div class="space-y-6">
+
+      <!-- Hero Section -->
+      <div class="card p-5">
+        <h3 class="font-bold text-lg mb-4">🎯 القسم العلوي (Hero)</h3>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-bold mb-1">الشارة (Badge)</label>
+            <input class="form-input" id="hpBadge" value="${esc(content.hero?.badge || '')}" placeholder="متجر المنتجات المطرزة">
+          </div>
+          <div>
+            <label class="block text-sm font-bold mb-1">العنوان الرئيسي</label>
+            <input class="form-input" id="hpTitle" value="${esc(content.hero?.title || '')}" placeholder="BRODIHA WEAR">
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-sm font-bold mb-1">النص الفرعي</label>
+            <input class="form-input" id="hpSubtitle" value="${esc(content.hero?.subtitle || '')}" placeholder="منتجات مطرزة بجودة عالية...">
+          </div>
+          <div>
+            <label class="block text-sm font-bold mb-1">نص الزر</label>
+            <input class="form-input" id="hpCta" value="${esc(content.hero?.cta || '')}" placeholder="تسوق الآن">
+          </div>
+        </div>
+        <div class="mt-4">
+          <label class="block text-sm font-bold mb-1">نقاط الثقة (واحد في كل سطر)</label>
+          <textarea class="form-input" id="hpTrust" rows="4" placeholder="تطريز احترافي&#10;جودة فاخرة&#10;توصيل لكل الولايات">${(content.hero?.trustItems || []).join('\n')}</textarea>
+        </div>
+      </div>
+
+      <!-- Limited Offer -->
+      <div class="card p-5">
+        <h3 class="font-bold text-lg mb-4">🔥 العرض المحدود</h3>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-bold mb-1">الشارة</label>
+            <input class="form-input" id="hpOfferBadge" value="${esc(content.limitedOffer?.badge || '')}">
+          </div>
+          <div>
+            <label class="block text-sm font-bold mb-1">نسبة الخصم (%)</label>
+            <input class="form-input" id="hpOfferDiscount" type="number" value="${content.limitedOffer?.discountPercent || 0}">
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-sm font-bold mb-1">العنوان</label>
+            <input class="form-input" id="hpOfferTitle" value="${esc(content.limitedOffer?.title || '')}">
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-sm font-bold mb-1">النص الفرعي</label>
+            <input class="form-input" id="hpOfferSubtitle" value="${esc(content.limitedOffer?.subtitle || '')}">
+          </div>
+        </div>
+      </div>
+
+      <!-- Features Section -->
+      <div class="card p-5">
+        <h3 class="font-bold text-lg mb-4">⭐ المميزات</h3>
+        <div class="grid sm:grid-cols-2 gap-4 mb-4">
+          <div>
+            <label class="block text-sm font-bold mb-1">الشارة</label>
+            <input class="form-input" id="hpFeaturesBadge" value="${esc(content.features?.badge || '')}" placeholder="لماذا BRODIHA WEAR؟">
+          </div>
+          <div>
+            <label class="block text-sm font-bold mb-1">العنوان</label>
+            <input class="form-input" id="hpFeaturesTitle" value="${esc(content.features?.title || '')}" placeholder="جودة وإتقان">
+          </div>
+        </div>
+        <div id="featuresContainer">${(content.features?.items || [{icon:'🧵',title:'',description:''},{icon:'🏆',title:'',description:''},{icon:'🚚',title:'',description:''},{icon:'💳',title:'',description:''}]).map((f, i) => `
+          <div class="feature-item grid sm:grid-cols-3 gap-3 p-3 border rounded-xl mb-2 bg-gray-50">
+            <input class="form-input" placeholder="الأيقونة (🧵)" value="${esc(f.icon || '')}" data-fi="icon" data-idx="${i}">
+            <input class="form-input" placeholder="العنوان" value="${esc(f.title || '')}" data-fi="title" data-idx="${i}">
+            <input class="form-input" placeholder="الوصف" value="${esc(f.description || '')}" data-fi="description" data-idx="${i}">
+          </div>`).join('')}
+        </div>
+        <button class="btn btn-outline btn-sm mt-2" onclick="addFeatureItem()">+ إضافة ميزة</button>
+      </div>
+
+      <!-- FAQ Section -->
+      <div class="card p-5">
+        <h3 class="font-bold text-lg mb-4">❓ الأسئلة الشائعة</h3>
+        <div id="faqEditorContainer">${(content.faq || []).map((item, i) => `
+          <div class="faq-editor-item border rounded-xl p-3 mb-2 bg-gray-50">
+            <div class="flex gap-2 mb-2">
+              <input class="form-input flex-1" placeholder="السؤال" value="${esc(item.q || '')}" data-fq="q" data-idx="${i}">
+              <button class="btn btn-outline btn-sm shrink-0 text-mca-red" onclick="this.closest('.faq-editor-item').remove()">✕</button>
+            </div>
+            <textarea class="form-input" rows="2" placeholder="الجواب" data-fq="a" data-idx="${i}">${esc(item.a || '')}</textarea>
+          </div>`).join('')}
+        </div>
+        <button class="btn btn-outline btn-sm mt-2" onclick="addFaqItem()">+ إضافة سؤال</button>
+      </div>
+
+      <!-- Footer Section -->
+      <div class="card p-5">
+        <h3 class="font-bold text-lg mb-4">📞 التذييل (Footer)</h3>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-bold mb-1">رقم الواتساب</label>
+            <input class="form-input" id="hpFooterWa" value="${esc(content.footer?.whatsapp || '')}" placeholder="0557790976">
+          </div>
+          <div>
+            <label class="block text-sm font-bold mb-1">رابط فيسبوك</label>
+            <input class="form-input" id="hpFooterFb" value="${esc(content.footer?.facebook || '')}" placeholder="https://facebook.com/...">
+          </div>
+          <div>
+            <label class="block text-sm font-bold mb-1">رابط إنستغرام</label>
+            <input class="form-input" id="hpFooterIg" value="${esc(content.footer?.instagram || '')}" placeholder="https://instagram.com/...">
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-sm font-bold mb-1">نبذة عن المتجر</label>
+            <textarea class="form-input" id="hpFooterAbout" rows="3" placeholder="متجر جزائري متخصص...">${esc(content.footer?.about || '')}</textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Save -->
+      <button class="btn btn-primary w-full text-lg py-4" onclick="saveHomepage()">💾 حفظ الصفحة الرئيسية</button>
+    </div>
+  </div>`;
+}
+
+function collectFeatures() {
+  const items = [];
+  document.querySelectorAll('.feature-item').forEach(div => {
+    const icon = div.querySelector('[data-fi="icon"]')?.value || '';
+    const title = div.querySelector('[data-fi="title"]')?.value || '';
+    const description = div.querySelector('[data-fi="description"]')?.value || '';
+    if (title || description) items.push({ icon, title, description });
+  });
+  return items;
+}
+function addFeatureItem() {
+  const c = document.getElementById('featuresContainer');
+  const idx = c.children.length;
+  const d = document.createElement('div');
+  d.className = 'feature-item grid sm:grid-cols-3 gap-3 p-3 border rounded-xl mb-2 bg-gray-50';
+  d.innerHTML = `<input class="form-input" placeholder="الأيقونة (🧵)" data-fi="icon" data-idx="${idx}"><input class="form-input" placeholder="العنوان" data-fi="title" data-idx="${idx}"><input class="form-input" placeholder="الوصف" data-fi="description" data-idx="${idx}">`;
+  c.appendChild(d);
+}
+function addFaqItem() {
+  const c = document.getElementById('faqEditorContainer');
+  const idx = c.children.length;
+  const d = document.createElement('div');
+  d.className = 'faq-editor-item border rounded-xl p-3 mb-2 bg-gray-50';
+  d.innerHTML = `<div class="flex gap-2 mb-2"><input class="form-input flex-1" placeholder="السؤال" data-fq="q" data-idx="${idx}"><button class="btn btn-outline btn-sm shrink-0 text-mca-red" onclick="this.closest('.faq-editor-item').remove()">✕</button></div><textarea class="form-input" rows="2" placeholder="الجواب" data-fq="a" data-idx="${idx}"></textarea>`;
+  c.appendChild(d);
+}
+async function saveHomepage() {
+  const faq = [];
+  document.querySelectorAll('.faq-editor-item').forEach(div => {
+    const q = div.querySelector('[data-fq="q"]')?.value || '';
+    const a = div.querySelector('[data-fq="a"]')?.value || '';
+    if (q) faq.push({ q, a });
+  });
+  const body = {
+    hero: {
+      badge: document.getElementById('hpBadge').value,
+      title: document.getElementById('hpTitle').value,
+      subtitle: document.getElementById('hpSubtitle').value,
+      cta: document.getElementById('hpCta').value,
+      trustItems: document.getElementById('hpTrust').value.split('\n').map(s => s.trim()).filter(Boolean)
+    },
+    limitedOffer: {
+      badge: document.getElementById('hpOfferBadge').value,
+      title: document.getElementById('hpOfferTitle').value,
+      subtitle: document.getElementById('hpOfferSubtitle').value,
+      discountPercent: parseInt(document.getElementById('hpOfferDiscount').value) || 0
+    },
+    features: {
+      badge: document.getElementById('hpFeaturesBadge').value,
+      title: document.getElementById('hpFeaturesTitle').value,
+      items: collectFeatures()
+    },
+    faq,
+    footer: {
+      whatsapp: document.getElementById('hpFooterWa').value,
+      facebook: document.getElementById('hpFooterFb').value,
+      instagram: document.getElementById('hpFooterIg').value,
+      about: document.getElementById('hpFooterAbout').value
+    }
   };
-  const [, label, color, bg] = map[status] || ['', status, '#999', '#f5f5f5'];
-  return `<span class="badge" style="background:${bg};color:${color}">${label}</span>`;
+  await api('/api/content', { method: 'PUT', body: JSON.stringify(body) });
+  showToast('✅ تم حفظ الصفحة الرئيسية بنجاح');
+}
+function esc(str) { if (!str) return ''; return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;'); }
+function getStatusInfo(status) {
+  const map = {
+    pending:    { label: 'قيد الانتظار', bg: '#fff8e1', color: '#f9a825' },
+    confirmed:  { label: 'مؤكد',        bg: '#e3f2fd', color: '#1565c0' },
+    no_answer:  { label: 'لم يرد',      bg: '#fff3e0', color: '#e65100' },
+    shipped:    { label: 'تم الشحن',    bg: '#e8eaf6', color: '#283593' },
+    delivered:  { label: 'تم التوصيل',  bg: '#e8f5e9', color: '#2e7d32' },
+    cancelled:  { label: 'مرتجع',       bg: '#ffebee', color: '#c62828' },
+  };
+  return map[status] || { label: status, bg: '#f5f5f5', color: '#999' };
+}
+function statusBadge(status) {
+  const info = getStatusInfo(status);
+  return `<span class="badge" style="background:${info.bg};color:${info.color}">${info.label}</span>`;
 }
 function initSidebar() {
   document.querySelectorAll('#sidebarNav a').forEach(a => {
